@@ -58,30 +58,56 @@
 - **Node.js `>= 22.0.0`** (zero runtime npm dependencies — no `npm install` needed)
 - **Orca `>= 1.4.300`**
 
-### Build & Install
+### Option 1: One-Click Installer (Recommended)
+
+Automatically clones or updates this repository into `~/.orca-prism/repo` (falls back to archive download if `git` is unavailable), builds `dist/main.mjs`, losslessly patches Orca shortcuts with `--remote-debugging-port=0` for Track B 300Hz optics, and registers the plugin via `orca plugin install` (prompting for explicit approval of the plugin fingerprint, or showing folder-import instructions if Orca is not running):
+
+- **Windows (PowerShell one-liner)**:
+  ```powershell
+  irm https://raw.githubusercontent.com/xiaoyu-996/orca-obsidian-prism/main/install.ps1 | iex
+  ```
+- **macOS / Linux (one-liner)**:
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/xiaoyu-996/orca-obsidian-prism/main/install.sh | bash
+  # Pass flags (e.g. --yes or --no-shortcuts):
+  curl -fsSL https://raw.githubusercontent.com/xiaoyu-996/orca-obsidian-prism/main/install.sh | bash -s -- --yes
+  ```
+- **From a local clone / ZIP**:
+  - Windows: double-click **`install.cmd`**, or run `.\install.ps1`
+  - macOS / Linux: run `./install.sh`
+
+Restart Orca from your patched shortcut after installing to activate the Track B 300Hz optical companion.
+
+### Option 2: Manual Clone & Install
 
 ```bash
 git clone https://github.com/xiaoyu-996/orca-obsidian-prism.git
 cd orca-obsidian-prism
 
-# Build dist/main.mjs, icons, wallpaper, themes & .codex-pet assets (<1s)
-npm run build
-
-# Optional: build + patch Orca shortcuts with --remote-debugging-port=0 for Track B 300Hz optics
+# Build, patch shortcuts & register plugin with Orca
 npm run orca:install
 
-# Check installation, bundle & CDP status
+# Or build Track A only (then add packages/orca-plugin-prism via Orca -> Add plugin -> From a folder...)
+npm run build
+
+# Check bundle, shortcut & CDP status
 npm run orca:status
 ```
 
-Then in Orca, choose **Add plugin → From a folder…** and point to `packages/orca-plugin-prism`. If you enabled Track B via `npm run orca:install`, restart Orca from the patched shortcut to activate the 300Hz optical companion.
-
 ### Uninstall
 
+```powershell
+# Windows:
+.\install.ps1 -Uninstall
+```
+
 ```bash
+# macOS / Linux or inside repo:
+./install.sh --uninstall
+# Or:
 npm run orca:uninstall
-# Or also purge ~/.orca-prism/config.json:
-node tools/install-orca-plugin.mjs --uninstall --purge-data
+# Also purge ~/.orca-prism/config.json:
+node tools/install-orca-plugin.mjs --uninstall --unregister-orca --purge-data
 ```
 
 ---

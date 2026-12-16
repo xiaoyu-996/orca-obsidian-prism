@@ -62,17 +62,19 @@
 
 ```text
 orca-obsidian-prism/
+├── install.ps1                  # Windows 一键安装 / 更新 / 卸载脚本（PowerShell，支持 irm | iex 远程直装）
+├── install.cmd                  # Windows 双击一键安装入口（免 PowerShell 执行策略弹窗）
+├── install.sh                   # macOS / Linux 一键安装 / 更新 / 卸载脚本（支持 curl | bash 远程直装）
 ├── packages/
-│   ├── prism-shared/           # L0 共享配置 Schema、78-Token 调色板、26-Agent 配色、萌宠图谱与羁绊核心
-│   ├── orca-plugin-prism/      # Track A：Orca Manifest v2 Trusted-Worker 插件、控制面板、主题、自定义编辑器与纯 Node 构建器
-│   └── orca-prism-companion/   # Track B：零端口 CDP 光学伴侣、6 光学通道、4 Shadow DOM 挂件、跨平台快捷方式修补器与 DOM/CSS 契约
+│   ├── prism-shared/            # L0 共享配置 Schema、78-Token 调色板、26-Agent 配色、萌宠图谱与羁绊核心
+│   ├── orca-plugin-prism/       # Track A：Orca Manifest v2 Trusted-Worker 插件、控制面板、主题、自定义编辑器与纯 Node 构建器
+│   └── orca-prism-companion/    # Track B：零端口 CDP 光学伴侣、6 光学通道、4 Shadow DOM 挂件、跨平台快捷方式修补器与 DOM/CSS 契约
 ├── scripts/
 │   └── check-orca-contracts.mjs # Orca v1.4.x 语义 DOM/CSS 契约静态校验与选择器卫生门禁（0 `:has(`）
 ├── tools/
-│   └── install-orca-plugin.mjs  # 纯 Node 安装/卸载/状态诊断 CLI（安装前后 SHA-256 保护用户 config.json）
+│   └── install-orca-plugin.mjs  # 纯 Node 安装/卸载/Orca 插件注册/状态诊断 CLI（安装前后 SHA-256 保护用户 config.json）
 ├── test/
-│   └── orca-port/
-│       └── prism-orca-suite.test.mjs # 29 项全链路自动化测试（含物理仿真、快捷方式往返、Mock CDP WebSocket E2E 与预算门禁）
+│   └── orca-port/               # 全链路自动化测试（物理仿真、快捷方式往返、一键安装器测试、Mock CDP WebSocket E2E 与预算门禁）
 ├── LICENSE                      # GNU General Public License v3.0 (GPL-3.0-only) 原文
 ├── NOTICE                       # 上游来源标注、移植改动说明与 GPL-3.0 Section 7 法律声明
 └── THIRD_PARTY_NOTICES.md       # 完整第三方与上游开源项目致谢及 MIT 许可原文
@@ -86,39 +88,59 @@ orca-obsidian-prism/
 - **Node.js `>= 22.0.0`**（零外部 `npm` 运行期依赖，无需 `npm install`）
 - **Orca `>= 1.4.300`**（[stablyai/orca](https://github.com/stablyai/orca)）
 
-### 1. 克隆并构建插件
+### 方式一：一键安装脚本（推荐）
+
+脚本会自动拉取/更新本仓库至 `~/.orca-prism/repo`（无 `git` 时自动降级下载压缩包）、构建 `dist/main.mjs`、无损修补 Orca 快捷方式（追加 `--remote-debugging-port=0` 启用 Track B 300Hz 光学层），并调用本机 `orca plugin install` 完成校验与插件注册（首次授权会展示权限清单并请求确认，未检测到运行中的 Orca 时自动给出文件夹添加指引）：
+
+- **Windows（PowerShell 一行远程直装）**：
+  ```powershell
+  irm https://raw.githubusercontent.com/xiaoyu-996/orca-obsidian-prism/main/install.ps1 | iex
+  ```
+  > 如需自动确认插件授权指纹：` $env:ORCA_PRISM_YES='1'; irm https://raw.githubusercontent.com/xiaoyu-996/orca-obsidian-prism/main/install.ps1 | iex `
+- **macOS / Linux（一行远程直装）**：
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/xiaoyu-996/orca-obsidian-prism/main/install.sh | bash
+  ```
+  > 传递参数示例（自动确认授权或仅安装 Track A）：`curl -fsSL https://raw.githubusercontent.com/xiaoyu-996/orca-obsidian-prism/main/install.sh | bash -s -- --yes`
+- **本地克隆 / 下载 ZIP 后直接运行**：
+  - Windows：直接双击根目录的 **`install.cmd`**，或在终端运行 `.\install.ps1`
+  - macOS / Linux：运行 `chmod +x install.sh && ./install.sh`
+
+完成后关闭 Orca 并通过已修补的快捷方式重新启动 Orca，即可激活完整双轨体验（Track A 主题/侧边面板/编辑器 + Track B 300Hz 光学引擎）。
+
+### 方式二：手动克隆与安装
 
 ```bash
 git clone https://github.com/xiaoyu-996/orca-obsidian-prism.git
 cd orca-obsidian-prism
 
-# 纯 Node 构建 dist/main.mjs、图标、壁纸、主题与 .codex-pet 资源（<1s）
+# 一键构建、修补快捷方式并向 Orca 注册插件
+npm run orca:install
+
+# 仅构建 Track A（随后在 Orca 中通过 Add plugin -> From a folder... 选择 packages/orca-plugin-prism）
 npm run build
+
+# 查看构建、快捷方式修补与 CDP 状态
+npm run orca:status
 ```
 
-### 2. 安装到 Orca
+### 一键卸载与还原
 
-- **仅安装 Track A（Orca 原生插件：主题 + 控制面板 + 编辑器 + 宠物）**：
-  1. 运行 `npm run build` 生成 `packages/orca-plugin-prism/dist/main.mjs`
-  2. 在 Orca 中打开 **Add plugin → From a folder…**，选择本仓库的 `packages/orca-plugin-prism` 目录即可。
-- **启用完整双轨（Track A + Track B 300Hz CDP 光学引擎）**：
-  ```bash
-  # 构建插件并为 Orca 快捷方式无损追加 --remote-debugging-port=0
-  npm run orca:install
-
-  # 查看构建、快捷方式修补与 CDP 连接状态
-  npm run orca:status
-  ```
-  完成后关闭 Orca，并通过已修补的快捷方式重新启动 Orca，即可在插件面板中自动激活 300Hz 光学层。
-
-### 3. 卸载与还原
+```powershell
+# Windows（PowerShell）
+.\install.ps1 -Uninstall
+# 或远程卸载：
+$env:ORCA_PRISM_UNINSTALL='1'; irm https://raw.githubusercontent.com/xiaoyu-996/orca-obsidian-prism/main/install.ps1 | iex
+```
 
 ```bash
-# 卸除光学挂载、还原快捷方式参数并清理运行状态（保留你的 ~/.orca-prism/config.json）
+# macOS / Linux 或任意平台仓库目录内：
+./install.sh --uninstall
+# 或：
 npm run orca:uninstall
 
-# 若需一并清除个人配置文件：
-node tools/install-orca-plugin.mjs --uninstall --purge-data
+# 若需一并清除 ~/.orca-prism/config.json 个人配置：
+node tools/install-orca-plugin.mjs --uninstall --unregister-orca --purge-data
 ```
 
 ---
