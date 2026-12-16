@@ -54,8 +54,20 @@
 
 ## Quick Start
 
-### Requirements
-- **Node.js `>= 22.0.0`** (zero runtime npm dependencies — no `npm install` needed)
+### Option 0: Standalone Native Installers (Zero Node.js Required — Recommended)
+
+Download the pre-built native GUI installer for your platform from [**GitHub Releases**](https://github.com/xiaoyu-996/orca-obsidian-prism/releases/latest) (`dist/main.mjs` and all themes/assets are pre-bundled inside; **no Node.js or Git required** on your machine):
+
+| Platform | Release Asset | Usage |
+| :--- | :--- | :--- |
+| **Windows 10 / 11 (`x64`)** | `orca-obsidian-prism-setup.exe` | Double-click for the native WinForms GUI installer/uninstaller (`asInvoker`, no UAC admin prompt; also supports `--silent`, `--uninstall`, `--status`, `--yes`) |
+| **macOS 11+ (`Universal`: Apple Silicon + Intel)** | `Orca-Obsidian-Prism-macOS-universal.dmg` | Mount the DMG and open **`Obsidian Prism for Orca.app`** native Cocoa installer/uninstaller |
+| **Linux (`x86_64 / arm64`)** | `orca-obsidian-prism-installer.run` / `orca-obsidian-prism-linux-portable.tar.gz` | Run `chmod +x orca-obsidian-prism-installer.run && ./orca-obsidian-prism-installer.run` (opens GTK `zenity` / KDE `kdialog` GUI dialog on desktop or interactive TUI in terminal; rootless XDG `.desktop` shadow support) |
+
+> Build native installers from source: `npm run build:win`, `npm run build:macos`, `npm run build:linux`.
+
+### Script / Source Requirements
+- **Node.js `>= 22.0.0`** (only needed for script/source installs; zero runtime npm dependencies — no `npm install` needed)
 - **Orca `>= 1.4.300`**
 
 ### Option 1: One-Click Installer (Recommended)

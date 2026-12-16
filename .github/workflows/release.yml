@@ -1,0 +1,137 @@
+name: Release Native Installers
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to publish (e.g. v1.1.0)'
+        required: true
+        default: 'v1.1.0'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build Windows Setup .exe
+        env:
+          REL_TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        run: node scripts/build-win-installer.mjs --version "$env:REL_TAG" --out dist/orca-obsidian-prism-setup.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer
+          path: dist/orca-obsidian-prism-setup.exe
+
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build Universal macOS .app & .dmg
+        env:
+          REL_TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        run: node scripts/build-macos-installer.mjs --version "${REL_TAG}" --out dist/Orca-Obsidian-Prism-macOS-universal.dmg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-dmg
+          path: dist/Orca-Obsidian-Prism-macOS-universal.dmg
+
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build Linux .run & portable .tar.gz
+        env:
+          REL_TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        run: |
+          node scripts/build-linux-installer.mjs \
+            --version "${REL_TAG}" \
+            --run-out dist/orca-obsidian-prism-installer.run \
+            --tar-out dist/orca-obsidian-prism-linux-portable.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-installers
+          path: |
+            dist/orca-obsidian-prism-installer.run
+            dist/orca-obsidian-prism-linux-portable.tar.gz
+
+  publish-release:
+    needs: [build-windows, build-macos, build-linux]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Generate SHA256SUMS.txt & Release Notes
+        env:
+          TAG_NAME: ${{ github.event.inputs.tag || github.ref_name }}
+          REPO_SLUG: ${{ github.repository }}
+        run: |
+          mkdir -p release-files
+          cp artifacts/windows-installer/orca-obsidian-prism-setup.exe release-files/
+          cp artifacts/macos-dmg/Orca-Obsidian-Prism-macOS-universal.dmg release-files/
+          cp artifacts/linux-installers/orca-obsidian-prism-installer.run release-files/
+          cp artifacts/linux-installers/orca-obsidian-prism-linux-portable.tar.gz release-files/
+          (
+            cd release-files
+            sha256sum orca-obsidian-prism-setup.exe \
+                      Orca-Obsidian-Prism-macOS-universal.dmg \
+                      orca-obsidian-prism-installer.run \
+                      orca-obsidian-prism-linux-portable.tar.gz > SHA256SUMS.txt
+          )
+          cat release-files/SHA256SUMS.txt
+
+          cat <<EOF > release-notes.md
+          ## Obsidian Prism for Orca ${TAG_NAME} (Community Port)
+
+          > **Upstream Attribution**: Unofficial community port of [RMvdesi/obsidian-prism](https://github.com/RMvdesi/obsidian-prism) (\`GPL-3.0-only\`) for [stablyai/orca](https://github.com/stablyai/orca) (\`v1.4.300+\`, \`MIT\`).
+
+          ### Standalone Native Installers / 独立原生安装包（免预装 Node.js）
+          - **Windows (\`x64 / Win10 & Win11 GUI + CLI\`)**: \`orca-obsidian-prism-setup.exe\`
+          - **macOS (\`Universal: Apple Silicon arm64 + Intel x86_64\`)**: \`Orca-Obsidian-Prism-macOS-universal.dmg\` (\`Obsidian Prism for Orca.app\`)
+          - **Linux (\`Single-File GTK/Qt GUI + TUI Self-Extracting\`)**: \`orca-obsidian-prism-installer.run\` (\`chmod +x && ./orca-obsidian-prism-installer.run\`)
+          - **Linux (\`Portable Archive\`)**: \`orca-obsidian-prism-linux-portable.tar.gz\`
+          - **Checksums**: \`SHA256SUMS.txt\`
+          EOF
+
+      - name: Create or Update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ github.event.inputs.tag || github.ref_name }}
+          REPO_SLUG: ${{ github.repository }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          ASSETS=(
+            release-files/orca-obsidian-prism-setup.exe
+            release-files/Orca-Obsidian-Prism-macOS-universal.dmg
+            release-files/orca-obsidian-prism-installer.run
+            release-files/orca-obsidian-prism-linux-portable.tar.gz
+            release-files/SHA256SUMS.txt
+          )
+          if gh release view "${TAG_NAME}" --repo "${REPO_SLUG}" >/dev/null 2>&1; then
+            gh release upload "${TAG_NAME}" "${ASSETS[@]}" --clobber --repo "${REPO_SLUG}"
+            gh release edit "${TAG_NAME}" --repo "${REPO_SLUG}" --title "Obsidian Prism for Orca ${TAG_NAME}" --notes-file release-notes.md
+          else
+            gh release create "${TAG_NAME}" "${ASSETS[@]}" --repo "${REPO_SLUG}" --target "${COMMIT_SHA}" --title "Obsidian Prism for Orca ${TAG_NAME}" --notes-file release-notes.md
+          fi

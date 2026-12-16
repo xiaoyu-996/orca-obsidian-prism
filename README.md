@@ -62,19 +62,26 @@
 
 ```text
 orca-obsidian-prism/
-├── install.ps1                  # Windows 一键安装 / 更新 / 卸载脚本（PowerShell，支持 irm | iex 远程直装）
-├── install.cmd                  # Windows 双击一键安装入口（免 PowerShell 执行策略弹窗）
-├── install.sh                   # macOS / Linux 一键安装 / 更新 / 卸载脚本（支持 curl | bash 远程直装）
+├── installer/
+│   ├── win/                     # Windows 原生 WinForms C# 图形/静默安装器源码（asInvoker 清单 + 无损 .lnk 修补）
+│   └── macos/                   # macOS Universal Swift AppKit 原生 .app 图形/静默安装器源码
+├── install.ps1                  # Windows 一键脚本安装器（支持 irm | iex 远程直装）
+├── install.cmd                  # Windows 本地双击脚本安装入口
+├── install.sh                   # macOS / Linux 一键脚本安装器（支持 curl | bash 远程直装）
 ├── packages/
 │   ├── prism-shared/            # L0 共享配置 Schema、78-Token 调色板、26-Agent 配色、萌宠图谱与羁绊核心
 │   ├── orca-plugin-prism/       # Track A：Orca Manifest v2 Trusted-Worker 插件、控制面板、主题、自定义编辑器与纯 Node 构建器
 │   └── orca-prism-companion/    # Track B：零端口 CDP 光学伴侣、6 光学通道、4 Shadow DOM 挂件、跨平台快捷方式修补器与 DOM/CSS 契约
 ├── scripts/
+│   ├── installer-packaging.mjs  # 纯 Node 零依赖 .ico / .icns / PKZIP / POSIX ustar .tar.gz 打包内核
+│   ├── build-win-installer.mjs  # Windows 独立安装程序（orca-obsidian-prism-setup.exe）构建器
+│   ├── build-macos-installer.mjs# macOS Universal .app & .dmg 安装镜像构建器
+│   ├── build-linux-installer.mjs# Linux 自解压 .run 图形/终端安装程序与便携 .tar.gz 构建器
 │   └── check-orca-contracts.mjs # Orca v1.4.x 语义 DOM/CSS 契约静态校验与选择器卫生门禁（0 `:has(`）
 ├── tools/
 │   └── install-orca-plugin.mjs  # 纯 Node 安装/卸载/Orca 插件注册/状态诊断 CLI（安装前后 SHA-256 保护用户 config.json）
 ├── test/
-│   └── orca-port/               # 全链路自动化测试（物理仿真、快捷方式往返、一键安装器测试、Mock CDP WebSocket E2E 与预算门禁）
+│   └── orca-port/               # 全链路自动化测试（含三端原生安装器回环测试、快捷方式往返、Mock CDP E2E 与预算门禁）
 ├── LICENSE                      # GNU General Public License v3.0 (GPL-3.0-only) 原文
 ├── NOTICE                       # 上游来源标注、移植改动说明与 GPL-3.0 Section 7 法律声明
 └── THIRD_PARTY_NOTICES.md       # 完整第三方与上游开源项目致谢及 MIT 许可原文
@@ -84,8 +91,20 @@ orca-obsidian-prism/
 
 ## 快速开始
 
-### 环境要求
-- **Node.js `>= 22.0.0`**（零外部 `npm` 运行期依赖，无需 `npm install`）
+### 方式零：下载独立原生安装包（免预装 Node.js，推荐普通用户）
+
+前往 [**GitHub Releases**](https://github.com/xiaoyu-996/orca-obsidian-prism/releases/latest) 直接下载对应系统的独立图形化安装程序（安装包内已预构建好 `dist/main.mjs` 与全部主题/精灵资源，目标机器**无需安装 Node.js 或 Git**）：
+
+| 平台 | 安装包文件 | 使用说明 |
+| :--- | :--- | :--- |
+| **Windows 10 / 11 (`x64`)** | `orca-obsidian-prism-setup.exe` | 双击打开原生图形安装器（支持一键安装/升级、快捷方式无损修补、Orca 插件指纹授权弹窗、一键启动 Orca、一键卸载还原；亦支持 `--silent` / `--uninstall` / `--status`） |
+| **macOS 11+ (`Universal`: Apple Silicon + Intel)** | `Orca-Obsidian-Prism-macOS-universal.dmg` | 打开 DMG 运行 **`Obsidian Prism for Orca.app`** 原生 Cocoa 安装器（自动部署插件、生成 `~/Applications/Orca Prism.app` 光学启动器并注册插件） |
+| **Linux (`x86_64 / arm64`)** | `orca-obsidian-prism-installer.run` / `orca-obsidian-prism-linux-portable.tar.gz` | 执行 `chmod +x orca-obsidian-prism-installer.run && ./orca-obsidian-prism-installer.run`（桌面环境下自动弹出 GTK `zenity` / KDE `kdialog` 图形窗口，终端环境下自动切换交互式 TUI，免 `sudo` 配置 `~/.local/share/applications` XDG 启动器影分身） |
+
+> 本地自行构建独立安装包：`npm run build:win`（Windows `.exe`）、`npm run build:macos`（macOS Universal `.dmg`）、`npm run build:linux`（Linux `.run` + `.tar.gz`）。
+
+### 脚本安装环境要求
+- **Node.js `>= 22.0.0`**（仅命令行脚本安装或源码构建时需要；零外部 `npm` 运行期依赖，无需 `npm install`）
 - **Orca `>= 1.4.300`**（[stablyai/orca](https://github.com/stablyai/orca)）
 
 ### 方式一：一键安装脚本（推荐）

@@ -30,6 +30,9 @@
   ],
   "scripts": {
     "build": "node packages/orca-plugin-prism/scripts/build.mjs",
+    "build:win": "node scripts/build-win-installer.mjs",
+    "build:macos": "node scripts/build-macos-installer.mjs",
+    "build:linux": "node scripts/build-linux-installer.mjs",
     "pretest": "npm run build",
     "test": "node --test test/orca-port/*.test.mjs",
     "orca:build": "node packages/orca-plugin-prism/scripts/build.mjs",

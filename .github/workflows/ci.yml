@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout
@@ -32,5 +32,32 @@ jobs:
         if: runner.os != 'Windows'
         run: bash -n install.sh
 
-      - name: Run Orca port test suite
+      - name: Run Orca port & native installer test suite
         run: npm test
+
+      - name: Build & E2E verify Universal macOS .app and .dmg
+        if: runner.os == 'macOS'
+        run: |
+          npm run build:macos
+          BIN="dist/Obsidian Prism for Orca.app/Contents/MacOS/ObsidianPrismSetup"
+          file "$BIN"
+          mkdir -p "$RUNNER_TEMP/mac-prism"
+          printf '{"palette":"obsidian"}\n' > "$RUNNER_TEMP/mac-prism/config.json"
+          "$BIN" --silent --no-shortcuts --skip-orca --no-launcher \
+            --install-dir "$RUNNER_TEMP/mac-app" \
+            --prism-dir "$RUNNER_TEMP/mac-prism" \
+            --out "$RUNNER_TEMP/mac-install.json"
+          cat "$RUNNER_TEMP/mac-install.json"
+          test -f "$RUNNER_TEMP/mac-app/packages/orca-plugin-prism/dist/main.mjs"
+          "$BIN" --status \
+            --install-dir "$RUNNER_TEMP/mac-app" \
+            --prism-dir "$RUNNER_TEMP/mac-prism" \
+            --out "$RUNNER_TEMP/mac-status.json"
+          cat "$RUNNER_TEMP/mac-status.json"
+          "$BIN" --silent --uninstall --no-shortcuts --skip-orca \
+            --install-dir "$RUNNER_TEMP/mac-app" \
+            --prism-dir "$RUNNER_TEMP/mac-prism" \
+            --out "$RUNNER_TEMP/mac-uninstall.json"
+          cat "$RUNNER_TEMP/mac-uninstall.json"
+          test ! -d "$RUNNER_TEMP/mac-app"
+          test -f "$RUNNER_TEMP/mac-prism/config.json"
