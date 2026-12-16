@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omni Tabular · Obsidian Prism</title>
+<style>
+  :root {
+    --bg: var(--editor-surface, #0b0c0f);
+    --surface: var(--card, #14151a);
+    --surface-2: var(--secondary, #1b1d24);
+    --fg: var(--foreground, #f1f5f9);
+    --muted: var(--muted-foreground, #94a3b8);
+    --border-col: var(--border, #252833);
+    --prism-accent: var(--primary, #60a5fa);
+    --prism-accent-soft: color-mix(in srgb, var(--prism-accent) 16%, transparent);
+    --added: var(--diff-added, #34d399);
+    --removed: var(--diff-removed, #f87171);
+    --row-h: 34px;
+    --mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 13px;
+  }
+  .shell { display: flex; flex-direction: column; width: 100%; height: 100%; }
+  .toolbar {
+    display: flex; align-items: center; gap: 8px; padding: 8px 12px;
+    background: var(--surface); border-bottom: 1px solid var(--border-col);
+    flex-shrink: 0; flex-wrap: wrap;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 12px;
+    letter-spacing: 0.02em; color: var(--prism-accent); padding: 3px 8px;
+    border-radius: 6px; background: var(--prism-accent-soft); border: 1px solid color-mix(in srgb, var(--prism-accent) 36%, var(--border-col));
+  }
+  .search {
+    flex: 1 1 220px; min-width: 160px; max-width: 420px; height: 28px;
+    padding: 0 10px; border-radius: 6px; border: 1px solid var(--border-col);
+    background: var(--bg); color: var(--fg); font-size: 12px; outline: none;
+  }
+  .search:focus { border-color: var(--prism-accent); }
+  select, button {
+    height: 28px; padding: 0 10px; border-radius: 6px; border: 1px solid var(--border-col);
+    background: var(--surface-2); color: var(--fg); font-size: 12px; cursor: pointer;
+  }
+  button:hover, select:hover { border-color: var(--prism-accent); }
+  .stats { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .workspace { display: flex; flex: 1; min-height: 0; position: relative; }
+  .grid-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden; }
+  .viewport { flex: 1; overflow: auto; position: relative; }
+  .header-row {
+    position: sticky; top: 0; z-index: 4; display: flex;
+    background: var(--surface); border-bottom: 1px solid var(--border-col);
+    min-width: max-content;
+  }
+  .th {
+    flex: 0 0 auto; height: 34px; padding: 0 10px; display: flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 600; color: var(--muted); text-transform: none;
+    border-right: 1px solid var(--border-col); user-select: none; cursor: pointer;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .th:hover { color: var(--fg); background: var(--surface-2); }
+  .th.idx { width: 58px; justify-content: flex-end; cursor: default; color: var(--muted); }
+  .th .sort-ind { color: var(--prism-accent); font-size: 10px; }
+  .spacer { position: relative; min-width: max-content; }
+  .row {
+    position: absolute; left: 0; right: 0; height: var(--row-h); display: flex;
+    border-bottom: 1px solid color-mix(in srgb, var(--border-col) 65%, transparent);
+    cursor: pointer; transition: background 90ms ease;
+  }
+  .row:hover { background: color-mix(in srgb, var(--prism-accent-soft) 55%, transparent); }
+  .row.selected { background: var(--prism-accent-soft); }
+  .td {
+    flex: 0 0 auto; height: var(--row-h); line-height: var(--row-h); padding: 0 10px;
+    border-right: 1px solid color-mix(in srgb, var(--border-col) 50%, transparent);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    font-family: var(--mono); font-size: 12px;
+  }
+  .td.idx { width: 58px; text-align: right; color: var(--muted); font-size: 11px; }
+  .v-num { color: var(--added); text-align: right; font-variant-numeric: tabular-nums; }
+  .v-bool { color: #a78bfa; }
+  .v-null { color: var(--muted); font-style: italic; }
+  .v-obj { color: var(--prism-accent); }
+  .drawer {
+    width: 360px; max-width: 45vw; background: var(--surface);
+    border-left: 1px solid var(--border-col); display: flex; flex-direction: column;
+    flex-shrink: 0;
+  }
+  .drawer.hidden { display: none; }
+  .drawer-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 10px 12px; border-bottom: 1px solid var(--border-col);
+  }
+  .drawer-title { font-weight: 600; font-size: 12px; color: var(--fg); }
+  .drawer-actions { display: flex; gap: 6px; }
+  .drawer-body { flex: 1; overflow: auto; padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; }
+  .field-card {
+    background: var(--bg); border: 1px solid var(--border-col); border-radius: 8px; padding: 8px 10px;
+  }
+  .field-key {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; font-weight: 600; color: var(--prism-accent); margin-bottom: 4px;
+    font-family: var(--mono);
+  }
+  .field-val {
+    margin: 0; font-family: var(--mono); font-size: 12px; color: var(--fg);
+    white-space: pre-wrap; word-break: break-word; max-height: 220px; overflow: auto;
+  }
+  .empty {
+    padding: 48px 24px; text-align: center; color: var(--muted); font-size: 13px;
+  }
+  .toast {
+    position: fixed; bottom: 14px; right: 16px; padding: 6px 12px; border-radius: 8px;
+    background: var(--surface-2); border: 1px solid var(--prism-accent); color: var(--fg);
+    font-size: 12px; opacity: 0; pointer-events: none; transition: opacity 150ms ease; z-index: 10;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="toolbar">
+    <span class="brand">◆ Omni Tabular</span>
+    <input id="search" class="search" type="search" placeholder="Filter rows across all columns…" autocomplete="off">
+    <select id="formatSelect" title="Format override">
+      <option value="auto">Format: Auto</option>
+      <option value="jsonl">JSONL</option>
+      <option value="csv">CSV</option>
+      <option value="tsv">TSV</option>
+    </select>
+    <button id="exportBtn" type="button" title="Export filtered rows as CSV">Export CSV</button>
+    <span id="stats" class="stats">Loading…</span>
+  </div>
+  <div class="workspace">
+    <div class="grid-wrap">
+      <div id="viewport" class="viewport">
+        <div id="headerRow" class="header-row"></div>
+        <div id="spacer" class="spacer"></div>
+        <div id="emptyState" class="empty" style="display:none">No rows match the current filter.</div>
+      </div>
+    </div>
+    <aside id="drawer" class="drawer hidden">
+      <div class="drawer-head">
+        <span id="drawerTitle" class="drawer-title">Row Detail</span>
+        <div class="drawer-actions">
+          <button id="copyRowBtn" type="button">Copy JSON</button>
+          <button id="closeDrawerBtn" type="button">✕</button>
+        </div>
+      </div>
+      <div id="drawerBody" class="drawer-body"></div>
+    </aside>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+<script>
+(function () {
+  'use strict';
+
+  var ROW_HEIGHT = 34;
+  var OVERSCAN = 12;
+
+  var rawText = '';
+  var detectedFormat = 'csv';
+  var columns = [];
+  var colWidths = [];
+  var allRows = [];
+  var filteredIndices = [];
+  var sortCol = -1;
+  var sortDir = 0; // 0 none, 1 asc, -1 desc
+  var selectedRowIdx = -1;
+  var filterTimer = null;
+  var toastTimer = null;
+
+  var searchEl = document.getElementById('search');
+  var formatEl = document.getElementById('formatSelect');
+  var exportBtn = document.getElementById('exportBtn');
+  var statsEl = document.getElementById('stats');
+  var viewportEl = document.getElementById('viewport');
+  var headerRowEl = document.getElementById('headerRow');
+  var spacerEl = document.getElementById('spacer');
+  var emptyEl = document.getElementById('emptyState');
+  var drawerEl = document.getElementById('drawer');
+  var drawerTitleEl = document.getElementById('drawerTitle');
+  var drawerBodyEl = document.getElementById('drawerBody');
+  var copyRowBtn = document.getElementById('copyRowBtn');
+  var closeDrawerBtn = document.getElementById('closeDrawerBtn');
+  var toastEl = document.getElementById('toast');
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1800);
+  }
+
+  function detectFormat(text) {
+    var lines = text.split(/\r?\n/);
+    var sample = [];
+    for (var i = 0; i < lines.length && sample.length < 8; i++) {
+      var trimmed = lines[i].trim();
+      if (trimmed) sample.push(trimmed);
+    }
+    if (sample.length === 0) return 'csv';
+    var jsonOk = 0;
+    for (var j = 0; j < sample.length; j++) {
+      var ch = sample[j][0];
+      if (ch === '{' || ch === '[') {
+        try { JSON.parse(sample[j]); jsonOk++; } catch (_) {}
+      }
+    }
+    if (jsonOk >= Math.ceil(sample.length * 0.6)) return 'jsonl';
+    var tabs = (sample[0].match(/\t/g) || []).length;
+    var commas = (sample[0].match(/,/g) || []).length;
+    return tabs > commas ? 'tsv' : 'csv';
+  }
+
+  function parseDelimited(text, delimiter) {
+    var records = [];
+    var row = [];
+    var cell = '';
+    var inQuotes = false;
+    var i = 0;
+    var len = text.length;
+    while (i < len) {
+      var ch = text[i];
+      if (inQuotes) {
+        if (ch === '"') {
+          if (i + 1 < len && text[i + 1] === '"') {
+            cell += '"';
+            i += 2;
+          } else {
+            inQuotes = false;
+            i += 1;
+          }
+        } else {
+          cell += ch;
+          i += 1;
+        }
+      } else {
+        if (ch === '"' && cell.length === 0) {
+          inQuotes = true;
+          i += 1;
+        } else if (ch === delimiter) {
+          row.push(cell);
+          cell = '';
+          i += 1;
+        } else if (ch === '\r' || ch === '\n') {
+          row.push(cell);
+          cell = '';
+          if (row.length > 1 || row[0] !== '') records.push(row);
+          row = [];
+          if (ch === '\r' && i + 1 < len && text[i + 1] === '\n') i += 2;
+          else i += 1;
+        } else {
+          cell += ch;
+          i += 1;
+        }
+      }
+    }
+    if (cell.length > 0 || row.length > 0) {
+      row.push(cell);
+      if (row.length > 1 || row[0] !== '') records.push(row);
+    }
+    if (records.length === 0) return { cols: [], rows: [] };
+    var cols = records[0].map(function (h, idx) { return h.trim() || ('col_' + (idx + 1)); });
+    var rows = [];
+    for (var r = 1; r < records.length; r++) {
+      var rec = records[r];
+      var out = new Array(cols.length);
+      for (var c = 0; c < cols.length; c++) {
+        out[c] = c < rec.length ? rec[c] : '';
+      }
+      rows.push({ cells: out, raw: null, line: r + 1 });
+    }
+    return { cols: cols, rows: rows };
+  }
+
+  function parseJsonl(text) {
+    var lines = text.split(/\r?\n/);
+    var colMap = new Map();
+    var cols = [];
+    var parsedItems = [];
+    for (var i = 0; i < lines.length; i++) {
+      var trimmed = lines[i].trim();
+      if (!trimmed) continue;
+      var obj;
+      try {
+        obj = JSON.parse(trimmed);
+      } catch (e) {
+        obj = { _parseError: String(e && e.message || e), _rawLine: trimmed };
+      }
+      if (obj === null || typeof obj !== 'object' || Array.isArray(obj)) {
+        obj = { value: obj };
+      }
+      var keys = Object.keys(obj);
+      for (var k = 0; k < keys.length; k++) {
+        if (!colMap.has(keys[k])) {
+          colMap.set(keys[k], cols.length);
+          cols.push(keys[k]);
+        }
+      }
+      parsedItems.push({ obj: obj, line: i + 1 });
+    }
+    var rows = parsedItems.map(function (item) {
+      var cells = new Array(cols.length);
+      for (var c = 0; c < cols.length; c++) {
+        cells[c] = Object.prototype.hasOwnProperty.call(item.obj, cols[c]) ? item.obj[cols[c]] : undefined;
+      }
+      return { cells: cells, raw: item.obj, line: item.line };
+    });
+    return { cols: cols, rows: rows };
+  }
+
+  function formatCell(val) {
+    if (val === undefined || val === null || val === '') return { text: val === '' ? '' : 'null', cls: 'v-null' };
+    if (typeof val === 'number') return { text: String(val), cls: 'v-num' };
+    if (typeof val === 'boolean') return { text: String(val), cls: 'v-bool' };
+    if (typeof val === 'object') {
+      try { return { text: JSON.stringify(val), cls: 'v-obj' }; } catch (_) { return { text: '[Object]', cls: 'v-obj' }; }
+    }
+    var str = String(val);
+    if (/^-?\d+(?:\.\d+)?$/.test(str)) return { text: str, cls: 'v-num' };
+    if (str === 'true' || str === 'false') return { text: str, cls: 'v-bool' };
+    return { text: str, cls: '' };
+  }
+
+  function computeColWidths() {
+    colWidths = columns.map(function (col, c) {
+      var maxLen = Math.min(36, Math.max(8, col.length + 3));
+      var sampleLimit = Math.min(allRows.length, 60);
+      for (var i = 0; i < sampleLimit; i++) {
+        var txt = formatCell(allRows[i].cells[c]).text;
+        if (txt.length > maxLen) maxLen = Math.min(44, txt.length);
+      }
+      return Math.max(96, Math.min(340, maxLen * 8 + 24));
+    });
+  }
+
+  function rebuildData() {
+    var mode = formatEl.value === 'auto' ? detectFormat(rawText) : formatEl.value;
+    detectedFormat = mode;
+    var parsed = mode === 'jsonl'
+      ? parseJsonl(rawText)
+      : parseDelimited(rawText, mode === 'tsv' ? '\t' : ',');
+    columns = parsed.cols;
+    allRows = parsed.rows;
+    sortCol = -1;
+    sortDir = 0;
+    selectedRowIdx = -1;
+    drawerEl.classList.add('hidden');
+    computeColWidths();
+    renderHeader();
+    applyFilterAndSort();
+  }
+
+  function renderHeader() {
+    headerRowEl.innerHTML = '';
+    var idxEl = document.createElement('div');
+    idxEl.className = 'th idx';
+    idxEl.textContent = '#';
+    headerRowEl.appendChild(idxEl);
+
+    for (var c = 0; c < columns.length; c++) {
+      (function (colIndex) {
+        var th = document.createElement('div');
+        th.className = 'th';
+        th.style.width = colWidths[colIndex] + 'px';
+        th.title = columns[colIndex];
+        var label = document.createElement('span');
+        label.textContent = columns[colIndex];
+        th.appendChild(label);
+        if (sortCol === colIndex && sortDir !== 0) {
+          var ind = document.createElement('span');
+          ind.className = 'sort-ind';
+          ind.textContent = sortDir === 1 ? '▲' : '▼';
+          th.appendChild(ind);
+        }
+        th.addEventListener('click', function () {
+          if (sortCol === colIndex) {
+            sortDir = sortDir === 1 ? -1 : (sortDir === -1 ? 0 : 1);
+            if (sortDir === 0) sortCol = -1;
+          } else {
+            sortCol = colIndex;
+            sortDir = 1;
+          }
+          renderHeader();
+          applyFilterAndSort();
+        });
+        headerRowEl.appendChild(th);
+      })(c);
+    }
+  }
+
+  function compareValues(a, b) {
+    if (a === b) return 0;
+    if (a === undefined || a === null || a === '') return 1;
+    if (b === undefined || b === null || b === '') return -1;
+    var na = typeof a === 'number' ? a : Number(a);
+    var nb = typeof b === 'number' ? b : Number(b);
+    if (!Number.isNaN(na) && !Number.isNaN(nb) && String(a).trim() !== '' && String(b).trim() !== '') {
+      return na - nb;
+    }
+    var sa = typeof a === 'object' ? JSON.stringify(a) : String(a);
+    var sb = typeof b === 'object' ? JSON.stringify(b) : String(b);
+    return sa.localeCompare(sb, undefined, { numeric: true, sensitivity: 'base' });
+  }
+
+  function applyFilterAndSort() {
+    var query = searchEl.value.trim().toLowerCase();
+    filteredIndices = [];
+    for (var i = 0; i < allRows.length; i++) {
+      if (!query) {
+        filteredIndices.push(i);
+        continue;
+      }
+      var cells = allRows[i].cells;
+      var hit = false;
+      for (var c = 0; c < cells.length; c++) {
+        var v = cells[c];
+        if (v === undefined || v === null) continue;
+        var s = typeof v === 'object' ? JSON.stringify(v) : String(v);
+        if (s.toLowerCase().indexOf(query) !== -1) {
+          hit = true;
+          break;
+        }
+      }
+      if (hit) filteredIndices.push(i);
+    }
+
+    if (sortCol >= 0 && sortDir !== 0) {
+      var col = sortCol;
+      var dir = sortDir;
+      filteredIndices.sort(function (ia, ib) {
+        return compareValues(allRows[ia].cells[col], allRows[ib].cells[col]) * dir;
+      });
+    }
+
+    var totalWidth = 58 + colWidths.reduce(function (acc, w) { return acc + w; }, 0);
+    headerRowEl.style.width = totalWidth + 'px';
+    spacerEl.style.width = totalWidth + 'px';
+    spacerEl.style.height = (filteredIndices.length * ROW_HEIGHT) + 'px';
+    emptyEl.style.display = filteredIndices.length === 0 ? 'block' : 'none';
+    statsEl.textContent = detectedFormat.toUpperCase() + ' · ' +
+      filteredIndices.length.toLocaleString() + ' / ' + allRows.length.toLocaleString() +
+      ' rows · ' + columns.length + ' cols';
+    viewportEl.scrollTop = 0;
+    renderVisibleRows();
+  }
+
+  function renderVisibleRows() {
+    var scrollTop = viewportEl.scrollTop;
+    var viewHeight = viewportEl.clientHeight || 600;
+    var start = Math.max(0, Math.floor(scrollTop / ROW_HEIGHT) - OVERSCAN);
+    var end = Math.min(filteredIndices.length, Math.ceil((scrollTop + viewHeight) / ROW_HEIGHT) + OVERSCAN);
+
+    var frag = document.createDocumentFragment();
+    for (var i = start; i < end; i++) {
+      var rowIdx = filteredIndices[i];
+      var record = allRows[rowIdx];
+      var rowEl = document.createElement('div');
+      rowEl.className = 'row' + (rowIdx === selectedRowIdx ? ' selected' : '');
+      rowEl.style.top = (i * ROW_HEIGHT) + 'px';
+      rowEl.dataset.rowIdx = String(rowIdx);
+
+      var idxCell = document.createElement('div');
+      idxCell.className = 'td idx';
+      idxCell.textContent = String(rowIdx + 1);
+      idxCell.title = 'Line ' + record.line;
+      rowEl.appendChild(idxCell);
+
+      for (var c = 0; c < columns.length; c++) {
+        var td = document.createElement('div');
+        var formatted = formatCell(record.cells[c]);
+        td.className = 'td' + (formatted.cls ? ' ' + formatted.cls : '');
+        td.style.width = colWidths[c] + 'px';
+        td.textContent = formatted.text;
+        rowEl.appendChild(td);
+      }
+      frag.appendChild(rowEl);
+    }
+    spacerEl.innerHTML = '';
+    spacerEl.appendChild(frag);
+  }
+
+  function openDrawer(rowIdx) {
+    selectedRowIdx = rowIdx;
+    var record = allRows[rowIdx];
+    if (!record) return;
+    drawerTitleEl.textContent = 'Row #' + record.line;
+    drawerBodyEl.innerHTML = '';
+    for (var c = 0; c < columns.length; c++) {
+      var card = document.createElement('div');
+      card.className = 'field-card';
+      var keyEl = document.createElement('div');
+      keyEl.className = 'field-key';
+      keyEl.textContent = columns[c];
+      var valEl = document.createElement('pre');
+      valEl.className = 'field-val';
+      var rawVal = record.cells[c];
+      if (rawVal !== null && typeof rawVal === 'object') {
+        valEl.textContent = JSON.stringify(rawVal, null, 2);
+      } else if (rawVal === undefined) {
+        valEl.textContent = 'undefined';
+      } else {
+        valEl.textContent = String(rawVal);
+      }
+      card.appendChild(keyEl);
+      card.appendChild(valEl);
+      drawerBodyEl.appendChild(card);
+    }
+    drawerEl.classList.remove('hidden');
+    renderVisibleRows();
+  }
+
+  function rowToObject(record) {
+    if (record.raw) return record.raw;
+    var obj = {};
+    for (var c = 0; c < columns.length; c++) obj[columns[c]] = record.cells[c];
+    return obj;
+  }
+
+  function escapeCsvCell(v) {
+    var s = v === undefined || v === null ? '' : (typeof v === 'object' ? JSON.stringify(v) : String(v));
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+
+  spacerEl.addEventListener('click', function (ev) {
+    var rowEl = ev.target && ev.target.closest ? ev.target.closest('.row') : null;
+    if (!rowEl) return;
+    var idx = Number(rowEl.dataset.rowIdx);
+    if (!Number.isNaN(idx)) openDrawer(idx);
+  });
+
+  viewportEl.addEventListener('scroll', renderVisibleRows, { passive: true });
+  window.addEventListener('resize', renderVisibleRows);
+
+  searchEl.addEventListener('input', function () {
+    clearTimeout(filterTimer);
+    filterTimer = setTimeout(applyFilterAndSort, 120);
+  });
+
+  formatEl.addEventListener('change', rebuildData);
+
+  closeDrawerBtn.addEventListener('click', function () {
+    selectedRowIdx = -1;
+    drawerEl.classList.add('hidden');
+    renderVisibleRows();
+  });
+
+  copyRowBtn.addEventListener('click', function () {
+    if (selectedRowIdx < 0 || !allRows[selectedRowIdx]) return;
+    var payload = JSON.stringify(rowToObject(allRows[selectedRowIdx]), null, 2);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(payload).then(function () {
+        showToast('Copied row JSON to clipboard');
+      }, function () {
+        showToast('Clipboard permission denied');
+      });
+    }
+  });
+
+  exportBtn.addEventListener('click', function () {
+    var lines = [columns.map(escapeCsvCell).join(',')];
+    for (var i = 0; i < filteredIndices.length; i++) {
+      var cells = allRows[filteredIndices[i]].cells;
+      lines.push(cells.map(escapeCsvCell).join(','));
+    }
+    var csv = lines.join('\n') + '\n';
+    if (window.orca && window.orca.files && typeof window.orca.files.saveAs === 'function') {
+      window.orca.files.saveAs({
+        suggestedName: 'omni-tabular-export.csv',
+        mimeType: 'text/csv',
+        data: csv
+      }).then(function (res) {
+        if (res && res.status === 'saved') showToast('Saved CSV export');
+      }, function (err) {
+        showToast('Export failed: ' + (err && err.message || err));
+      });
+    } else {
+      showToast('Save dialog requires Orca desktop frame');
+    }
+  });
+
+  function loadDocument(doc) {
+    if (!doc || !doc.content) return;
+    rawText = doc.content.kind === 'text' ? doc.content.text : '';
+    rebuildData();
+  }
+
+  if (window.orca && window.orca.document) {
+    window.orca.document.get().then(loadDocument);
+    window.orca.document.onDidChange(loadDocument);
+  } else {
+    statsEl.textContent = 'Standby (Orca document bridge unavailable)';
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+Obsidian Prism for Orca (orca-obsidian-prism) — Unofficial Community Port
+Port Maintainer: xiaoyu-996 (https://github.com/xiaoyu-996/orca-obsidian-prism)
+Date of Port / Modification: 2026-12-16
+
+Original Project: Obsidian Prism (黑曜棱镜)
+Original Author:  RMvdesi
+Original Source:  https://github.com/RMvdesi/obsidian-prism (baseline v1.1.0-beta.5, commit 41c4070)
+Original Copyright (C) 2026 RMvdesi
+
+Target Host Compatibility Reference (Zero Orca Source Code Included):
+  - Orca (https://github.com/stablyai/orca), Copyright (c) 2026 Lovecast Inc. — MIT License
+
+================================================================================
+1. PROMINENT MODIFICATION & PORT NOTICE (GPL-3.0 Sections 5(a) & 7(b)-(e))
+================================================================================
+
+This repository (`xiaoyu-996/orca-obsidian-prism`) is an independent, unofficial
+community port adapting the UI architecture, palettes, optics concepts, pixel
+mascot tavern, thought translator, and telemetry widgets of Obsidian Prism
+(`https://github.com/RMvdesi/obsidian-prism`, Copyright (C) 2026 RMvdesi) to the
+Orca desktop workbench (`https://github.com/stablyai/orca`, v1.4.300+).
+
+Summary of Port & Modifications (2026-12-16):
+  - Re-implemented as a standalone, zero-dependency Node.js 22+ monorepo
+    consisting of `packages/prism-shared`, `packages/orca-plugin-prism` (Track A
+    Orca Manifest v2 Trusted-Worker Plugin), and `packages/orca-prism-companion`
+    (Track B Zero-Port DevToolsActivePort CDP Optical Companion).
+  - Mapped palettes to Orca's 78 official app theme tokens and 22 terminal keys,
+    added 26-agent Agent-Aware accent resolution, Omni Tabular/SVG custom editors,
+    native `.codex-pet` bundles, and cross-platform shortcut patching/restoration.
+  - Removed all original Antigravity host code and included zero Orca source code.
+
+NON-ENDORSEMENT & NON-AFFILIATION:
+  - This community port is NOT an official release of Obsidian Prism or RMvdesi,
+    and is NOT affiliated with or endorsed by RMvdesi, Lovecast Inc. / Stably AI
+    (Orca), or Google LLC (Antigravity).
+  - "Obsidian Prism", "Orca", "Antigravity", and "Google" are referenced solely
+    for descriptive attribution and compatibility purposes.
+
+================================================================================
+2. PRIMARY LICENSE & DOWNSTREAM OBLIGATIONS (GPL-3.0-only + Section 7)
+================================================================================
+
+In compliance with the GNU General Public License v3.0 (`GPL-3.0-only`) of
+Obsidian Prism, this entire derivative work is licensed under `GPL-3.0-only`.
+See the verbatim `LICENSE` file in the root directory for the full license text.
+
+Pursuant to Sections 4, 5, and 7 of the GNU General Public License v3.0, any
+person or entity distributing copies, modified versions, ports, repackaged
+installers, or derivative works based on this repository or Obsidian Prism MUST:
+
+  (a) Copyleft / Open-Source Reciprocity (Sections 5 & 6):
+      License any distributed modified or derivative work as a whole at no charge
+      under GNU General Public License v3.0, with complete corresponding source
+      code made publicly accessible.
+
+  (b) Preservation of Legal & Attribution Notices (Section 7(b)):
+      Retain all copyright notices, this `NOTICE` file, `THIRD_PARTY_NOTICES.md`,
+      and visible attribution crediting the original project and author:
+        - Original Project: Obsidian Prism
+        - Original Author:  RMvdesi
+        - Original Source:  https://github.com/RMvdesi/obsidian-prism
+        - Community Port:   https://github.com/xiaoyu-996/orca-obsidian-prism
+      If a derivative work includes an interactive settings or "About" UI where
+      legal notices or credits are displayed, equivalent attribution MUST be
+      preserved.
+
+  (c) Prominent Modification Marking & Non-Endorsement (Sections 5(a), 7(c)-(e)):
+      Clearly mark modified files and derivative distributions with the date and
+      nature of changes, and do NOT use "Obsidian Prism", "RMvdesi", "Orca", or
+      "Lovecast Inc. / Stably AI" to imply official endorsement without prior
+      written permission.
+
+================================================================================
+3. PRESERVED UPSTREAM OPEN-SOURCE CREDITS (FROM OBSIDIAN PRISM)
+================================================================================
+
+Obsidian Prism (RMvdesi/obsidian-prism) incorporates and builds upon concepts
+and components from the following permissively licensed (MIT) open-source
+projects, whose notices are preserved in full in `THIRD_PARTY_NOTICES.md`:
+
+  - 0DNANCY/agy-claude-style (https://github.com/0DNANCY/agy-claude-style)
+    Copyright (c) 2026 0DNANCY — MIT License
+  - ATtacK030130/antigrative-dashboard v0.9.1 (https://github.com/ATtacK030130/antigrative-dashboard)
+    Copyright (c) 2026 AG Pulse contributors — MIT License
+  - LLYSH-HANNARI/antigravity-Codex-Claude-effort-slider (https://github.com/LLYSH-HANNARI/antigravity-Codex-Claude-effort-slider)
+    Copyright (c) 2026 月上寒 / LLYSH-HANNARI — MIT License
+  - yiheng8023/antigravity-chinese v3.3.63 (https://github.com/yiheng8023/antigravity-chinese)
+    Copyright (c) 2026 Antigravity Chinese Localization Contributors — MIT License
+  - wp3171216237/dsh-TUI (https://github.com/wp3171216237/dsh-TUI)
+    Copyright (c) 2026 chimney (@wp3171216237) — MIT License
+
+Design & interaction inspiration also credited to:
+  - RMvdesi/prism-periodic-console (https://github.com/RMvdesi/prism-periodic-console, GPL-3.0)
+  - Nwflower/dsh-claude-style
+  - Microqian2th/dsh-codex-effort-slider
+  - mobius/dsh-performance-slider
+  - claudenoshujin/claude-web (Mascot Pile & Micro-Ecology Interaction Inspiration)

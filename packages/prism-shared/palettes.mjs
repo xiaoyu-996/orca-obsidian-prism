@@ -1,0 +1,343 @@
+// Strict Orca Plugin Theme & Terminal Theme Generator (78 Official App Tokens + ANSI 16 Terminal Palette)
+// Every generated value is strict hex (#rrggbb / #rrggbbaa) so Orca's `parsePluginAppThemeArtifact(..., 'strict')`
+// and `appearance.apply` validate with 0 warnings.
+
+import { resolveAccentTokens } from './agent-accents.mjs';
+
+export const BASE_SURFACES = Object.freeze({
+  obsidian: Object.freeze({
+    base: 'dark',
+    bg: '#0e0e11',
+    editor: '#0b0c0f',
+    fg: '#f1f5f9',
+    card: '#14151a',
+    popover: '#17181e',
+    secondary: '#1b1d24',
+    secondaryFg: '#cbd5e1',
+    muted: '#181a20',
+    mutedFg: '#94a3b8',
+    border: '#252833',
+    floatingBorder: '#313544',
+    separator: '#222530',
+    input: '#1c1e26',
+    sidebar: '#0b0b0e',
+    sidebarFg: '#cbd5e1',
+    sidebarBorder: '#1d1f28',
+    tabBar: '#0a0a0d',
+    tabInactive: '#101116',
+    codeBlock: '#0a0b0e',
+    inlineCode: '#1b1e28',
+    userMsg: '#181a23',
+    diffAdded: '#34d399',
+    diffAddedBg: '#0d2920',
+    diffAddedEmph: '#134232',
+    diffRemoved: '#f87171',
+    diffRemovedBg: '#2c1215',
+    diffRemovedEmph: '#4a1b20'
+  }),
+  warm: Object.freeze({
+    base: 'dark',
+    bg: '#171412',
+    editor: '#14110f',
+    fg: '#f5efe6',
+    card: '#211c19',
+    popover: '#241f1b',
+    secondary: '#28221e',
+    secondaryFg: '#d7cdc0',
+    muted: '#221d1a',
+    mutedFg: '#a6998a',
+    border: '#342d27',
+    floatingBorder: '#453b33',
+    separator: '#2e2722',
+    input: '#2a241f',
+    sidebar: '#120f0d',
+    sidebarFg: '#d7cdc0',
+    sidebarBorder: '#29231e',
+    tabBar: '#110e0c',
+    tabInactive: '#181412',
+    codeBlock: '#110f0d',
+    inlineCode: '#29221d',
+    userMsg: '#26201b',
+    diffAdded: '#58b885',
+    diffAddedBg: '#162a1f',
+    diffAddedEmph: '#1f402e',
+    diffRemoved: '#e56b5d',
+    diffRemovedBg: '#2e1815',
+    diffRemovedEmph: '#4a231e'
+  }),
+  crystal: Object.freeze({
+    base: 'light',
+    bg: '#f6f8fc',
+    editor: '#ffffff',
+    fg: '#0f172a',
+    card: '#ffffff',
+    popover: '#ffffff',
+    secondary: '#eef2f8',
+    secondaryFg: '#334155',
+    muted: '#f1f5f9',
+    mutedFg: '#64748b',
+    border: '#dce3ee',
+    floatingBorder: '#cbd5e1',
+    separator: '#e2e8f0',
+    input: '#e2e8f0',
+    sidebar: '#eff3f9',
+    sidebarFg: '#334155',
+    sidebarBorder: '#dde4ef',
+    tabBar: '#ebeef5',
+    tabInactive: '#eef2f8',
+    codeBlock: '#f0f4fa',
+    inlineCode: '#e7edf6',
+    userMsg: '#eaf0fa',
+    diffAdded: '#059669',
+    diffAddedBg: '#e6f9f1',
+    diffAddedEmph: '#c6f1df',
+    diffRemoved: '#dc2626',
+    diffRemovedBg: '#fdecec',
+    diffRemovedEmph: '#fbd2d2'
+  }),
+  alabaster: Object.freeze({
+    base: 'light',
+    bg: '#faf7f2',
+    editor: '#fffdf9',
+    fg: '#29221c',
+    card: '#fffcf7',
+    popover: '#fdf9f2',
+    secondary: '#f2ece3',
+    secondaryFg: '#53473b',
+    muted: '#f4efe7',
+    mutedFg: '#7c6f62',
+    border: '#e5ddd1',
+    floatingBorder: '#d6cbbd',
+    separator: '#e8e0d5',
+    input: '#e5ddd1',
+    sidebar: '#f3ede4',
+    sidebarFg: '#53473b',
+    sidebarBorder: '#e4dcd0',
+    tabBar: '#efe8dd',
+    tabInactive: '#f3ede3',
+    codeBlock: '#f4efe6',
+    inlineCode: '#ebe3d7',
+    userMsg: '#efe8dc',
+    diffAdded: '#2f855a',
+    diffAddedBg: '#e8f5ee',
+    diffAddedEmph: '#cbe9d8',
+    diffRemoved: '#c53030',
+    diffRemovedBg: '#fbeaea',
+    diffRemovedEmph: '#f5cece'
+  })
+});
+
+// Authentic neutral Orca built-in defaults (main.css zinc dark & neutral white light)
+// used when restoring appearance after switching palette back to 'host'.
+export const HOST_SURFACES = Object.freeze({
+  'host-dark': Object.freeze({
+    base: 'dark',
+    bg: '#141417',
+    editor: '#18181b',
+    fg: '#f0f0f2',
+    card: '#18181b',
+    popover: '#18181b',
+    secondary: '#242429',
+    secondaryFg: '#f0f0f2',
+    muted: '#222227',
+    mutedFg: '#a1a1aa',
+    border: '#27272a',
+    floatingBorder: '#3f3f46',
+    separator: '#27272a',
+    input: '#27272a',
+    sidebar: '#111114',
+    sidebarFg: '#f0f0f2',
+    sidebarBorder: '#242429',
+    tabBar: '#09090b',
+    tabInactive: '#111114',
+    codeBlock: '#101013',
+    inlineCode: '#222228',
+    userMsg: '#1f1f24',
+    diffAdded: '#34d399',
+    diffAddedBg: '#0e2920',
+    diffAddedEmph: '#144031',
+    diffRemoved: '#f87171',
+    diffRemovedBg: '#2d1316',
+    diffRemovedEmph: '#491c21'
+  }),
+  'host-light': Object.freeze({
+    base: 'light',
+    bg: '#ffffff',
+    editor: '#ffffff',
+    fg: '#0a0a0a',
+    card: '#ffffff',
+    popover: '#ffffff',
+    secondary: '#f5f5f5',
+    secondaryFg: '#171717',
+    muted: '#f5f5f5',
+    mutedFg: '#636366',
+    border: '#e5e5e5',
+    floatingBorder: '#d4d4d8',
+    separator: '#e5e5e5',
+    input: '#e5e5e5',
+    sidebar: '#fafafa',
+    sidebarFg: '#0a0a0a',
+    sidebarBorder: '#e5e5e5',
+    tabBar: '#f5f5f5',
+    tabInactive: '#efefef',
+    codeBlock: '#f7f7f8',
+    inlineCode: '#f0f0f2',
+    userMsg: '#f3f3f5',
+    diffAdded: '#15803d',
+    diffAddedBg: '#e8f8ee',
+    diffAddedEmph: '#ccf0da',
+    diffRemoved: '#dc2626',
+    diffRemovedBg: '#fdecec',
+    diffRemovedEmph: '#fbd5d5'
+  })
+});
+
+function resolveSurfaceAndAccent(surfaceId, accentTone, activeAgent) {
+  const isHost = Object.hasOwn(HOST_SURFACES, surfaceId);
+  const s = isHost ? HOST_SURFACES[surfaceId] : BASE_SURFACES[surfaceId] || BASE_SURFACES.obsidian;
+  const paletteKind = surfaceId === 'warm' || surfaceId === 'alabaster' ? 'warm' : 'obsidian';
+  const effectiveTone = isHost && accentTone === 'follow' ? 'mono' : accentTone;
+  const acc = resolveAccentTokens({
+    accentTone: effectiveTone,
+    palette: paletteKind,
+    mode: s.base,
+    activeAgent
+  });
+  return { s, acc };
+}
+
+export function buildOrcaAppThemeArtifact({
+  surfaceId = 'obsidian',
+  accentTone = 'follow',
+  activeAgent = null,
+  background = undefined
+} = {}) {
+  const { s, acc } = resolveSurfaceAndAccent(surfaceId, accentTone, activeAgent);
+
+  const artifact = {
+    schemaVersion: 1,
+    base: s.base,
+    tokens: {
+      '--background': s.bg,
+      '--editor-surface': s.editor,
+      '--foreground': s.fg,
+      '--card': s.card,
+      '--card-foreground': s.fg,
+      '--popover': s.popover,
+      '--popover-foreground': s.fg,
+      '--primary': acc.primary,
+      '--primary-foreground': acc.primaryFg,
+      '--secondary': s.secondary,
+      '--secondary-foreground': s.secondaryFg,
+      '--muted': s.muted,
+      '--muted-foreground': s.mutedFg,
+      '--accent': acc.soft,
+      '--accent-foreground': s.fg,
+      '--border': s.border,
+      '--floating-border': s.floatingBorder,
+      '--menu-separator': s.separator,
+      '--input': s.input,
+      '--ring': acc.ring,
+      '--chart-1': acc.primary,
+      '--chart-2': s.diffAdded,
+      '--chart-3': s.base === 'dark' ? '#fbbf24' : '#d97706',
+      '--chart-4': s.base === 'dark' ? '#a78bfa' : '#7c3aed',
+      '--chart-5': s.diffRemoved,
+      '--sidebar': s.sidebar,
+      '--sidebar-foreground': s.sidebarFg,
+      '--sidebar-primary': acc.primary,
+      '--sidebar-primary-foreground': acc.primaryFg,
+      '--sidebar-accent': acc.soft,
+      '--sidebar-accent-foreground': s.fg,
+      '--sidebar-border': s.sidebarBorder,
+      '--sidebar-ring': acc.ring,
+      '--worktree-sidebar': s.sidebar,
+      '--worktree-sidebar-foreground': s.sidebarFg,
+      '--worktree-sidebar-accent': s.secondary,
+      '--worktree-sidebar-accent-foreground': s.fg,
+      '--worktree-sidebar-border': s.sidebarBorder,
+      '--worktree-sidebar-section-divider': s.separator,
+      '--worktree-sidebar-ring': acc.ring,
+      '--worktree-sidebar-active': acc.soft,
+      '--worktree-sidebar-active-border': acc.border,
+      '--host-badge': acc.soft,
+      '--host-badge-foreground': acc.primary,
+      '--tab-bar': s.tabBar,
+      '--tab-active': s.bg,
+      '--tab-active-foreground': s.fg,
+      '--tab-inactive': s.tabInactive,
+      '--tab-inactive-foreground': s.mutedFg,
+      '--split-divider': s.border,
+      '--split-divider-hover': acc.primary,
+      '--chat-user-message': s.userMsg,
+      '--chat-bold-foreground': s.fg,
+      '--chat-muted-foreground': s.mutedFg,
+      '--chat-inline-code': s.inlineCode,
+      '--chat-inline-code-foreground': acc.primary,
+      '--chat-inline-code-border': s.border,
+      '--chat-code-block': s.codeBlock,
+      '--chat-selection': acc.soft,
+      '--chat-selection-foreground': s.fg,
+      '--text-link': acc.primary,
+      '--theme-accent-foreground': acc.primaryFg,
+      '--editor-selection': acc.soft,
+      '--diff-added': s.diffAdded,
+      '--diff-added-background': s.diffAddedBg,
+      '--diff-added-emphasis': s.diffAddedEmph,
+      '--diff-added-gutter': s.diffAddedBg,
+      '--diff-removed': s.diffRemoved,
+      '--diff-removed-background': s.diffRemovedBg,
+      '--diff-removed-emphasis': s.diffRemovedEmph,
+      '--diff-removed-gutter': s.diffRemovedBg,
+      '--git-decoration-added': s.diffAdded,
+      '--git-decoration-modified': s.base === 'dark' ? '#fbbf24' : '#d97706',
+      '--git-decoration-deleted': s.diffRemoved,
+      '--git-decoration-renamed': acc.primary,
+      '--git-decoration-untracked': s.diffAdded,
+      '--git-decoration-copied': acc.primary,
+      '--git-decoration-ignored': s.mutedFg
+    }
+  };
+  if (background) {
+    artifact.background = background;
+  }
+  return artifact;
+}
+
+export function buildOrcaTerminalThemeArtifact({
+  surfaceId = 'obsidian',
+  accentTone = 'follow',
+  activeAgent = null
+} = {}) {
+  const { s, acc } = resolveSurfaceAndAccent(surfaceId, accentTone, activeAgent);
+  const isDark = s.base === 'dark';
+
+  return {
+    schemaVersion: 1,
+    mode: s.base,
+    terminal: {
+      background: s.editor,
+      foreground: s.fg,
+      cursor: acc.primary,
+      cursorAccent: s.editor,
+      selectionBackground: acc.border,
+      selectionForeground: s.fg,
+      black: isDark ? '#15171e' : '#1e293b',
+      red: s.diffRemoved,
+      green: s.diffAdded,
+      yellow: isDark ? '#fbbf24' : '#b45309',
+      blue: isDark ? '#60a5fa' : '#2563eb',
+      magenta: isDark ? '#c084fc' : '#7c3aed',
+      cyan: isDark ? '#38bdf8' : '#0284c7',
+      white: isDark ? '#cbd5e1' : '#64748b',
+      brightBlack: isDark ? '#64748b' : '#475569',
+      brightRed: isDark ? '#fca5a5' : '#dc2626',
+      brightGreen: isDark ? '#6ee7b7' : '#059669',
+      brightYellow: isDark ? '#fde68a' : '#d97706',
+      brightBlue: isDark ? '#93c5fd' : '#1d4ed8',
+      brightMagenta: isDark ? '#d8b4fe' : '#6d28d9',
+      brightCyan: isDark ? '#7dd3fc' : '#0369a1',
+      brightWhite: isDark ? '#f8fafc' : '#0f172a'
+    }
+  };
+}

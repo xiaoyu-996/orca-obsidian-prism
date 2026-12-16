@@ -1,0 +1,47 @@
+{
+  "name": "orca-obsidian-prism",
+  "version": "1.1.0",
+  "description": "Unofficial community port of Obsidian Prism (RMvdesi/obsidian-prism) for Orca (stablyai/orca) — 78-token Agent-Aware palettes, 300Hz zero-port CDP optics, pixel mascot tavern, 1D shallow-water context vial, and Omni custom editors.",
+  "license": "GPL-3.0-only",
+  "author": "xiaoyu-996 (Orca community port), based on Obsidian Prism by RMvdesi",
+  "private": true,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xiaoyu-996/orca-obsidian-prism.git"
+  },
+  "homepage": "https://github.com/xiaoyu-996/orca-obsidian-prism#readme",
+  "bugs": {
+    "url": "https://github.com/xiaoyu-996/orca-obsidian-prism/issues"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "keywords": [
+    "orca",
+    "orca-plugin",
+    "obsidian-prism",
+    "theme",
+    "optical-ui",
+    "webgl2",
+    "cdp",
+    "thought-translator",
+    "codex-pet"
+  ],
+  "scripts": {
+    "build": "node packages/orca-plugin-prism/scripts/build.mjs",
+    "pretest": "npm run build",
+    "test": "node --test test/orca-port/prism-orca-suite.test.mjs",
+    "orca:build": "node packages/orca-plugin-prism/scripts/build.mjs",
+    "orca:validate": "orca plugin validate packages/orca-plugin-prism && orca plugin check packages/orca-plugin-prism",
+    "orca:contracts": "node scripts/check-orca-contracts.mjs",
+    "orca:companion": "node packages/orca-prism-companion/src/index.mjs --watch",
+    "orca:companion:once": "node packages/orca-prism-companion/src/index.mjs --once",
+    "orca:companion:check": "node packages/orca-prism-companion/src/index.mjs --check",
+    "orca:companion:remove": "node packages/orca-prism-companion/src/index.mjs --teardown",
+    "orca:install": "node tools/install-orca-plugin.mjs --install",
+    "orca:uninstall": "node tools/install-orca-plugin.mjs --uninstall",
+    "orca:status": "node tools/install-orca-plugin.mjs --status",
+    "orca:test": "npm run build && node --test test/orca-port/prism-orca-suite.test.mjs"
+  }
+}

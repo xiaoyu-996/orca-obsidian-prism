@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omni SVG · Obsidian Prism</title>
+<style>
+  :root {
+    --bg: var(--editor-surface, #0b0c0f);
+    --surface: var(--card, #14151a);
+    --surface-2: var(--secondary, #1b1d24);
+    --fg: var(--foreground, #f1f5f9);
+    --muted: var(--muted-foreground, #94a3b8);
+    --border-col: var(--border, #252833);
+    --prism-accent: var(--primary, #60a5fa);
+    --prism-accent-soft: color-mix(in srgb, var(--prism-accent) 16%, transparent);
+    --prism-accent-fg: var(--primary-foreground, #081120);
+    --danger: var(--diff-removed, #f87171);
+    --mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 13px;
+  }
+  .shell { display: flex; flex-direction: column; width: 100%; height: 100%; }
+  .toolbar {
+    display: flex; align-items: center; gap: 6px; padding: 8px 12px; flex-wrap: wrap;
+    background: var(--surface); border-bottom: 1px solid var(--border-col); flex-shrink: 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 12px;
+    color: var(--prism-accent); padding: 3px 8px; border-radius: 6px;
+    background: var(--prism-accent-soft); border: 1px solid color-mix(in srgb, var(--prism-accent) 36%, var(--border-col)); margin-right: 4px;
+  }
+  button, select {
+    height: 28px; padding: 0 10px; border-radius: 6px; border: 1px solid var(--border-col);
+    background: var(--surface-2); color: var(--fg); font-size: 12px; cursor: pointer;
+  }
+  button:hover, select:hover { border-color: var(--prism-accent); }
+  button.primary {
+    background: var(--prism-accent-soft);
+    border-color: color-mix(in srgb, var(--prism-accent) 56%, var(--border-col));
+    color: var(--fg);
+    font-weight: 600;
+  }
+  button.primary:hover {
+    background: var(--prism-accent);
+    border-color: var(--prism-accent);
+    color: var(--prism-accent-fg);
+  }
+  .zoom-pill {
+    min-width: 54px; text-align: center; font-family: var(--mono); font-size: 11px; color: var(--muted);
+  }
+  .spacer { flex: 1; }
+  .workspace { flex: 1; min-height: 0; display: flex; }
+  .stage {
+    flex: 1; min-width: 0; position: relative; overflow: hidden; cursor: grab;
+    display: flex; align-items: center; justify-content: center; user-select: none;
+  }
+  .stage.dragging { cursor: grabbing; }
+  .stage.bg-dark-check {
+    background-color: #0d0e13;
+    background-image:
+      linear-gradient(45deg, #161822 25%, transparent 25%),
+      linear-gradient(-45deg, #161822 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #161822 75%),
+      linear-gradient(-45deg, transparent 75%, #161822 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+  }
+  .stage.bg-light-check {
+    background-color: #f1f5f9;
+    background-image:
+      linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+      linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+      linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+  }
+  .stage.bg-dots {
+    background-color: #0b0c10;
+    background-image: radial-gradient(rgba(148, 163, 184, 0.25) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+  .stage.bg-obsidian { background: #0e0e11; }
+  .stage.bg-paper { background: #ffffff; }
+  .canvas-layer {
+    transform-origin: center center;
+    will-change: transform;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .svg-frame {
+    position: relative;
+    outline: 1px dashed rgba(96, 165, 250, 0.45);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  }
+  .svg-frame img {
+    display: block; pointer-events: none; max-width: none;
+  }
+  .inspector {
+    width: 280px; max-width: 38vw; background: var(--surface);
+    border-left: 1px solid var(--border-col); padding: 12px; overflow: auto;
+    display: flex; flex-direction: column; gap: 12px; flex-shrink: 0;
+  }
+  .section {
+    background: var(--bg); border: 1px solid var(--border-col); border-radius: 8px; padding: 10px;
+  }
+  .section h3 {
+    margin: 0 0 8px 0; font-size: 11px; text-transform: uppercase;
+    letter-spacing: 0.06em; color: var(--muted);
+  }
+  .kv { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; font-size: 12px; }
+  .kv .k { color: var(--muted); }
+  .kv .v { font-family: var(--mono); color: var(--fg); text-align: right; word-break: break-all; }
+  .swatches { display: flex; flex-wrap: wrap; gap: 6px; }
+  .swatch {
+    display: inline-flex; align-items: center; gap: 5px; padding: 3px 6px;
+    border-radius: 5px; border: 1px solid var(--border-col); background: var(--surface);
+    font-family: var(--mono); font-size: 11px; cursor: pointer;
+  }
+  .swatch:hover { border-color: var(--prism-accent); }
+  .swatch-dot { width: 11px; height: 11px; border-radius: 3px; border: 1px solid rgba(255,255,255,0.28); }
+  .error-banner {
+    padding: 8px 10px; border-radius: 8px; border: 1px solid var(--danger);
+    color: var(--danger); background: rgba(248, 113, 113, 0.1); font-size: 12px;
+    display: none;
+  }
+  .toast {
+    position: fixed; bottom: 14px; right: 16px; padding: 6px 12px; border-radius: 8px;
+    background: var(--surface-2); border: 1px solid var(--prism-accent); color: var(--fg);
+    font-size: 12px; opacity: 0; pointer-events: none; transition: opacity 150ms ease; z-index: 10;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="toolbar">
+    <span class="brand">◆ Omni SVG</span>
+    <button id="zoomOutBtn" type="button" title="Zoom out">−</button>
+    <span id="zoomLabel" class="zoom-pill">100%</span>
+    <button id="zoomInBtn" type="button" title="Zoom in">+</button>
+    <button id="fitBtn" type="button">Fit</button>
+    <button id="resetBtn" type="button">1:1</button>
+    <select id="bgSelect" title="Canvas backdrop">
+      <option value="bg-dark-check">Dark Grid</option>
+      <option value="bg-light-check">Light Grid</option>
+      <option value="bg-dots">Obsidian Dots</option>
+      <option value="bg-obsidian">Solid Obsidian</option>
+      <option value="bg-paper">Solid Paper</option>
+    </select>
+    <span class="spacer"></span>
+    <button id="export2xBtn" class="primary" type="button">Export 2× PNG</button>
+    <button id="export4xBtn" class="primary" type="button">Export 4× PNG</button>
+  </div>
+  <div class="workspace">
+    <div id="stage" class="stage bg-dark-check">
+      <div id="canvasLayer" class="canvas-layer">
+        <div class="svg-frame">
+          <img id="svgImg" alt="SVG Preview">
+        </div>
+      </div>
+    </div>
+    <aside class="inspector">
+      <div id="errorBanner" class="error-banner"></div>
+      <div class="section">
+        <h3>ViewBox &amp; Geometry</h3>
+        <div class="kv"><span class="k">viewBox</span><span id="metaViewBox" class="v">—</span></div>
+        <div class="kv"><span class="k">Attr Size</span><span id="metaAttrSize" class="v">—</span></div>
+        <div class="kv"><span class="k">Natural px</span><span id="metaNatural" class="v">—</span></div>
+        <div class="kv"><span class="k">Aspect</span><span id="metaAspect" class="v">—</span></div>
+        <div class="kv"><span class="k">Bytes</span><span id="metaBytes" class="v">—</span></div>
+      </div>
+      <div class="section">
+        <h3>Elements</h3>
+        <div id="metaElements"></div>
+      </div>
+      <div class="section">
+        <h3>Extracted Palette</h3>
+        <div id="metaSwatches" class="swatches"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+<script>
+(function () {
+  'use strict';
+
+  var svgSource = '';
+  var zoom = 1;
+  var panX = 0;
+  var panY = 0;
+  var dragging = false;
+  var dragStartX = 0;
+  var dragStartY = 0;
+  var baseWidth = 256;
+  var baseHeight = 256;
+  var toastTimer = null;
+
+  var stageEl = document.getElementById('stage');
+  var layerEl = document.getElementById('canvasLayer');
+  var imgEl = document.getElementById('svgImg');
+  var zoomLabelEl = document.getElementById('zoomLabel');
+  var bgSelectEl = document.getElementById('bgSelect');
+  var errorEl = document.getElementById('errorBanner');
+  var metaViewBoxEl = document.getElementById('metaViewBox');
+  var metaAttrSizeEl = document.getElementById('metaAttrSize');
+  var metaNaturalEl = document.getElementById('metaNatural');
+  var metaAspectEl = document.getElementById('metaAspect');
+  var metaBytesEl = document.getElementById('metaBytes');
+  var metaElementsEl = document.getElementById('metaElements');
+  var metaSwatchesEl = document.getElementById('metaSwatches');
+  var toastEl = document.getElementById('toast');
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1900);
+  }
+
+  function applyTransform() {
+    layerEl.style.transform = 'translate(' + panX.toFixed(1) + 'px,' + panY.toFixed(1) + 'px) scale(' + zoom.toFixed(4) + ')';
+    zoomLabelEl.textContent = Math.round(zoom * 100) + '%';
+  }
+
+  function fitToStage() {
+    var rect = stageEl.getBoundingClientRect();
+    var pad = 48;
+    var availW = Math.max(64, rect.width - pad);
+    var availH = Math.max(64, rect.height - pad);
+    var w = Math.max(1, baseWidth);
+    var h = Math.max(1, baseHeight);
+    zoom = Math.min(8, Math.max(0.1, Math.min(availW / w, availH / h)));
+    panX = 0;
+    panY = 0;
+    applyTransform();
+  }
+
+  function dataUrlToArrayBuffer(dataUrl) {
+    var comma = dataUrl.indexOf(',');
+    var b64 = comma >= 0 ? dataUrl.slice(comma + 1) : dataUrl;
+    var bin = atob(b64);
+    var len = bin.length;
+    var bytes = new Uint8Array(len);
+    for (var i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes.buffer;
+  }
+
+  function exportPng(scale) {
+    if (!imgEl.complete || !imgEl.naturalWidth) {
+      showToast('SVG image is not loaded yet');
+      return;
+    }
+    var maxSide = 8192;
+    var targetW = Math.max(1, Math.round(baseWidth * scale));
+    var targetH = Math.max(1, Math.round(baseHeight * scale));
+    if (targetW > maxSide || targetH > maxSide) {
+      var shrink = maxSide / Math.max(targetW, targetH);
+      targetW = Math.max(1, Math.round(targetW * shrink));
+      targetH = Math.max(1, Math.round(targetH * shrink));
+    }
+    var canvas = document.createElement('canvas');
+    canvas.width = targetW;
+    canvas.height = targetH;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) {
+      showToast('Canvas 2D context unavailable');
+      return;
+    }
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.clearRect(0, 0, targetW, targetH);
+    ctx.drawImage(imgEl, 0, 0, targetW, targetH);
+    var pngDataUrl = canvas.toDataURL('image/png');
+    var buffer = dataUrlToArrayBuffer(pngDataUrl);
+
+    if (window.orca && window.orca.files && typeof window.orca.files.saveAs === 'function') {
+      window.orca.files.saveAs({
+        suggestedName: 'svg-export-' + scale + 'x.png',
+        mimeType: 'image/png',
+        data: buffer
+      }).then(function (res) {
+        if (res && res.status === 'saved') {
+          showToast('Exported ' + targetW + '×' + targetH + ' PNG (' + scale + '×)');
+        }
+      }, function (err) {
+        showToast('Export failed: ' + (err && err.message || err));
+      });
+    } else {
+      showToast('Save dialog requires Orca desktop frame');
+    }
+  }
+
+  function parseNumericLength(raw) {
+    if (!raw) return null;
+    var m = /^\s*([0-9]+(?:\.[0-9]+)?)\s*(px)?\s*$/i.exec(raw);
+    return m ? Number(m[1]) : null;
+  }
+
+  function inspectSvg(text) {
+    svgSource = text;
+    errorEl.style.display = 'none';
+    metaBytesEl.textContent = new Blob([text]).size.toLocaleString() + ' B';
+
+    var parser = new DOMParser();
+    var parsed = parser.parseFromString(text, 'image/svg+xml');
+    var parseErr = parsed.querySelector('parsererror');
+    var root = parsed.documentElement;
+    if (parseErr || !root || root.tagName.toLowerCase() !== 'svg') {
+      errorEl.textContent = parseErr ? parseErr.textContent.slice(0, 200) : 'Root element is not <svg>.';
+      errorEl.style.display = 'block';
+    }
+
+    var vb = root ? root.getAttribute('viewBox') : null;
+    var attrW = root ? root.getAttribute('width') : null;
+    var attrH = root ? root.getAttribute('height') : null;
+    metaViewBoxEl.textContent = vb || 'none';
+    metaAttrSizeEl.textContent = (attrW || 'auto') + ' × ' + (attrH || 'auto');
+
+    var vbW = null;
+    var vbH = null;
+    if (vb) {
+      var parts = vb.trim().split(/[\s,]+/).map(Number);
+      if (parts.length === 4 && parts[2] > 0 && parts[3] > 0) {
+        vbW = parts[2];
+        vbH = parts[3];
+      }
+    }
+    baseWidth = parseNumericLength(attrW) || vbW || 320;
+    baseHeight = parseNumericLength(attrH) || vbH || 240;
+
+    // Count elements and collect colors
+    var counts = Object.create(null);
+    var colors = new Set();
+    var total = 0;
+    if (root) {
+      var nodes = root.querySelectorAll('*');
+      total = nodes.length;
+      for (var i = 0; i < nodes.length; i++) {
+        var tag = nodes[i].tagName.toLowerCase();
+        counts[tag] = (counts[tag] || 0) + 1;
+        ['fill', 'stroke', 'stop-color'].forEach(function (attr) {
+          var v = nodes[i].getAttribute(attr);
+          if (v && v !== 'none' && v !== 'transparent' && v.indexOf('url(') !== 0 && colors.size < 16) {
+            colors.add(v.trim());
+          }
+        });
+      }
+    }
+
+    metaElementsEl.innerHTML = '';
+    var entries = Object.keys(counts)
+      .map(function (k) { return [k, counts[k]]; })
+      .sort(function (a, b) { return b[1] - a[1]; })
+      .slice(0, 8);
+    entries.unshift(['total nodes', total]);
+    entries.forEach(function (pair) {
+      var row = document.createElement('div');
+      row.className = 'kv';
+      row.innerHTML = '<span class="k"></span><span class="v"></span>';
+      row.firstChild.textContent = pair[0];
+      row.lastChild.textContent = String(pair[1]);
+      metaElementsEl.appendChild(row);
+    });
+
+    metaSwatchesEl.innerHTML = '';
+    if (colors.size === 0) {
+      metaSwatchesEl.textContent = 'No static colors detected';
+    } else {
+      colors.forEach(function (col) {
+        var chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'swatch';
+        var dot = document.createElement('span');
+        dot.className = 'swatch-dot';
+        dot.style.background = col;
+        var txt = document.createElement('span');
+        txt.textContent = col;
+        chip.appendChild(dot);
+        chip.appendChild(txt);
+        chip.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(col).then(function () {
+              showToast('Copied ' + col);
+            }, function () {});
+          }
+        });
+        metaSwatchesEl.appendChild(chip);
+      });
+    }
+
+    // Render safely via data:image/svg+xml URI (CSP compliant & inert against SVG scripts)
+    var normalizedSvg = text;
+    if (root && !root.getAttribute('xmlns')) {
+      normalizedSvg = text.replace(/<svg\b/i, '<svg xmlns="http://www.w3.org/2000/svg"');
+    }
+    var dataUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(normalizedSvg);
+    imgEl.onload = function () {
+      var nw = imgEl.naturalWidth || baseWidth;
+      var nh = imgEl.naturalHeight || baseHeight;
+      if (nw > 0 && nh > 0) {
+        baseWidth = nw;
+        baseHeight = nh;
+      }
+      imgEl.style.width = baseWidth + 'px';
+      imgEl.style.height = baseHeight + 'px';
+      metaNaturalEl.textContent = baseWidth + ' × ' + baseHeight;
+      metaAspectEl.textContent = (baseWidth / Math.max(1, baseHeight)).toFixed(3);
+      fitToStage();
+    };
+    imgEl.onerror = function () {
+      errorEl.textContent = 'Unable to decode SVG preview image.';
+      errorEl.style.display = 'block';
+    };
+    imgEl.src = dataUri;
+  }
+
+  stageEl.addEventListener('wheel', function (ev) {
+    ev.preventDefault();
+    var factor = ev.deltaY < 0 ? 1.15 : 1 / 1.15;
+    var nextZoom = Math.min(16, Math.max(0.1, zoom * factor));
+    var rect = stageEl.getBoundingClientRect();
+    var cx = ev.clientX - (rect.left + rect.width / 2);
+    var cy = ev.clientY - (rect.top + rect.height / 2);
+    var ratio = nextZoom / zoom;
+    panX = cx - (cx - panX) * ratio;
+    panY = cy - (cy - panY) * ratio;
+    zoom = nextZoom;
+    applyTransform();
+  }, { passive: false });
+
+  stageEl.addEventListener('pointerdown', function (ev) {
+    dragging = true;
+    dragStartX = ev.clientX - panX;
+    dragStartY = ev.clientY - panY;
+    stageEl.classList.add('dragging');
+    stageEl.setPointerCapture(ev.pointerId);
+  });
+  stageEl.addEventListener('pointermove', function (ev) {
+    if (!dragging) return;
+    panX = ev.clientX - dragStartX;
+    panY = ev.clientY - dragStartY;
+    applyTransform();
+  });
+  stageEl.addEventListener('pointerup', function () {
+    dragging = false;
+    stageEl.classList.remove('dragging');
+  });
+  stageEl.addEventListener('dblclick', fitToStage);
+
+  document.getElementById('zoomInBtn').addEventListener('click', function () {
+    zoom = Math.min(16, zoom * 1.25);
+    applyTransform();
+  });
+  document.getElementById('zoomOutBtn').addEventListener('click', function () {
+    zoom = Math.max(0.1, zoom / 1.25);
+    applyTransform();
+  });
+  document.getElementById('fitBtn').addEventListener('click', fitToStage);
+  document.getElementById('resetBtn').addEventListener('click', function () {
+    zoom = 1; panX = 0; panY = 0;
+    applyTransform();
+  });
+  bgSelectEl.addEventListener('change', function () {
+    stageEl.className = 'stage ' + bgSelectEl.value;
+  });
+  document.getElementById('export2xBtn').addEventListener('click', function () { exportPng(2); });
+  document.getElementById('export4xBtn').addEventListener('click', function () { exportPng(4); });
+
+  function loadDocument(doc) {
+    if (!doc || !doc.content) return;
+    var text = doc.content.kind === 'text' ? doc.content.text : '';
+    inspectSvg(text);
+  }
+
+  if (window.orca && window.orca.document) {
+    window.orca.document.get().then(loadDocument);
+    window.orca.document.onDidChange(loadDocument);
+  }
+})();
+</script>
+</body>
+</html>

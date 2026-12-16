@@ -1,0 +1,23 @@
+# Dependencies & build outputs
+node_modules/
+packages/orca-plugin-prism/dist/
+coverage/
+
+# Optional local upstream checkout (never committed)
+orca-upstream/
+.codegraph/
+
+# Local environment, secrets & runtime state
+.env
+.env.*
+*.pem
+*.key
+*.log
+*.tmp
+*.bak
+*.swp
+config.json
+
+# OS files
+.DS_Store
+Thumbs.db

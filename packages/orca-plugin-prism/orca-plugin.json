@@ -1,0 +1,149 @@
+{
+  "manifestVersion": 2,
+  "execution": "trusted-worker",
+  "id": "obsidian-prism",
+  "name": "Obsidian Prism · 黑曜棱镜",
+  "version": "1.1.0",
+  "description": "Community Orca port of Obsidian Prism (RMvdesi/obsidian-prism): Agent-Aware 78-token dynamic palette, multi-agent status telemetry, bilingual TUI thought mirror, prompt framing hooks, and Omni Tabular/SVG custom editors for Orca.",
+  "engines": {
+    "orca": ">=1.4.300"
+  },
+  "main": "dist/main.mjs",
+  "icon": "assets/icon.png",
+  "capabilities": [
+    { "kind": "storage:own" },
+    { "kind": "secrets:own" },
+    { "kind": "settings:own" },
+    { "kind": "appearance:write" },
+    { "kind": "workspace:read" },
+    { "kind": "workspace:write" },
+    { "kind": "workspace:create" },
+    { "kind": "agent:read" },
+    { "kind": "agent:launch" },
+    { "kind": "terminal:read" },
+    { "kind": "terminal:send" },
+    { "kind": "history:read" },
+    { "kind": "notifications:show" }
+  ],
+  "contributes": {
+    "panels": [
+      {
+        "id": "control-center",
+        "title": "Obsidian Prism · 黑曜棱镜",
+        "icon": {
+          "path": "M12 3 L21 19 L3 19 Z M12 3 L12 19",
+          "viewBox": "0 0 24 24",
+          "mode": "stroke"
+        },
+        "entry": "panels/prism-dock.html",
+        "whenHidden": "keep"
+      }
+    ],
+    "themes": [
+      {
+        "id": "obsidian",
+        "title": "Obsidian Prism · 深空黑曜",
+        "path": "themes/obsidian.json"
+      },
+      {
+        "id": "warm",
+        "title": "Obsidian Prism · 暖岩深境",
+        "path": "themes/warm.json"
+      },
+      {
+        "id": "crystal",
+        "title": "Obsidian Prism · 白昼冷晶",
+        "path": "themes/crystal.json"
+      },
+      {
+        "id": "alabaster",
+        "title": "Obsidian Prism · 暖白画册",
+        "path": "themes/alabaster.json"
+      },
+      {
+        "id": "obsidian-aurora",
+        "title": "Obsidian Prism · 极光深空",
+        "path": "themes/obsidian-aurora.json"
+      }
+    ],
+    "terminalThemes": [
+      {
+        "id": "obsidian-terminal",
+        "title": "Obsidian Prism · 深空终端",
+        "path": "themes/obsidian-terminal.json"
+      },
+      {
+        "id": "warm-terminal",
+        "title": "Obsidian Prism · 暖岩终端",
+        "path": "themes/warm-terminal.json"
+      },
+      {
+        "id": "crystal-terminal",
+        "title": "Obsidian Prism · 冷晶终端",
+        "path": "themes/crystal-terminal.json"
+      },
+      {
+        "id": "alabaster-terminal",
+        "title": "Obsidian Prism · 暖白终端",
+        "path": "themes/alabaster-terminal.json"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "prism-telemetry",
+        "text": "Prism · Ready",
+        "icon": "zap",
+        "alignment": "right",
+        "tooltip": "Obsidian Prism Multi-Agent Optical Engine",
+        "command": "prism.openControlCenter"
+      }
+    ],
+    "commands": [
+      {
+        "id": "prism.openControlCenter",
+        "title": "Obsidian Prism: Toggle Control Center Sidebar"
+      },
+      {
+        "id": "prism.cycleScenePreset",
+        "title": "Obsidian Prism: Cycle Scene Preset (Ultra / Focus / Eco)"
+      },
+      {
+        "id": "prism.syncAgentAccent",
+        "title": "Obsidian Prism: Re-sync Agent-Aware Accent"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "prism.syncAgentAccent",
+        "key": "Alt+Shift+P"
+      }
+    ],
+    "events": [
+      { "on": "workspace.changed" },
+      { "on": "agent.status.changed" },
+      { "on": "workspace.created" },
+      { "on": "workspace.removed" },
+      { "on": "editor.typography.changed" }
+    ],
+    "hooks": [
+      { "event": "agent.prompt.before", "onError": "pass" },
+      { "event": "agent.launch.before", "onError": "pass" }
+    ],
+    "customEditors": [
+      {
+        "id": "omni-tabular",
+        "title": "Omni Tabular",
+        "extensions": [".jsonl", ".tsv", ".csv"],
+        "entry": "editors/omni-tabular.html",
+        "priority": "option"
+      },
+      {
+        "id": "omni-svg",
+        "title": "Omni SVG",
+        "extensions": [".svg"],
+        "entry": "editors/omni-svg.html",
+        "priority": "option"
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@orca-prism/companion",
+  "version": "1.1.0",
+  "description": "Track B Zero-Invasive CDP Optical Companion for Obsidian Prism × Orca (community port based on RMvdesi/obsidian-prism) — 300Hz WebGL2 aurora, landing horizon ripple, near-field rim refraction, zero-reflow CSS.highlights stream ink, and spring smooth caret.",
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "author": "xiaoyu-996 (Orca community port), based on Obsidian Prism by RMvdesi",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "bin": {
+    "orca-prism-companion": "./bin/orca-prism-companion.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./contracts": "./src/contracts.mjs",
+    "./cdp": "./src/orca-cdp.mjs",
+    "./optics": "./src/optics/index.mjs"
+  },
+  "scripts": {
+    "check": "node ./src/index.mjs --check",
+    "once": "node ./src/index.mjs --once",
+    "watch": "node ./src/index.mjs --watch",
+    "remove": "node ./src/index.mjs --remove"
+  }
+}

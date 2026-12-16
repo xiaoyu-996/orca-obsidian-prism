@@ -1,0 +1,12 @@
+{
+  "name": "orca-plugin-prism",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "author": "xiaoyu-996 (Orca community port), based on Obsidian Prism by RMvdesi",
+  "description": "Community Orca plugin port of Obsidian Prism (RMvdesi/obsidian-prism): 78-token Agent-Aware dynamic palette, live telemetry, TUI thought mirror, Omni Tabular/SVG inspectors, and native .codex-pet bundles.",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  }
+}

@@ -1,0 +1,3794 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark" data-palette="obsidian" data-light-preset="crystal" data-dark-aura="prism" data-accent="cobalt" data-corner="standard" data-ambient="100" data-motion="ultra">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Obsidian Prism · 黑曜棱镜</title>
+  <style>
+    :root {
+      --font-sans: "Segoe UI Variable", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", system-ui, -apple-system, sans-serif;
+      --font-mono: "Cascadia Code", "JetBrains Mono", "Consolas", ui-monospace, monospace;
+
+      --bg-canvas: #0d0e12;
+      --bg-card: #14151a;
+      --bg-card-hover: #191b22;
+      --bg-subcard: #101116;
+      --bg-track: #090a0d;
+      --bg-pill-active: #232631;
+      --bg-pill-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.13), 0 1px 3px rgba(0, 0, 0, 0.48);
+      --bg-input: #0b0c10;
+
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.15);
+      --border-divider: rgba(255, 255, 255, 0.06);
+
+      --ink-1: #f1f5f9;
+      --ink-2: #cbd5e1;
+      --ink-3: #8b95a7;
+      --ink-4: #64748b;
+
+      --accent: #60a5fa;
+      --accent-fg: #081120;
+      --accent-ring: #3b82f6;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --accent-border: rgba(96, 165, 250, 0.52);
+      --accent-glow: rgba(96, 165, 250, 0.28);
+      --rim-grad: linear-gradient(90deg, #60a5fa, #a78bfa, #38bdf8);
+
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.14);
+      --ok-border: rgba(52, 211, 153, 0.34);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.14);
+      --err: #f87171;
+      --err-soft: rgba(248, 113, 113, 0.14);
+
+      --r-card: 12px;
+      --r-ctrl: 8px;
+      --r-pill: 9px;
+      --r-seg: 7px;
+
+      --ambient-alpha: 1;
+      --dur-fast: 140ms;
+      --dur-spring: 240ms;
+      --ease-spring: cubic-bezier(0.34, 1.48, 0.64, 1);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+      --switch-off: #1e212b;
+      --switch-thumb: #9aa4b5;
+      --switch-thumb-on: #ffffff;
+    }
+
+    html[data-palette="warm"][data-theme="dark"] {
+      --bg-canvas: #151210;
+      --bg-card: #1f1b18;
+      --bg-card-hover: #26211d;
+      --bg-subcard: #181411;
+      --bg-track: #100d0b;
+      --bg-pill-active: #322a24;
+      --bg-pill-shadow: inset 0 1px 0 rgba(255, 244, 230, 0.12), 0 1px 3px rgba(0, 0, 0, 0.45);
+      --bg-input: #14110e;
+      --border-hairline: rgba(244, 232, 214, 0.09);
+      --border-strong: rgba(244, 232, 214, 0.17);
+      --border-divider: rgba(244, 232, 214, 0.065);
+      --ink-1: #f5efe6;
+      --ink-2: #d7cdc0;
+      --ink-3: #a49686;
+      --ink-4: #786c5f;
+      --switch-off: #2c2520;
+    }
+
+    html[data-palette="host"] {
+      --bg-canvas: var(--orca-background, #0d0e12);
+      --bg-card: var(--orca-card, #14151a);
+      --bg-card-hover: var(--orca-secondary, #191b22);
+      --bg-subcard: var(--orca-muted, #101116);
+      --bg-track: var(--orca-editor-surface, #090a0d);
+      --bg-input: var(--orca-input, #0b0c10);
+      --border-hairline: var(--orca-border, rgba(255, 255, 255, 0.09));
+      --ink-1: var(--orca-foreground, #f1f5f9);
+      --ink-2: var(--orca-secondary-foreground, #cbd5e1);
+      --ink-3: var(--orca-muted-foreground, #8b95a7);
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg-canvas: #f4f7fc;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafd;
+      --bg-subcard: #f1f5fb;
+      --bg-track: #e8eef7;
+      --bg-pill-active: #ffffff;
+      --bg-pill-shadow: 0 1px 3px rgba(15, 23, 42, 0.10), 0 0 0 1px rgba(15, 23, 42, 0.07);
+      --bg-input: #f8fafd;
+      --border-hairline: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.18);
+      --border-divider: rgba(15, 23, 42, 0.07);
+      --ink-1: #0f172a;
+      --ink-2: #334155;
+      --ink-3: #64748b;
+      --ink-4: #94a3b8;
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.11);
+      --ok-border: rgba(5, 150, 105, 0.28);
+      --warn: #d97706;
+      --warn-soft: rgba(217, 119, 6, 0.11);
+      --err: #dc2626;
+      --err-soft: rgba(220, 38, 38, 0.10);
+      --switch-off: #cbd5e1;
+      --switch-thumb: #ffffff;
+      --switch-thumb-on: #ffffff;
+    }
+
+    html[data-theme="light"][data-light-preset="alabaster"] {
+      --bg-canvas: #faf7f2;
+      --bg-card: #fffcf7;
+      --bg-card-hover: #f6f0e7;
+      --bg-subcard: #f3ede4;
+      --bg-track: #ece4d8;
+      --bg-pill-active: #fffdf9;
+      --bg-pill-shadow: 0 1px 3px rgba(56, 42, 26, 0.10), 0 0 0 1px rgba(56, 42, 26, 0.08);
+      --bg-input: #faf6ef;
+      --border-hairline: rgba(68, 52, 36, 0.11);
+      --border-strong: rgba(68, 52, 36, 0.20);
+      --border-divider: rgba(68, 52, 36, 0.075);
+      --ink-1: #29221c;
+      --ink-2: #53473b;
+      --ink-3: #7c6f62;
+      --ink-4: #a49688;
+      --switch-off: #d7ccbe;
+    }
+
+    html[data-accent="cobalt"] {
+      --accent: #60a5fa; --accent-fg: #081120; --accent-ring: #3b82f6;
+      --accent-soft: rgba(96, 165, 250, 0.14); --accent-border: rgba(96, 165, 250, 0.54);
+      --accent-glow: rgba(96, 165, 250, 0.28);
+      --rim-grad: linear-gradient(90deg, #60a5fa, #818cf8, #38bdf8);
+    }
+    html[data-theme="light"][data-accent="cobalt"] {
+      --accent: #2563eb; --accent-fg: #ffffff; --accent-ring: #3b82f6;
+      --accent-soft: rgba(37, 99, 235, 0.11); --accent-border: rgba(37, 99, 235, 0.42);
+      --accent-glow: rgba(37, 99, 235, 0.18);
+    }
+
+    html[data-accent="iris"] {
+      --accent: #a78bfa; --accent-fg: #130b24; --accent-ring: #8b5cf6;
+      --accent-soft: rgba(167, 139, 250, 0.15); --accent-border: rgba(167, 139, 250, 0.54);
+      --accent-glow: rgba(167, 139, 250, 0.28);
+      --rim-grad: linear-gradient(90deg, #a78bfa, #ec4899, #60a5fa);
+    }
+    html[data-theme="light"][data-accent="iris"] {
+      --accent: #7c3aed; --accent-fg: #ffffff; --accent-ring: #8b5cf6;
+      --accent-soft: rgba(124, 58, 237, 0.11); --accent-border: rgba(124, 58, 237, 0.42);
+      --accent-glow: rgba(124, 58, 237, 0.18);
+    }
+
+    html[data-accent="amber"] {
+      --accent: #e08a58; --accent-fg: #1c0f07; --accent-ring: #f59e0b;
+      --accent-soft: rgba(224, 138, 88, 0.15); --accent-border: rgba(224, 138, 88, 0.54);
+      --accent-glow: rgba(224, 138, 88, 0.28);
+      --rim-grad: linear-gradient(90deg, #e08a58, #fbbf24, #f97316);
+    }
+    html[data-theme="light"][data-accent="amber"] {
+      --accent: #c96a3a; --accent-fg: #ffffff; --accent-ring: #d97706;
+      --accent-soft: rgba(201, 106, 58, 0.11); --accent-border: rgba(201, 106, 58, 0.42);
+      --accent-glow: rgba(201, 106, 58, 0.18);
+    }
+
+    html[data-accent="emerald"] {
+      --accent: #34d399; --accent-fg: #061c14; --accent-ring: #10b981;
+      --accent-soft: rgba(52, 211, 153, 0.15); --accent-border: rgba(52, 211, 153, 0.54);
+      --accent-glow: rgba(52, 211, 153, 0.26);
+      --rim-grad: linear-gradient(90deg, #34d399, #38bdf8, #a7f3d0);
+    }
+    html[data-theme="light"][data-accent="emerald"] {
+      --accent: #059669; --accent-fg: #ffffff; --accent-ring: #10b981;
+      --accent-soft: rgba(5, 150, 105, 0.11); --accent-border: rgba(5, 150, 105, 0.42);
+      --accent-glow: rgba(5, 150, 105, 0.18);
+    }
+
+    html[data-accent="mono"] {
+      --accent: #cbd5e1; --accent-fg: #0f172a; --accent-ring: #94a3b8;
+      --accent-soft: rgba(203, 213, 225, 0.12); --accent-border: rgba(203, 213, 225, 0.42);
+      --accent-glow: rgba(203, 213, 225, 0.16);
+      --rim-grad: linear-gradient(90deg, #e2e8f0, #94a3b8, #cbd5e1);
+    }
+    html[data-theme="light"][data-accent="mono"] {
+      --accent: #334155; --accent-fg: #ffffff; --accent-ring: #475569;
+      --accent-soft: rgba(51, 65, 85, 0.10); --accent-border: rgba(51, 65, 85, 0.36);
+      --accent-glow: rgba(51, 65, 85, 0.14);
+    }
+
+    html[data-corner="sharp"] { --r-card: 6px; --r-ctrl: 5px; --r-pill: 5px; --r-seg: 4px; }
+    html[data-corner="standard"] { --r-card: 12px; --r-ctrl: 8px; --r-pill: 9px; --r-seg: 7px; }
+    html[data-corner="soft"] { --r-card: 18px; --r-ctrl: 12px; --r-pill: 999px; --r-seg: 999px; }
+
+    html[data-ambient="0"] { --ambient-alpha: 0; }
+    html[data-ambient="35"] { --ambient-alpha: 0.35; }
+    html[data-ambient="70"] { --ambient-alpha: 0.7; }
+    html[data-ambient="100"] { --ambient-alpha: 1; }
+
+    html[data-motion="off"] { --dur-fast: 0ms; --dur-spring: 0ms; }
+    html[data-motion="subtle"] { --dur-fast: 100ms; --dur-spring: 140ms; --ease-spring: cubic-bezier(0.22, 1, 0.36, 1); }
+    html[data-motion="standard"] { --dur-fast: 140ms; --dur-spring: 200ms; --ease-spring: cubic-bezier(0.22, 1, 0.36, 1); }
+    html[data-motion="ultra"] { --dur-fast: 140ms; --dur-spring: 260ms; --ease-spring: cubic-bezier(0.34, 1.48, 0.64, 1); }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg-canvas);
+      color: var(--ink-1);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      color-scheme: dark;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(148, 163, 184, 0.28) transparent;
+    }
+    html[data-theme="light"], html[data-theme="light"] body {
+      color-scheme: light;
+      scrollbar-color: rgba(15, 23, 42, 0.22) transparent;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.26);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.44); }
+    html[data-theme="light"] ::-webkit-scrollbar-thumb { background: rgba(15, 23, 42, 0.18); }
+    html[data-theme="light"] ::-webkit-scrollbar-thumb:hover { background: rgba(15, 23, 42, 0.32); }
+
+    /* Matte Swiss Smoked Obsidian backdrop (zero radial glow clouds) */
+    .ambient-backdrop {
+      display: none;
+      background: none;
+    }
+
+    .prism-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 12px 12px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Collapsible Top Brand Header Bar */
+    .brand-bar {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-card);
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+      transition: border-color var(--dur-fast) ease, background var(--dur-fast) ease;
+    }
+    html[data-theme="light"] .brand-bar {
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+    .brand-bar::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 1px;
+      opacity: calc(0.42 * var(--ambient-alpha));
+      background: linear-gradient(90deg, transparent, rgba(166, 208, 255, 0.44) 24%, rgba(214, 184, 255, 0.40) 52%, rgba(255, 224, 186, 0.38) 78%, transparent);
+      pointer-events: none;
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .prism-emblem {
+      width: 24px;
+      height: 24px;
+      flex: none;
+      filter: none;
+    }
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink-1);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .version-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 20px;
+      padding: 0 7px;
+      border-radius: 999px;
+      background: var(--bg-track);
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-3);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      flex: none;
+    }
+    .brand-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .status-summary {
+      font-size: 11.5px;
+      color: var(--ink-3);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 240px;
+    }
+    .companion-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 22px;
+      padding: 0 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-track);
+      color: var(--ink-3);
+      white-space: nowrap;
+      flex: none;
+    }
+    .companion-badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ink-4);
+      flex: none;
+    }
+    .companion-badge.is-connected {
+      color: var(--ok);
+      background: var(--ok-soft);
+      border-color: var(--ok-border);
+    }
+    .companion-badge.is-connected .dot {
+      background: var(--ok);
+      box-shadow: 0 0 8px var(--ok);
+    }
+    .companion-badge.is-preview {
+      color: var(--warn);
+      background: var(--warn-soft);
+      border-color: rgba(251, 191, 36, 0.32);
+    }
+    .companion-badge.is-preview .dot {
+      background: var(--warn);
+    }
+    .collapse-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: var(--r-seg);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-track);
+      color: var(--ink-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex: none;
+      transition: background var(--dur-fast) ease, color var(--dur-fast) ease, transform var(--dur-spring) var(--ease-spring);
+    }
+    .collapse-btn:hover { background: var(--bg-pill-active); color: var(--ink-1); }
+    .collapse-btn svg { transition: transform var(--dur-spring) var(--ease-spring); }
+    .prism-shell.is-collapsed .collapse-btn svg { transform: rotate(180deg); }
+    .prism-body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .prism-shell.is-collapsed .prism-body { display: none; }
+
+    /* Scene Presets Bar */
+    .presets-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-card);
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .presets-label-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .presets-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-1);
+    }
+    .custom-chip {
+      font-size: 10.5px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      display: none;
+    }
+    .custom-chip.is-visible { display: inline-flex; }
+    .presets-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px;
+      border-radius: var(--r-pill);
+      background: var(--bg-track);
+      border: 1px solid var(--border-hairline);
+    }
+    .preset-btn {
+      height: 28px;
+      padding: 0 12px;
+      border-radius: var(--r-seg);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all var(--dur-fast) var(--ease-out);
+      white-space: nowrap;
+    }
+    .preset-btn:hover { color: var(--ink-1); background: rgba(255, 255, 255, 0.04); }
+    html[data-theme="light"] .preset-btn:hover { background: rgba(15, 23, 42, 0.04); }
+    .preset-btn.is-active {
+      background: var(--bg-pill-active);
+      color: var(--ink-1);
+      border-color: var(--accent-border);
+      box-shadow: 0 0 0 1px var(--accent-soft), 0 0 14px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .preset-btn .p-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ink-4);
+    }
+    .preset-btn.is-active .p-dot {
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    /* Search + 7-Segment Sub-Tab Pill Bar */
+    .nav-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-card);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .search-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      color: var(--ink-4);
+      pointer-events: none;
+      display: flex;
+    }
+    .search-input {
+      width: 100%;
+      height: 31px;
+      padding: 0 64px 0 30px;
+      border-radius: var(--r-ctrl);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-track);
+      color: var(--ink-1);
+      font-family: inherit;
+      font-size: 12px;
+      outline: none;
+      transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+    }
+    .search-input::placeholder { color: var(--ink-4); }
+    .search-input:focus {
+      border-color: var(--accent-border);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+    .search-right {
+      position: absolute;
+      right: 8px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .search-count {
+      font-size: 10.5px;
+      color: var(--accent);
+      font-family: var(--font-mono);
+    }
+    .kbd-hint {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-4);
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-card);
+    }
+    .search-clear {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--bg-pill-active);
+      color: var(--ink-2);
+      font-size: 12px;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-clear.is-visible { display: inline-flex; }
+
+    .tab-bar {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      border-radius: var(--r-pill);
+      background: var(--bg-track);
+      border: 1px solid var(--border-hairline);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tab-bar::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 1 0 auto;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: var(--r-seg);
+      border: 0;
+      background: transparent;
+      color: var(--ink-3);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background var(--dur-fast) ease, color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+    }
+    .tab-btn:hover { color: var(--ink-1); }
+    .tab-btn.is-active {
+      background: var(--bg-pill-active);
+      color: var(--ink-1);
+      font-weight: 600;
+      box-shadow: var(--bg-pill-shadow);
+    }
+
+    /* Section Cards */
+    .sections-host {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-card);
+      overflow: hidden;
+      transition: border-color var(--dur-fast) ease;
+    }
+    .section-card:hover { border-color: var(--border-strong); }
+    .section-card[hidden] { display: none; }
+    .section-head {
+      padding: 11px 14px 9px;
+      border-bottom: 1px solid var(--border-divider);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .section-head-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .section-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--ink-1);
+    }
+    .section-sub {
+      font-size: 11px;
+      color: var(--ink-3);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .section-badge {
+      font-size: 10.5px;
+      font-family: var(--font-mono);
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      flex: none;
+    }
+    .section-body {
+      padding: 4px 14px 10px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Setting Row */
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-divider);
+    }
+    .setting-row:last-child { border-bottom: 0; }
+    .setting-row[hidden] { display: none; }
+    .setting-row.is-stacked {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .setting-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1 1 200px;
+    }
+    .setting-title-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .setting-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-1);
+    }
+    .setting-desc {
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--ink-3);
+    }
+    .setting-desc.is-hint-dim {
+      color: var(--ink-4);
+      font-style: italic;
+    }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 500;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+    .setting-ctrl {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 100%;
+    }
+    .setting-ctrl.is-dimmed {
+      opacity: 0.44;
+      filter: saturate(0.45);
+      transition: opacity var(--dur-fast) ease, filter var(--dur-fast) ease;
+    }
+    .setting-ctrl.is-dimmed:hover {
+      opacity: 0.96;
+      filter: saturate(1);
+    }
+    .setting-row.is-stacked .setting-meta {
+      flex: 0 0 auto;
+    }
+    .setting-row.is-stacked .setting-ctrl {
+      width: 100%;
+    }
+
+    /* Segmented Controls */
+    .seg-track {
+      display: inline-grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, auto);
+      gap: 3px;
+      padding: 3px;
+      border-radius: var(--r-pill);
+      background: var(--bg-track);
+      border: 1px solid var(--border-hairline);
+      max-width: 100%;
+    }
+    .seg-track.is-full {
+      display: grid;
+      width: 100%;
+      grid-auto-columns: 1fr;
+    }
+    .seg-btn {
+      height: 27px;
+      padding: 0 10px;
+      border-radius: var(--r-seg);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-3);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background var(--dur-fast) ease, color var(--dur-fast) ease, box-shadow var(--dur-fast) ease, border-color var(--dur-fast) ease;
+    }
+    .seg-btn:hover { color: var(--ink-1); }
+    .seg-btn.is-active {
+      background: var(--bg-pill-active);
+      color: var(--ink-1);
+      font-weight: 600;
+      box-shadow: var(--bg-pill-shadow);
+    }
+    .tone-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex: none;
+      box-shadow: 0 0 6px currentColor;
+    }
+    .tone-dot.is-follow {
+      background: conic-gradient(from 45deg, #60a5fa, #a78bfa, #e08a58, #34d399, #60a5fa);
+      box-shadow: 0 0 8px rgba(167, 139, 250, 0.65);
+    }
+    .tone-dot.is-cobalt { background: #60a5fa; color: #60a5fa; }
+    .tone-dot.is-iris { background: #a78bfa; color: #a78bfa; }
+    .tone-dot.is-amber { background: #e08a58; color: #e08a58; }
+    .tone-dot.is-mono { background: #cbd5e1; color: #94a3b8; }
+
+    /* Toggle Switch */
+    .switch-btn {
+      position: relative;
+      width: 38px;
+      height: 21px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: var(--switch-off);
+      cursor: pointer;
+      flex: none;
+      padding: 0;
+      transition: background var(--dur-fast) ease, border-color var(--dur-fast) ease;
+    }
+    .switch-btn::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--switch-thumb);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      transition: transform var(--dur-spring) var(--ease-spring), background var(--dur-fast) ease;
+    }
+    .switch-btn[aria-checked="true"] {
+      background: var(--accent);
+      border-color: var(--accent-border);
+    }
+    .switch-btn[aria-checked="true"]::after {
+      transform: translateX(17px);
+      background: var(--switch-thumb-on);
+    }
+
+    /* Sliders, Inputs, Selects, Buttons */
+    .range-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 180px;
+      flex: 1;
+    }
+    .prism-range {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--bg-track);
+      border: 1px solid var(--border-hairline);
+      outline: none;
+      cursor: pointer;
+    }
+    .prism-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg-card);
+      box-shadow: 0 0 8px var(--accent-glow);
+      cursor: pointer;
+    }
+    .range-val {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-2);
+      min-width: 38px;
+      text-align: right;
+    }
+
+    .prism-input, .prism-select, .prism-textarea {
+      border-radius: var(--r-ctrl);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-input);
+      color: var(--ink-1);
+      font-family: inherit;
+      font-size: 12px;
+      outline: none;
+      transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+    }
+    .prism-input, .prism-select {
+      height: 31px;
+      padding: 0 10px;
+    }
+    .prism-input.is-mono, .prism-textarea {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+    }
+    .prism-input:focus, .prism-select:focus, .prism-textarea:focus {
+      border-color: var(--accent-border);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+    .prism-textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: 8px 10px;
+      resize: vertical;
+    }
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+    .input-row .prism-input { flex: 1; min-width: 0; }
+
+    .btn {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: var(--r-ctrl);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-pill-active);
+      color: var(--ink-1);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all var(--dur-fast) ease;
+    }
+    .btn:hover { border-color: var(--border-strong); background: var(--bg-card-hover); }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+    .btn-accent {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .btn-accent:hover {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+    .btn-danger {
+      background: var(--err-soft);
+      border-color: rgba(248, 113, 113, 0.34);
+      color: var(--err);
+    }
+    .btn-danger:hover { background: var(--err); color: #ffffff; }
+    .btn-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    /* Telemetry KPI Mini-Board & Live Agent List */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-divider);
+    }
+    .kpi-card {
+      background: var(--bg-subcard);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-ctrl);
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .kpi-label { font-size: 11px; color: var(--ink-3); }
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-1);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .kpi-sub { font-size: 10.5px; color: var(--ink-4); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .agent-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px 0 4px;
+    }
+    .agent-item {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-subcard);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-ctrl);
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      color: inherit;
+      font-family: inherit;
+      transition: border-color var(--dur-fast) ease, background var(--dur-fast) ease, transform var(--dur-fast) ease;
+    }
+    .agent-item:hover {
+      border-color: var(--accent-border);
+      background: var(--bg-card-hover);
+      transform: translateY(-1px);
+    }
+    .agent-item-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .agent-symbol {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--r-seg);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 11.5px;
+      line-height: 1;
+      border: 1px solid currentColor;
+      flex: none;
+    }
+    .agent-meta { min-width: 0; }
+    .agent-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-1);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .agent-ws {
+      font-size: 11px;
+      color: var(--ink-3);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .agent-state {
+      font-size: 10.5px;
+      font-family: var(--font-mono);
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--bg-track);
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-2);
+      flex: none;
+    }
+    .agent-state.is-working { color: var(--ok); border-color: var(--ok-border); background: var(--ok-soft); }
+    .agent-state.is-blocked { color: var(--warn); border-color: rgba(251, 191, 36, 0.35); background: var(--warn-soft); }
+
+    /* Periodic Keycap Quick-Launch Bar */
+    .keycap-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+      padding: 6px 0 4px;
+    }
+    .keycap-btn {
+      position: relative;
+      background: var(--bg-subcard);
+      border: 1px solid var(--border-hairline);
+      border-bottom: 2px solid var(--border-strong);
+      border-radius: var(--r-ctrl);
+      padding: 7px 4px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      color: var(--ink-1);
+      font-family: inherit;
+      transition: all var(--dur-fast) var(--ease-spring);
+    }
+    .keycap-btn:hover {
+      border-color: var(--cap-color, var(--accent));
+      box-shadow: 0 0 12px color-mix(in srgb, var(--cap-color, var(--accent)) 28%, transparent);
+      transform: translateY(-2px);
+    }
+    .keycap-btn:active { transform: translateY(0); }
+    .keycap-num {
+      position: absolute;
+      top: 3px;
+      left: 5px;
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      color: var(--ink-4);
+    }
+    .keycap-sym {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--cap-color, var(--accent));
+      margin-top: 4px;
+    }
+    .keycap-lbl {
+      font-size: 10px;
+      color: var(--ink-3);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    /* Live TUI Thought Stream Side-Screen */
+    .thought-feed {
+      background: var(--bg-subcard);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-ctrl);
+      padding: 8px 10px;
+      max-height: 200px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .thought-entry {
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: var(--bg-card);
+      border-left: 2px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .thought-entry-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 10.5px;
+      font-family: var(--font-mono);
+      color: var(--ink-3);
+    }
+    .thought-zh { font-size: 12px; color: var(--ink-1); line-height: 1.45; }
+    .thought-orig { font-size: 11px; color: var(--ink-4); font-family: var(--font-mono); line-height: 1.38; }
+
+    /* Diagnostic & Guidance Cards */
+    .diag-box, .guide-card {
+      background: var(--bg-subcard);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-ctrl);
+      padding: 9px 11px;
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: var(--ink-2);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .diag-box.is-ok { border-color: var(--ok-border); background: var(--ok-soft); }
+    .diag-box.is-err { border-color: rgba(248, 113, 113, 0.36); background: var(--err-soft); color: var(--err); }
+    .mascot-chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .mascot-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      border-radius: var(--r-ctrl);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-track);
+      color: var(--ink-3);
+      font-size: 11.5px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+    }
+    .mascot-chip:hover { border-color: var(--border-strong); color: var(--ink-1); }
+    .mascot-chip.is-active {
+      border-color: var(--accent);
+      background: var(--bg-pill-active);
+      color: var(--ink-1);
+    }
+    .mascot-chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      opacity: 0.45;
+    }
+    .mascot-chip.is-active .mascot-chip-dot { opacity: 1; }
+    .bond-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-ctrl);
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .bond-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .bond-head-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .bond-lv-badge {
+      display: inline-flex;
+      align-items: center;
+      height: 21px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .bond-stats {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+    .bond-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .bond-bar {
+      flex: 1;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--bg-track);
+      border: 1px solid var(--border-hairline);
+      overflow: hidden;
+    }
+    .bond-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--rim-grad);
+      transition: width var(--dur-spring) var(--ease-out);
+    }
+    .bond-pct {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-3);
+      min-width: 34px;
+      text-align: right;
+    }
+    .bond-species-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .bond-species-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--bg-subcard);
+      border: 1px solid var(--border-hairline);
+      font-size: 11px;
+      color: var(--ink-2);
+    }
+    .bond-species-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bond-species-xp {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-3);
+      flex: none;
+    }
+    .codex-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .codex-item {
+      border-radius: 7px;
+      padding: 7px 8px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subcard);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+      transition: border-color var(--dur-fast) ease, background var(--dur-fast) ease;
+    }
+    .codex-item.is-unlocked {
+      border-color: var(--accent-border);
+      background: var(--bg-card-hover);
+    }
+    .codex-item.is-locked {
+      opacity: 0.64;
+      background: var(--bg-track);
+    }
+    .codex-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+    }
+    .codex-item-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-1);
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .codex-item.is-locked .codex-item-title {
+      color: var(--ink-3);
+      font-weight: 500;
+    }
+    .codex-icon {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      flex: none;
+    }
+    .codex-item.is-locked .codex-icon {
+      color: var(--ink-4);
+    }
+    .codex-badge {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: var(--bg-track);
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-3);
+      white-space: nowrap;
+      flex: none;
+    }
+    .codex-item.is-unlocked .codex-badge {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .codex-desc {
+      font-size: 10.5px;
+      line-height: 1.42;
+      color: var(--ink-3);
+    }
+    .codex-item.is-locked .codex-desc {
+      color: var(--ink-4);
+    }
+    .bond-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 3px;
+      border-top: 1px solid var(--border-divider);
+    }
+    .code-snippet {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 6px 9px;
+      border-radius: 6px;
+      background: var(--bg-track);
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-2);
+      word-break: break-all;
+      user-select: all;
+    }
+    .empty-note {
+      padding: 14px 10px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--ink-4);
+    }
+
+    /* Toast stack */
+    .toast-stack {
+      position: fixed;
+      right: 12px;
+      bottom: 12px;
+      z-index: 99;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .toast {
+      pointer-events: auto;
+      padding: 7px 12px;
+      border-radius: var(--r-ctrl);
+      background: var(--bg-pill-active);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-1);
+      font-size: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+      max-width: 300px;
+    }
+    .toast.is-ok { border-color: var(--ok-border); }
+    .toast.is-err { border-color: rgba(248, 113, 113, 0.48); color: var(--err); }
+
+    @media (max-width: 580px) {
+      .brand-bar { flex-wrap: wrap; gap: 8px 10px; padding: 10px 12px; }
+      .brand-left { flex: 1 1 auto; min-width: 0; }
+      .brand-title { font-size: 13.5px; }
+      .brand-right { width: 100%; justify-content: space-between; }
+      .presets-bar { padding: 8px 10px; gap: 7px; }
+      .presets-pills { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .preset-btn { justify-content: center; padding: 0 6px; font-size: 11.5px; }
+      .tab-bar {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        overflow-x: visible;
+        gap: 3px;
+        padding: 3.5px;
+        border-radius: var(--r-ctrl);
+      }
+      .tab-btn {
+        grid-column: span 3;
+        flex: initial;
+        min-width: 0;
+        height: 27px;
+        padding: 0 4px;
+        border-radius: calc(var(--r-ctrl) - 2px);
+        font-size: 11.5px;
+        text-align: center;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .tab-btn[data-tab="beta"],
+      .tab-btn[data-tab="about"],
+      .tab-btn[data-tab="all"] {
+        grid-column: span 4;
+      }
+      .section-head { padding: 10px 12px 8px; align-items: flex-start; }
+      .section-head-left { flex-direction: column; align-items: flex-start; gap: 2px; }
+      .section-sub { white-space: normal; }
+      .setting-row { flex-direction: column; align-items: stretch; gap: 8px; }
+      .setting-meta { flex: 0 0 auto; }
+      .setting-ctrl { width: 100%; justify-content: flex-start; }
+      .seg-track { width: 100%; display: grid; grid-auto-columns: 1fr; }
+      .seg-track[data-opt-count="4"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: var(--r-ctrl); }
+      .seg-track[data-opt-count="5"], .seg-track[data-opt-count="6"] { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: var(--r-ctrl); }
+      .seg-btn { min-width: 0; padding: 0 6px; font-size: 11px; overflow: hidden; text-overflow: ellipsis; }
+      .keycap-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .status-summary { display: none; }
+    }
+    @media (max-width: 420px) {
+      .bond-species-grid, .codex-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+  <div id="prism-shell" class="prism-shell">
+    <!-- Top Collapsible Brand Header Bar -->
+    <header class="brand-bar" id="brand-bar">
+      <div class="brand-left">
+        <svg class="prism-emblem" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="prism-grad" x1="3" y1="24" x2="25" y2="4" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#60a5fa"/>
+              <stop offset="50%" stop-color="#a78bfa"/>
+              <stop offset="100%" stop-color="#38bdf8"/>
+            </linearGradient>
+            <linearGradient id="prism-fill" x1="14" y1="3" x2="14" y2="24" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.08"/>
+            </linearGradient>
+          </defs>
+          <polygon points="14,3 25,23 3,23" fill="url(#prism-fill)" stroke="url(#prism-grad)" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M14 3L17.6 23M14 3L9.4 17.5L25 23" stroke="url(#prism-grad)" stroke-width="1.15" stroke-opacity="0.72" stroke-linecap="round"/>
+          <circle cx="14" cy="14.2" r="1.7" fill="#f8fafc"/>
+        </svg>
+        <span class="brand-title">Obsidian Prism · 黑曜棱镜</span>
+        <span class="version-pill" id="version-pill">v1.1.0</span>
+      </div>
+      <div class="brand-right">
+        <span class="status-summary" id="status-summary">Obsidian 深空 · 白昼冷晶 · 完整</span>
+        <span class="companion-badge" id="companion-badge"><span class="dot"></span><span id="companion-text">78-Token 主题模式</span></span>
+        <button type="button" class="collapse-btn" id="collapse-btn" aria-expanded="true" aria-label="折叠或展开控制中心" title="折叠 / 展开">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 10L8 6L12 10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="prism-body" id="prism-body">
+      <!-- Scene Presets Row -->
+      <section class="presets-bar" aria-label="场景预设">
+        <div class="presets-label-wrap">
+          <span class="presets-label">场景预设</span>
+          <span class="custom-chip" id="custom-preset-chip">自定义</span>
+        </div>
+        <div class="presets-pills" id="presets-pills" role="group" aria-label="场景预设切换">
+          <button type="button" class="preset-btn" data-preset="ultra"><span class="p-dot"></span><span>完整光效</span></button>
+          <button type="button" class="preset-btn" data-preset="focus"><span class="p-dot"></span><span>专注编码</span></button>
+          <button type="button" class="preset-btn" data-preset="eco"><span class="p-dot"></span><span>静默省电</span></button>
+        </div>
+      </section>
+
+      <!-- Search + 7-Segment Sub-Tab Pill Bar -->
+      <nav class="nav-card" aria-label="控制中心导航">
+        <div class="search-row">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+              <circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M10.7 10.7L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <input type="text" id="search-input" class="search-input" placeholder="搜索光学与模块设置… (按 /)" autocomplete="off" spellcheck="false">
+          <div class="search-right">
+            <span class="search-count" id="search-count"></span>
+            <kbd class="kbd-hint" id="search-kbd">/</kbd>
+            <button type="button" class="search-clear" id="search-clear" aria-label="清除搜索">&times;</button>
+          </div>
+        </div>
+        <div class="tab-bar" id="tab-bar" role="tablist" aria-label="设置分组">
+          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="appearance">外观</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="interaction">交互</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="thought">思考转译</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="modules">实用模块</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="beta">像素酒馆</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="about">配置关于</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="all">全部</button>
+        </div>
+      </nav>
+
+      <!-- Dynamic Sections Host -->
+      <main class="sections-host" id="sections-host"></main>
+    </div>
+  </div>
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script>
+    (() => {
+    'use strict';
+    const PRISM_VERSION = '1.1.0';
+    const STORAGE_KEY = 'prism.config.v2';
+    const SECRET_API_KEY = 'aiApiKey';
+
+    const SCENE_PRESETS = Object.freeze({
+      ultra: Object.freeze({
+        id: 'ultra', labelZh: '完整光效',
+        patch: Object.freeze({
+          motionLevel: 'ultra', ambientGlow: 100, darkAuraStyle: 'prism',
+          homeRipple: true, homeGlow: true, streamInk: 'on', smoothCaret: 'on',
+          rimLight: 'on', mascotMode: 'tavern', vialPhysics: 'on'
+        })
+      }),
+      focus: Object.freeze({
+        id: 'focus', labelZh: '专注编码',
+        patch: Object.freeze({
+          motionLevel: 'standard', ambientGlow: 35, darkAuraStyle: 'prism',
+          homeRipple: false, homeGlow: true, streamInk: 'on', smoothCaret: 'on',
+          rimLight: 'subtle', mascotMode: 'native-pet', vialPhysics: 'on'
+        })
+      }),
+      eco: Object.freeze({
+        id: 'eco', labelZh: '静默省电',
+        patch: Object.freeze({
+          motionLevel: 'off', ambientGlow: 0, homeRipple: false, homeGlow: false,
+          streamInk: 'off', smoothCaret: 'off', rimLight: 'off',
+          mascotMode: 'off', vialPhysics: 'compact'
+        })
+      })
+    });
+
+    const PRISM_SCHEMA = Object.freeze({
+      scenePreset: { type: 'enum', values: ['ultra', 'focus', 'eco', 'custom'], default: 'ultra' },
+      palette: { type: 'enum', values: ['host', 'warm', 'obsidian'], default: 'obsidian' },
+      lightPreset: { type: 'enum', values: ['crystal', 'alabaster'], default: 'crystal' },
+      darkAuraStyle: { type: 'enum', values: ['prism', 'neon'], default: 'prism' },
+      accentTone: { type: 'enum', values: ['follow', 'cobalt', 'iris', 'amber', 'mono'], default: 'follow' },
+      cornerStyle: { type: 'enum', values: ['sharp', 'standard', 'soft'], default: 'standard' },
+      ambientGlow: { type: 'enum', values: [0, 35, 70, 100], default: 100 },
+      themeMode: { type: 'enum', values: ['auto', 'dark', 'light'], default: 'dark' },
+      bubbleStyle: { type: 'enum', values: ['classic', 'prism', 'aura'], default: 'classic' },
+      convOverlay: { type: 'range', min: 0, max: 100, default: 78 },
+      wallpaperPreset: { type: 'enum', values: ['none', 'prism-void', 'aurora-silk', 'warm-nebula', 'crystal-day'], default: 'none' },
+      motionLevel: { type: 'enum', values: ['off', 'subtle', 'standard', 'ultra'], default: 'ultra' },
+      targetFps: { type: 'enum', values: ['60', '120', '180', 'native'], default: '180' },
+      streamInk: { type: 'enum', values: ['on', 'off'], default: 'on' },
+      smoothCaret: { type: 'enum', values: ['on', 'off'], default: 'on' },
+      rimLight: { type: 'enum', values: ['on', 'subtle', 'off'], default: 'on' },
+      homeRipple: { type: 'boolean', default: true },
+      homeGlow: { type: 'boolean', default: true },
+      stickyCodeHeader: { type: 'boolean', default: true },
+      foldLongCode: { type: 'boolean', default: true },
+      strictInputFocus: { type: 'boolean', default: false },
+      thoughtTranslate: { type: 'enum', values: ['off', 'machine', 'ai'], default: 'off' },
+      thoughtDisplayMode: { type: 'enum', values: ['bilingual', 'immersive'], default: 'bilingual' },
+      thoughtTargetLang: { type: 'enum', values: ['zh-CN', 'zh-TW', 'ja', 'ko', 'en', 'es', 'fr', 'de', 'tr', 'vi', 'pt-BR'], default: 'zh-CN' },
+      translateToolVerbs: { type: 'boolean', default: true },
+      tuiThoughtMirror: { type: 'boolean', default: true },
+      aiApiBaseUrl: { type: 'string', maxLen: 512, default: 'https://api.openai.com/v1' },
+      aiModel: { type: 'string', maxLen: 128, default: 'gpt-4o-mini' },
+      vialPhysics: { type: 'enum', values: ['on', 'compact', 'off'], default: 'on' },
+      periodicLauncher: { type: 'enum', values: ['standard', 'keyboard3d', 'off'], default: 'standard' },
+      effortCrystal: { type: 'enum', values: ['on', 'off'], default: 'on' },
+      mascotMode: { type: 'enum', values: ['tavern', 'native-pet', 'off'], default: 'tavern' },
+      mascotRoster: { type: 'string', maxLen: 64, default: 'quad' },
+      mascotHolidaySnow: { type: 'boolean', default: false },
+      promptEnhancerMode: { type: 'enum', values: ['off', 'pure', 'spark', 'architect'], default: 'off' },
+      contextGuardThreshold: { type: 'enum', values: [0, 75, 80, 85, 90], default: 85 },
+      companionEnabled: { type: 'boolean', default: true }
+    });
+
+    const DEFAULT_CONFIG = Object.freeze(
+      Object.fromEntries(Object.entries(PRISM_SCHEMA).map(([k, spec]) => [k, spec.default]))
+    );
+
+    const ACCENT_META = Object.freeze({
+      cobalt: { labelZh: '钴蓝', hex: '#60a5fa' },
+      iris: { labelZh: '鸢尾紫', hex: '#a78bfa' },
+      amber: { labelZh: '琥珀金', hex: '#e08a58' },
+      emerald: { labelZh: '极光青', hex: '#34d399' },
+      mono: { labelZh: '极简单色', hex: '#cbd5e1' }
+    });
+
+    const AGENT_CATALOG = Object.freeze({
+      claude: { accent: 'amber', symbol: 'Cl', atomic: 17, label: 'Claude' },
+      codex: { accent: 'emerald', symbol: 'Cx', atomic: 6, label: 'Codex' },
+      gemini: { accent: 'cobalt', symbol: 'Ge', atomic: 32, label: 'Gemini' },
+      antigravity: { accent: 'cobalt', symbol: 'Ag', atomic: 47, label: 'Antigravity' },
+      omp: { accent: 'iris', symbol: 'Om', atomic: 76, label: 'OMP' },
+      pi: { accent: 'iris', symbol: 'Pi', atomic: 15, label: 'Pi' },
+      kimi: { accent: 'iris', symbol: 'Km', atomic: 19, label: 'Kimi' },
+      'qwen-code': { accent: 'iris', symbol: 'Qw', atomic: 74, label: 'Qwen' },
+      dsh: { accent: 'cobalt', symbol: 'Ds', atomic: 66, label: 'DeepSeek' },
+      grok: { accent: 'mono', symbol: 'Gk', atomic: 31, label: 'Grok' },
+      cursor: { accent: 'cobalt', symbol: 'Cu', atomic: 29, label: 'Cursor' },
+      copilot: { accent: 'cobalt', symbol: 'Cp', atomic: 27, label: 'Copilot' },
+      opencode: { accent: 'emerald', symbol: 'Oc', atomic: 8, label: 'OpenCode' }
+    });
+
+    const QUICK_LAUNCH_AGENTS = Object.freeze([
+      { id: 'claude', symbol: 'Cl', atomic: 17, label: 'Claude', accent: 'amber' },
+      { id: 'codex', symbol: 'Cx', atomic: 6, label: 'Codex', accent: 'emerald' },
+      { id: 'gemini', symbol: 'Ge', atomic: 32, label: 'Gemini', accent: 'cobalt' },
+      { id: 'omp', symbol: 'Om', atomic: 76, label: 'OMP', accent: 'iris' },
+      { id: 'kimi', symbol: 'Km', atomic: 19, label: 'Kimi', accent: 'iris' },
+      { id: 'qwen-code', symbol: 'Qw', atomic: 74, label: 'Qwen', accent: 'iris' },
+      { id: 'dsh', symbol: 'Ds', atomic: 66, label: 'DeepSeek', accent: 'cobalt' }
+    ]);
+
+    function validateEntry(key, value) {
+      if (!Object.prototype.hasOwnProperty.call(PRISM_SCHEMA, key)) return { ok: false };
+      const spec = PRISM_SCHEMA[key];
+      if (spec.type === 'boolean') {
+        if (typeof value === 'boolean') return { ok: true, value };
+        if (value === 'on' || value === 'true') return { ok: true, value: true };
+        if (value === 'off' || value === 'false') return { ok: true, value: false };
+        return { ok: false };
+      }
+      if (spec.type === 'enum') {
+        const cand = typeof spec.values[0] === 'number' && typeof value === 'string' && value.trim() !== ''
+          ? Number(value) : value;
+        return spec.values.includes(cand) ? { ok: true, value: cand } : { ok: false };
+      }
+      if (spec.type === 'range') {
+        const n = typeof value === 'number' ? value : Number(value);
+        if (Number.isFinite(n) && n >= spec.min && n <= spec.max) return { ok: true, value: Math.round(n) };
+        return { ok: false };
+      }
+      if (spec.type === 'string') {
+        if (typeof value === 'string' && value.length <= (spec.maxLen || 512) && !/\0/.test(value)) {
+          return { ok: true, value: value.trim() };
+        }
+        return { ok: false };
+      }
+      return { ok: false };
+    }
+
+    function sanitizeConfig(raw) {
+      const out = { ...DEFAULT_CONFIG };
+      if (!raw || typeof raw !== 'object') return out;
+      for (const [k, v] of Object.entries(raw)) {
+        const r = validateEntry(k, v);
+        if (r.ok) out[k] = r.value;
+      }
+      return out;
+    }
+
+    function summarizeStatus(cfg) {
+      const pal = cfg.palette === 'obsidian' ? 'Obsidian 深空' : cfg.palette === 'warm' ? 'Alabaster 暖岩' : '跟随宿主';
+      const light = cfg.lightPreset === 'crystal' ? '白昼冷晶' : '暖白画册';
+      const preset = cfg.scenePreset === 'ultra' ? '完整' : cfg.scenePreset === 'focus' ? '专注' : cfg.scenePreset === 'eco' ? '省电' : '自定义';
+      return `${pal} · ${light} · ${preset}`;
+    }
+
+    function resolveAgentMeta(raw) {
+      if (!raw || typeof raw !== 'string') return null;
+      const s = raw.trim().toLowerCase();
+      if (AGENT_CATALOG[s]) return { id: s, ...AGENT_CATALOG[s] };
+      if (s.includes('claude') || s.includes('opus') || s.includes('sonnet')) return { id: 'claude', ...AGENT_CATALOG.claude };
+      if (s.includes('codex') || s.includes('gpt') || s.includes('astra')) return { id: 'codex', ...AGENT_CATALOG.codex };
+      if (s.includes('gemini') || s.includes('neon')) return { id: 'gemini', ...AGENT_CATALOG.gemini };
+      if (s.includes('omp')) return { id: 'omp', ...AGENT_CATALOG.omp };
+      if (s.includes('kimi')) return { id: 'kimi', ...AGENT_CATALOG.kimi };
+      if (s.includes('qwen')) return { id: 'qwen-code', ...AGENT_CATALOG['qwen-code'] };
+      if (s.includes('deepseek') || s.includes('dsh')) return { id: 'dsh', ...AGENT_CATALOG.dsh };
+      return null;
+    }
+
+    function formatTokens(n) {
+      const v = Number(n) || 0;
+      if (v >= 1_000_000) return `${(v / 1_000_000).toFixed(2)}M`;
+      if (v >= 1_000) return `${(v / 1_000).toFixed(1)}K`;
+      return String(Math.max(0, Math.round(v)));
+    }
+
+    function formatTime(ts) {
+      if (!ts) return '';
+      try {
+        const d = new Date(ts);
+        return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(d.getSeconds()).padStart(2, '0')}`;
+      } catch {
+        return '';
+      }
+    }
+
+    function el(tag, attrs, ...children) {
+      const node = document.createElement(tag);
+      if (attrs && typeof attrs === 'object') {
+        for (const [k, v] of Object.entries(attrs)) {
+          if (v === undefined || v === null || v === false) continue;
+          if (k === 'class') node.className = String(v);
+          else if (k === 'text') node.textContent = String(v);
+          else if (k === 'dataset' && typeof v === 'object') {
+            for (const [dk, dv] of Object.entries(v)) {
+              if (dv !== undefined && dv !== null) node.dataset[dk] = String(dv);
+            }
+          } else if (k === 'style' && typeof v === 'object') {
+            for (const [sk, sv] of Object.entries(v)) node.style.setProperty(sk, String(sv));
+          } else if (v === true) {
+            node.setAttribute(k, '');
+          } else {
+            node.setAttribute(k, String(v));
+          }
+        }
+      }
+      for (const child of children) {
+        if (child === null || child === undefined || child === false) continue;
+        if (Array.isArray(child)) {
+          for (const nested of child) {
+            if (nested instanceof Node) node.appendChild(nested);
+            else if (nested !== null && nested !== undefined && nested !== false) node.appendChild(document.createTextNode(String(nested)));
+          }
+        } else if (child instanceof Node) {
+          node.appendChild(child);
+        } else {
+          node.appendChild(document.createTextNode(String(child)));
+        }
+      }
+      return node;
+    }
+
+    // ---- Orca Bridge & Standalone Browser Preview Fallback ----
+    const hasOrcaHost = Boolean(
+      typeof window !== 'undefined' &&
+      window.orca &&
+      (window.orca.plugin || window.orca.host)
+    );
+
+    const appState = {
+      isPreview: !hasOrcaHost,
+      collapsed: false,
+      activeTab: 'appearance',
+      searchQuery: '',
+      hostColorScheme: document.documentElement.classList.contains('light') ? 'light' : 'dark',
+      config: { ...DEFAULT_CONFIG },
+      summaryText: summarizeStatus(DEFAULT_CONFIG),
+      companionConnected: false,
+      opticsActive: false,
+      cdpAttachedTargets: 0,
+      shortcutPatched: false,
+      opticsDiagCode: 'awaiting-cdp',
+      opticsBusy: false,
+      activeWorkspace: null,
+      activeAgent: null,
+      resolvedAccent: 'cobalt',
+      agents: [],
+      sessionsSummary: { totalTokens: 0, activeCount: 0, blockedCount: 0, sessionCount: 0 },
+      tuiThoughts: [],
+      petsDir: 'packages/orca-plugin-prism/pets',
+      bond: null,
+      apiKeySet: false,
+      apiKeyDraft: '',
+      diagResult: null,
+      diagBusy: false,
+      importDraft: ''
+    };
+
+    function loadPreviewConfig() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) return sanitizeConfig(JSON.parse(raw));
+      } catch {}
+      return { ...DEFAULT_CONFIG };
+    }
+
+    function savePreviewConfig(cfg) {
+      try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg)); } catch {}
+    }
+
+    function createPreviewSnapshot(cfg) {
+      const active = 'claude';
+      const resolved = cfg.accentTone === 'follow'
+        ? (resolveAgentMeta(active)?.accent || 'cobalt')
+        : cfg.accentTone;
+      return {
+        updatedAt: Date.now(),
+        config: { ...cfg },
+        summaryText: summarizeStatus(cfg),
+        companionConnected: false,
+        activeWorkspace: { workspaceId: 'ws-preview-main', displayName: 'orca_obsidian', branch: 'main' },
+        activeAgent: active,
+        resolvedAccent: resolved,
+        agents: [
+          { workspaceId: 'ws-preview-main', workspaceName: 'orca_obsidian', terminalId: 'term-cl-1', agent: 'claude', title: 'Claude Code · Track A UI', state: 'working', stateStartedAt: Date.now() - 42000 },
+          { workspaceId: 'ws-preview-main', workspaceName: 'orca_obsidian', terminalId: 'term-cx-2', agent: 'codex', title: 'Codex · Worker RPC & Theme', state: 'working', stateStartedAt: Date.now() - 18000 },
+          { workspaceId: 'ws-preview-opt', workspaceName: 'prism-companion', terminalId: 'term-ge-3', agent: 'gemini', title: 'Gemini · WebGL2 Aurora', state: 'idle', stateStartedAt: Date.now() - 95000 }
+        ],
+        sessionsSummary: { totalTokens: 148200, activeCount: 2, blockedCount: 0, sessionCount: 4 },
+        tuiThoughts: [
+          {
+            id: 'pv-1', terminalId: 'term-cl-1', agent: 'claude',
+            original: 'Verifying strict CSP boundaries and zero-network panel compliance across Orca guest frames.',
+            translated: '正在校验严格 CSP 边界与 Orca 隔离面板内的零外网合规性。',
+            targetLang: cfg.thoughtTargetLang, engine: cfg.thoughtTranslate === 'off' ? 'machine' : cfg.thoughtTranslate,
+            timestamp: Date.now() - 12000
+          },
+          {
+            id: 'pv-2', terminalId: 'term-cx-2', agent: 'codex',
+            original: 'Syncing 78 semantic hex tokens for Obsidian dark surface and amber agent focus ring.',
+            translated: '正在同步 Obsidian 深空材质与琥珀金焦点环的 78 项语义色阶令牌。',
+            targetLang: cfg.thoughtTargetLang, engine: cfg.thoughtTranslate === 'off' ? 'machine' : cfg.thoughtTranslate,
+            timestamp: Date.now() - 4000
+          }
+        ],
+        petsDir: 'packages/orca-plugin-prism/pets'
+      };
+    }
+
+    async function callPlugin(name, input) {
+      if (window.orca && window.orca.plugin && typeof window.orca.plugin.request === 'function') {
+        return window.orca.plugin.request(name, input);
+      }
+      if (window.orca && window.orca.host && typeof window.orca.host.call === 'function') {
+        const res = await window.orca.host.call('plugin.request', input === undefined ? { name } : { name, input });
+        return res && Object.prototype.hasOwnProperty.call(res, 'output') ? res.output : res;
+      }
+      // Standalone preview simulator
+      if (name === 'prism.getState') {
+        const cfg = loadPreviewConfig();
+        return createPreviewSnapshot(cfg);
+      }
+      if (name === 'prism.updateConfig') {
+        const patch = input && typeof input === 'object' ? { ...input } : {};
+        const merged = { ...appState.config, ...patch };
+        if (patch.scenePreset === undefined) {
+          const presetKeys = Object.keys(SCENE_PRESETS.ultra.patch);
+          if (presetKeys.some((k) => Object.prototype.hasOwnProperty.call(patch, k))) merged.scenePreset = 'custom';
+        }
+        const clean = sanitizeConfig(merged);
+        savePreviewConfig(clean);
+        return createPreviewSnapshot(clean);
+      }
+      if (name === 'prism.applyPreset') {
+        const id = typeof input === 'string' ? input : input && input.preset;
+        const p = SCENE_PRESETS[id];
+        if (!p) throw new Error(`Unknown preset: ${id}`);
+        const clean = sanitizeConfig({ ...appState.config, ...p.patch, scenePreset: p.id });
+        savePreviewConfig(clean);
+        return createPreviewSnapshot(clean);
+      }
+      if (name === 'prism.diagnoseTranslator') {
+        const eng = (input && input.engine) || (appState.config.thoughtTranslate === 'off' ? 'machine' : appState.config.thoughtTranslate);
+        return {
+          ok: true,
+          latencyMs: eng === 'ai' ? 284 : 112,
+          engine: eng,
+          translatedSample: '正在检查工作区布局，并校验面板跨主题色阶对比度。（独立预览模拟）'
+        };
+      }
+      if (name === 'prism.focusAgent') {
+        return { ok: true, focused: true, opened: false };
+      }
+      if (name === 'prism.launchAgent') {
+        return { ok: true, workspaceId: 'ws-preview-main', terminalId: `term-${input && input.agent || 'agent'}-new` };
+      }
+      if (name === 'prism.enableNativeOptics') {
+        return { ok: true, shortcutPatched: true, relaunchScheduled: false, manualRestartRequired: true };
+      }
+      if (name === 'prism.restoreShortcuts') {
+        return { ok: true, shortcutPatched: false };
+      }
+      if (name === 'prism.getBondSnapshot') {
+        return appState.bond || createEmptyBondFallbackSnapshot();
+      }
+      if (name === 'prism.resetBond') {
+        appState.bond = createEmptyBondFallbackSnapshot();
+        return appState.bond;
+      }
+      return null;
+    }
+
+    async function secretGet(key) {
+      if (window.orca && window.orca.secrets && typeof window.orca.secrets.get === 'function') {
+        try { return await window.orca.secrets.get(key); } catch { return null; }
+      }
+      try { return window.sessionStorage.getItem(`prism.secret.${key}`); } catch { return null; }
+    }
+
+    async function secretSet(key, val) {
+      if (window.orca && window.orca.secrets && typeof window.orca.secrets.set === 'function') {
+        await window.orca.secrets.set(key, String(val));
+        return;
+      }
+      try { window.sessionStorage.setItem(`prism.secret.${key}`, String(val)); } catch {}
+    }
+
+    async function secretDelete(key) {
+      if (window.orca && window.orca.secrets && typeof window.orca.secrets.delete === 'function') {
+        await window.orca.secrets.delete(key);
+        return;
+      }
+      try { window.sessionStorage.removeItem(`prism.secret.${key}`); } catch {}
+    }
+
+    function showToast(msg, kind = 'info') {
+      const stack = document.getElementById('toast-stack');
+      if (!stack) return;
+      while (stack.children.length >= 2) {
+        stack.removeChild(stack.firstChild);
+      }
+      const item = el('div', { class: `toast${kind === 'ok' ? ' is-ok' : kind === 'err' ? ' is-err' : ''}`, text: msg });
+      stack.appendChild(item);
+      setTimeout(() => {
+        if (item.parentNode) item.parentNode.removeChild(item);
+      }, 2600);
+    }
+
+    async function copyText(text, successMsg) {
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          await navigator.clipboard.writeText(text);
+          showToast(successMsg || '已复制到剪贴板', 'ok');
+          return true;
+        }
+      } catch {}
+      const ta = el('textarea', { style: { position: 'fixed', opacity: '0', left: '-9999px' } });
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch {}
+      document.body.removeChild(ta);
+      showToast(ok ? (successMsg || '已复制到剪贴板') : '复制失败，请手动选中复制', ok ? 'ok' : 'err');
+      return ok;
+    }
+
+    function getEffectiveColorScheme() {
+      const mode = appState.config.themeMode;
+      if (mode === 'light') return 'light';
+      if (mode === 'dark') return 'dark';
+      return appState.hostColorScheme === 'light' ? 'light' : 'dark';
+    }
+
+    function getResolvedAccentId() {
+      const tone = appState.config.accentTone;
+      if (tone && tone !== 'follow' && ACCENT_META[tone]) return tone;
+      const detected = resolveAgentMeta(appState.activeAgent);
+      if (detected && ACCENT_META[detected.accent]) return detected.accent;
+      if (appState.resolvedAccent && ACCENT_META[appState.resolvedAccent]) return appState.resolvedAccent;
+      return appState.config.palette === 'warm' ? 'amber' : 'cobalt';
+    }
+
+    function applyVisualAttributes() {
+      const root = document.documentElement;
+      const cfg = appState.config;
+      const scheme = getEffectiveColorScheme();
+      const accent = getResolvedAccentId();
+      root.setAttribute('data-theme', scheme);
+      root.setAttribute('data-palette', cfg.palette);
+      root.setAttribute('data-light-preset', cfg.lightPreset);
+      root.setAttribute('data-dark-aura', cfg.darkAuraStyle);
+      root.setAttribute('data-accent', accent);
+      root.setAttribute('data-corner', cfg.cornerStyle);
+      root.setAttribute('data-ambient', String(cfg.ambientGlow));
+      root.setAttribute('data-motion', cfg.motionLevel);
+    }
+
+    function applySnapshot(snap) {
+      if (!snap || typeof snap !== 'object') return;
+      if (snap.config && typeof snap.config === 'object') {
+        appState.config = sanitizeConfig(snap.config);
+      }
+      appState.summaryText = typeof snap.summaryText === 'string' && snap.summaryText
+        ? snap.summaryText : summarizeStatus(appState.config);
+      appState.companionConnected = Boolean(snap.opticsActive || snap.companionConnected);
+      appState.opticsActive = Boolean(snap.opticsActive || snap.companionConnected);
+      appState.cdpAttachedTargets = Number(snap.cdpAttachedTargets) || 0;
+      appState.shortcutPatched = Boolean(snap.shortcutPatched);
+      if (typeof snap.opticsDiagCode === 'string') appState.opticsDiagCode = snap.opticsDiagCode;
+      if (snap.activeWorkspace !== undefined) appState.activeWorkspace = snap.activeWorkspace;
+      if (snap.activeAgent !== undefined) appState.activeAgent = snap.activeAgent;
+      if (typeof snap.resolvedAccent === 'string' && snap.resolvedAccent) appState.resolvedAccent = snap.resolvedAccent;
+      if (Array.isArray(snap.agents)) appState.agents = snap.agents;
+      if (snap.sessionsSummary && typeof snap.sessionsSummary === 'object') appState.sessionsSummary = snap.sessionsSummary;
+      if (Array.isArray(snap.tuiThoughts)) appState.tuiThoughts = snap.tuiThoughts;
+      if (typeof snap.petsDir === 'string' && snap.petsDir) appState.petsDir = snap.petsDir;
+      if (snap.bond && typeof snap.bond === 'object') appState.bond = snap.bond;
+      renderAll();
+    }
+
+    async function patchConfig(patch) {
+      // Optimistic local preview so controls respond with zero latency
+      const merged = { ...appState.config, ...patch };
+      if (patch.scenePreset === undefined) {
+        const presetKeys = Object.keys(SCENE_PRESETS.ultra.patch);
+        if (presetKeys.some((k) => Object.prototype.hasOwnProperty.call(patch, k))) {
+          merged.scenePreset = 'custom';
+        }
+      }
+      appState.config = sanitizeConfig(merged);
+      appState.summaryText = summarizeStatus(appState.config);
+      renderAll();
+      try {
+        const snap = await callPlugin('prism.updateConfig', patch);
+        if (snap) applySnapshot(snap);
+      } catch (err) {
+        showToast(`配置同步失败：${err && err.message ? err.message : String(err)}`, 'err');
+      }
+    }
+
+    async function applyPresetAction(presetId) {
+      const p = SCENE_PRESETS[presetId];
+      if (!p) return;
+      appState.config = sanitizeConfig({ ...appState.config, ...p.patch, scenePreset: p.id });
+      appState.summaryText = summarizeStatus(appState.config);
+      renderAll();
+      try {
+        const snap = await callPlugin('prism.applyPreset', { preset: presetId });
+        if (snap) applySnapshot(snap);
+        showToast(`已切换场景预设：${p.labelZh}`, 'ok');
+      } catch (err) {
+        showToast(`切换预设失败：${err && err.message ? err.message : String(err)}`, 'err');
+      }
+    }
+    let resetArmedTimer = null;
+    let resetArmed = false;
+    let importPanelOpen = false;
+    let convOverlayDebounce = null;
+
+    function rowSearchAttr(title, desc, key, extra) {
+      return `${title || ''} ${desc || ''} ${key || ''} ${extra || ''}`.toLowerCase();
+    }
+
+    function makeSegRow({ key, title, desc, descDim = false, badgeNode = null, options, value, numeric = false, stacked = false, keywords = '' }) {
+      const track = el('div', {
+        class: `seg-track${stacked ? ' is-full' : ''}`,
+        role: 'group',
+        'aria-label': title,
+        dataset: { optCount: String(options.length) }
+      });
+      for (const opt of options) {
+        const isActive = numeric ? Number(value) === Number(opt.value) : String(value) === String(opt.value);
+        const btn = el('button', {
+          type: 'button',
+          class: `seg-btn${isActive ? ' is-active' : ''}`,
+          'aria-pressed': isActive ? 'true' : 'false',
+          dataset: { cfgKey: key, cfgVal: String(opt.value), cfgType: numeric ? 'num' : 'str' }
+        },
+          opt.dotClass ? el('span', { class: `tone-dot ${opt.dotClass}`, 'aria-hidden': 'true' }) : null,
+          el('span', { text: opt.label })
+        );
+        track.appendChild(btn);
+      }
+      const titleLine = el('div', { class: 'setting-title-line' },
+        el('span', { class: 'setting-title', text: title }),
+        badgeNode
+      );
+      const meta = el('div', { class: 'setting-meta' },
+        titleLine,
+        desc ? el('div', { class: `setting-desc${descDim ? ' is-hint-dim' : ''}`, text: desc }) : null
+      );
+      return el('div', {
+        class: `setting-row${stacked ? ' is-stacked' : ''}`,
+        dataset: { searchText: rowSearchAttr(title, desc, key, keywords) }
+      }, meta, el('div', { class: `setting-ctrl${descDim ? ' is-dimmed' : ''}` }, track));
+    }
+
+    function makeSwitchRow({ key, title, desc, value, mode = 'bool', keywords = '' }) {
+      const isOn = mode === 'onoff' ? value === 'on' : Boolean(value);
+      const sw = el('button', {
+        type: 'button',
+        role: 'switch',
+        class: 'switch-btn',
+        'aria-checked': isOn ? 'true' : 'false',
+        'aria-label': title,
+        dataset: { switchKey: key, switchMode: mode }
+      });
+      const meta = el('div', { class: 'setting-meta' },
+        el('div', { class: 'setting-title-line' }, el('span', { class: 'setting-title', text: title })),
+        desc ? el('div', { class: 'setting-desc', text: desc }) : null
+      );
+      return el('div', {
+        class: 'setting-row',
+        dataset: { searchText: rowSearchAttr(title, desc, key, keywords) }
+      }, meta, el('div', { class: 'setting-ctrl' }, sw));
+    }
+
+    function makeSliderRow({ key, title, desc, min, max, value, unit = '%', keywords = '' }) {
+      const readout = el('span', { class: 'range-val', id: `range-val-${key}`, text: `${value}${unit}` });
+      const input = el('input', {
+        type: 'range',
+        class: 'prism-range',
+        min: String(min),
+        max: String(max),
+        value: String(value),
+        'aria-label': title,
+        dataset: { rangeKey: key, rangeUnit: unit }
+      });
+      const meta = el('div', { class: 'setting-meta' },
+        el('div', { class: 'setting-title-line' }, el('span', { class: 'setting-title', text: title })),
+        desc ? el('div', { class: 'setting-desc', text: desc }) : null
+      );
+      return el('div', {
+        class: 'setting-row',
+        dataset: { searchText: rowSearchAttr(title, desc, key, keywords) }
+      }, meta, el('div', { class: 'setting-ctrl range-wrap' }, input, readout));
+    }
+
+    function makeSection(tabId, title, subtitle, badgeText, bodyNodes) {
+      return el('section', { class: 'section-card', dataset: { sectionTab: tabId } },
+        el('div', { class: 'section-head' },
+          el('div', { class: 'section-head-left' },
+            el('span', { class: 'section-title', text: title }),
+            subtitle ? el('span', { class: 'section-sub', text: subtitle }) : null
+          ),
+          badgeText ? el('span', { class: 'section-badge', text: badgeText }) : null
+        ),
+        el('div', { class: 'section-body' }, ...bodyNodes)
+      );
+    }
+
+    function buildFollowAgentBadge() {
+      const resolvedId = getResolvedAccentId();
+      const accMeta = ACCENT_META[resolvedId] || ACCENT_META.cobalt;
+      const agentMeta = resolveAgentMeta(appState.activeAgent);
+      const label = agentMeta
+        ? `${agentMeta.label} → ${accMeta.labelZh}`
+        : `默认 → ${accMeta.labelZh}`;
+      return el('span', { class: 'live-pill', id: 'follow-agent-badge' },
+        el('span', { class: 'tone-dot', style: { background: accMeta.hex, color: accMeta.hex } }),
+        el('span', { text: label })
+      );
+    }
+
+    function buildAppearanceSection() {
+      const cfg = appState.config;
+      const isDark = getEffectiveColorScheme() === 'dark';
+      const lightDesc = isDark
+        ? '当前处于深色模式，切换至浅色主题后生效'
+        : '调校浅色模式下的冷晶折射或暖白纸感表面。';
+
+      return makeSection('appearance', '外观与版面', 'Smoked Obsidian 光学材质与 78 项宿主色阶令牌', '外观', [
+        makeSegRow({
+          key: 'palette',
+          title: '主题配色方案',
+          desc: '支持「跟随当前主题」、Obsidian 深空或 Alabaster 暖岩精调配色。',
+          value: cfg.palette,
+          options: [
+            { value: 'host', label: '跟随当前主题' },
+            { value: 'warm', label: 'Alabaster 暖岩' },
+            { value: 'obsidian', label: 'Obsidian 深空' }
+          ],
+          keywords: 'palette theme obsidian warm host 配色'
+        }),
+        makeSegRow({
+          key: 'lightPreset',
+          title: '浅色表面质感',
+          desc: lightDesc,
+          descDim: isDark,
+          value: cfg.lightPreset,
+          options: [
+            { value: 'crystal', label: '白昼冷晶' },
+            { value: 'alabaster', label: '暖白画册' }
+          ],
+          keywords: 'light preset crystal alabaster 浅色'
+        }),
+        makeSegRow({
+          key: 'darkAuraStyle',
+          title: '深色表面材质',
+          desc: '选择深色模式下对话页底部极光的光谱折射风格。',
+          value: cfg.darkAuraStyle,
+          options: [
+            { value: 'prism', label: '极夜琉纱' },
+            { value: 'neon', label: '幽邃光晕' }
+          ],
+          keywords: 'dark aura prism neon 极光 极夜琉纱 幽邃光晕'
+        }),
+        makeSegRow({
+          key: 'accentTone',
+          title: '强调色倾向',
+          desc: '调节按钮高亮、焦点环与图表主色的色相倾向。',
+          badgeNode: cfg.accentTone === 'follow' ? buildFollowAgentBadge() : null,
+          value: cfg.accentTone,
+          stacked: true,
+          options: [
+            { value: 'follow', label: '跟随模型', dotClass: 'is-follow' },
+            { value: 'cobalt', label: '钴蓝', dotClass: 'is-cobalt' },
+            { value: 'iris', label: '鸢尾紫', dotClass: 'is-iris' },
+            { value: 'amber', label: '琥珀金', dotClass: 'is-amber' },
+            { value: 'mono', label: '极简单色', dotClass: 'is-mono' }
+          ],
+          keywords: 'accent tone follow cobalt iris amber mono 强调色 跟随模型'
+        }),
+        makeSegRow({
+          key: 'cornerStyle',
+          title: '界面圆角风格',
+          desc: '统一调节输入框、卡片与弹出面板的几何曲率。',
+          value: cfg.cornerStyle,
+          options: [
+            { value: 'sharp', label: '利落锐角' },
+            { value: 'standard', label: '均衡标准' },
+            { value: 'soft', label: '柔和圆润' }
+          ],
+          keywords: 'corner radius sharp standard soft 圆角'
+        }),
+        makeSegRow({
+          key: 'ambientGlow',
+          title: '环境氛围光浓度',
+          desc: '精细控制背景极光与边缘折射光晕的不透明度比例。',
+          value: cfg.ambientGlow,
+          numeric: true,
+          stacked: true,
+          options: [
+            { value: 0, label: '关闭 (0%)' },
+            { value: 35, label: '微光 (35%)' },
+            { value: 70, label: '柔和 (70%)' },
+            { value: 100, label: '标准 (100%)' }
+          ],
+          keywords: 'ambient glow 氛围光 极光 浓度'
+        }),
+        makeSegRow({
+          key: 'themeMode',
+          title: '明暗外观策略',
+          desc: '选择跟随 Orca 宿主明暗状态，或锁定深色 / 浅色渲染模式。',
+          value: cfg.themeMode,
+          options: [
+            { value: 'auto', label: '跟随宿主' },
+            { value: 'dark', label: '深色' },
+            { value: 'light', label: '浅色' }
+          ],
+          keywords: 'themeMode dark light auto 明暗'
+        }),
+        makeSegRow({
+          key: 'bubbleStyle',
+          title: '对话消息气泡材质',
+          desc: '控制原生对话与伴侣视图中用户消息卡片的折射质感。',
+          value: cfg.bubbleStyle,
+          options: [
+            { value: 'classic', label: '经典' },
+            { value: 'prism', label: '棱镜折射' },
+            { value: 'aura', label: '极光漫射' }
+          ],
+          keywords: 'bubble style classic prism aura 气泡'
+        }),
+        makeSegRow({
+          key: 'wallpaperPreset',
+          title: '壁纸氛围预设',
+          desc: '配合光学伴侣渲染低噪点空间背景底纹与对话遮罩层。',
+          value: cfg.wallpaperPreset,
+          stacked: true,
+          options: [
+            { value: 'none', label: '关闭' },
+            { value: 'prism-void', label: '黑曜焦散' },
+            { value: 'aurora-silk', label: '液态云母' },
+            { value: 'warm-nebula', label: '暖岩云母' },
+            { value: 'crystal-day', label: '白昼百叶' }
+          ],
+          keywords: 'wallpaper preset background 壁纸 氛围'
+        }),
+        makeSliderRow({
+          key: 'convOverlay',
+          title: '对话遮罩浓度',
+          desc: '调节背景壁纸之上的暗化玻璃遮罩比例，平衡通透度与阅读对比度。',
+          min: 0,
+          max: 100,
+          value: cfg.convOverlay,
+          unit: '%',
+          keywords: 'convOverlay overlay opacity mask 壁纸 遮罩 浓度'
+        })
+      ]);
+    }
+
+    function buildInteractionSection() {
+      const cfg = appState.config;
+      return makeSection('interaction', '弹簧物理与流式排印', '二阶阻尼动效、高刷渲染与代码阅读增强', '交互', [
+        makeSegRow({
+          key: 'motionLevel',
+          title: '二阶阻尼弹簧动效等级',
+          desc: '控制系统弹簧反馈、光学转场与微交互的阻尼活力。',
+          value: cfg.motionLevel,
+          stacked: true,
+          options: [
+            { value: 'off', label: '关闭' },
+            { value: 'subtle', label: '微动' },
+            { value: 'standard', label: '标准' },
+            { value: 'ultra', label: '超感 Ultra' }
+          ],
+          keywords: 'motion level spring ultra 弹簧 动效'
+        }),
+        makeSegRow({
+          key: 'targetFps',
+          title: '目标渲染帧率',
+          desc: '限定伴侣 WebGL2 极光与波纹画布的最高刷新率上限。',
+          value: cfg.targetFps,
+          options: [
+            { value: '60', label: '60' },
+            { value: '120', label: '120' },
+            { value: '180', label: '180' },
+            { value: 'native', label: '原生高刷' }
+          ],
+          keywords: 'targetFps fps refresh 帧率 高刷 300hz'
+        }),
+        makeSwitchRow({
+          key: 'streamInk',
+          title: '流式五级水墨吐字',
+          desc: '基于 CSS Custom Highlight API 实现零 DOM 拆分的逐词羽化显影。',
+          value: cfg.streamInk,
+          mode: 'onoff',
+          keywords: 'streamInk ink highlight 流式 水墨 吐字'
+        }),
+        makeSwitchRow({
+          key: 'smoothCaret',
+          title: '平滑弹簧跟随光标',
+          desc: '为输入编辑器提供弹性跟手光标插值，静止态自动归零休眠。',
+          value: cfg.smoothCaret,
+          mode: 'onoff',
+          keywords: 'smoothCaret caret cursor 光标'
+        }),
+        makeSegRow({
+          key: 'rimLight',
+          title: '指针近场折射边框',
+          desc: '随光标位置在卡片边缘投射细腻的物理折射高光。',
+          value: cfg.rimLight,
+          options: [
+            { value: 'off', label: '关闭' },
+            { value: 'subtle', label: '微光' },
+            { value: 'on', label: '开启' }
+          ],
+          keywords: 'rimLight rim refraction 折射 边框'
+        }),
+        makeSwitchRow({
+          key: 'homeRipple',
+          title: '首页地平线字符波纹',
+          desc: '点击空闲工作台激发同心字符涟漪，静止时 0fps 零耗电。',
+          value: cfg.homeRipple,
+          mode: 'bool',
+          keywords: 'homeRipple ripple ascii 波纹'
+        }),
+        makeSwitchRow({
+          key: 'homeGlow',
+          title: '首页地平线极光辉光',
+          desc: '在空白工作区底部渲染柔和的随 Agent 变色极光层。',
+          value: cfg.homeGlow,
+          mode: 'bool',
+          keywords: 'homeGlow glow aurora 首页 辉光'
+        }),
+        makeSwitchRow({
+          key: 'stickyCodeHeader',
+          title: '长代码块顶栏吸顶',
+          desc: '滚动长代码块时保持语言标识与复制栏固定在视口顶部。',
+          value: cfg.stickyCodeHeader,
+          mode: 'bool',
+          keywords: 'stickyCodeHeader code sticky 代码块 吸顶'
+        }),
+        makeSwitchRow({
+          key: 'foldLongCode',
+          title: '长代码块自动折叠',
+          desc: '对超长生成代码块提供一键折叠收拢，保持对话节奏清晰。',
+          value: cfg.foldLongCode,
+          mode: 'bool',
+          keywords: 'foldLongCode fold code 折叠'
+        }),
+        makeSwitchRow({
+          key: 'strictInputFocus',
+          title: '严格输入焦点守卫',
+          desc: '拦截多代理后台输出或面板切换对当前输入框的意外抢焦。',
+          value: cfg.strictInputFocus,
+          mode: 'bool',
+          keywords: 'strictInputFocus focus guard 焦点 守卫'
+        })
+      ]);
+    }
+
+    function buildThoughtFeedNodes() {
+      const list = Array.isArray(appState.tuiThoughts) ? appState.tuiThoughts : [];
+      const feed = el('div', { class: 'thought-feed', id: 'tui-thought-feed' });
+      if (!appState.config.tuiThoughtMirror) {
+        feed.appendChild(el('div', { class: 'empty-note', text: 'TUI 终端思考实时译文流已关闭，开启上方开关即可监听活跃 CLI 代理推理行。' }));
+        return feed;
+      }
+      if (list.length === 0) {
+        const hint = appState.config.thoughtTranslate === 'off'
+          ? '请先在上方将「思考过程转译引擎」设为「免配置机翻」或「AI 流式大模型」以实时翻译 TUI 推理流。'
+          : '等待活跃 TUI Agent 输出思考行（Claude / Codex / Gemini / OMP 终端运行中将自动镜像到此副屏）…';
+        feed.appendChild(el('div', { class: 'empty-note', text: hint }));
+        return feed;
+      }
+      const immersive = appState.config.thoughtDisplayMode === 'immersive';
+      for (const item of list) {
+        const meta = resolveAgentMeta(item.agent);
+        const accHex = (ACCENT_META[meta ? meta.accent : 'cobalt'] || ACCENT_META.cobalt).hex;
+        const entry = el('div', { class: 'thought-entry', style: { 'border-left-color': accHex } },
+          el('div', { class: 'thought-entry-head' },
+            el('span', { text: `${meta ? meta.label : (item.agent || 'Agent')} · ${item.engine || 'machine'}` }),
+            el('span', { text: formatTime(item.timestamp) })
+          ),
+          item.translated
+            ? el('div', { class: 'thought-zh', text: item.translated })
+            : el('div', { class: 'thought-zh', text: item.error ? `[转译降级] ${item.error}` : item.original }),
+          !immersive && item.original
+            ? el('div', { class: 'thought-orig', text: item.original })
+            : null
+        );
+        feed.appendChild(entry);
+      }
+      return feed;
+    }
+
+    function buildThoughtSection() {
+      const cfg = appState.config;
+      const langSelect = el('select', {
+        class: 'prism-select',
+        id: 'select-thoughtTargetLang',
+        'aria-label': '目标语种',
+        dataset: { selectKey: 'thoughtTargetLang' }
+      });
+      const langOptions = [
+        ['zh-CN', '简体中文 (zh-CN)'],
+        ['zh-TW', '繁體中文 (zh-TW)'],
+        ['ja', '日本語 (ja)'],
+        ['ko', '한국어 (ko)'],
+        ['en', 'English (en)'],
+        ['es', 'Español (es)'],
+        ['fr', 'Français (fr)'],
+        ['de', 'Deutsch (de)'],
+        ['tr', 'Türkçe (tr)'],
+        ['vi', 'Tiếng Việt (vi)'],
+        ['pt-BR', 'Português (pt-BR)']
+      ];
+      for (const [code, label] of langOptions) {
+        const opt = el('option', { value: code, text: label });
+        if (cfg.thoughtTargetLang === code) opt.selected = true;
+        langSelect.appendChild(opt);
+      }
+
+      const baseUrlInput = el('input', {
+        type: 'text',
+        class: 'prism-input is-mono',
+        id: 'input-aiApiBaseUrl',
+        value: cfg.aiApiBaseUrl,
+        placeholder: 'https://api.openai.com/v1',
+        'aria-label': 'AI API Base URL',
+        dataset: { textKey: 'aiApiBaseUrl' }
+      });
+      const modelInput = el('input', {
+        type: 'text',
+        class: 'prism-input is-mono',
+        id: 'input-aiModel',
+        value: cfg.aiModel,
+        placeholder: 'gpt-4o-mini',
+        'aria-label': 'AI 模型名称',
+        dataset: { textKey: 'aiModel' }
+      });
+      const keyInput = el('input', {
+        type: 'password',
+        class: 'prism-input is-mono',
+        id: 'input-aiApiKey',
+        value: appState.apiKeyDraft,
+        placeholder: appState.apiKeySet ? '已安全存于 Orca 加密密钥库（输入新值以覆盖）' : 'sk-...（仅写入 window.orca.secrets，永不导出）',
+        autocomplete: 'off',
+        'aria-label': '加密 API Key'
+      });
+
+      const diagNode = appState.diagResult
+        ? el('div', { class: `diag-box ${appState.diagResult.ok ? 'is-ok' : 'is-err'}` },
+            el('div', {
+              text: appState.diagResult.ok
+                ? `诊断通过 · 引擎: ${appState.diagResult.engine} · 耗时: ${appState.diagResult.latencyMs} ms`
+                : `诊断失败 · 引擎: ${appState.diagResult.engine || cfg.thoughtTranslate} · ${appState.diagResult.error || '请检查端点或密钥'}`
+            }),
+            appState.diagResult.translatedSample
+              ? el('div', { class: 'code-snippet', text: appState.diagResult.translatedSample })
+              : null
+          )
+        : null;
+
+      return makeSection('thought', '0ms 双模流式转译与 TUI 实时译文副屏', 'NativeChat 防闪屏直贴 + 终端思考侧屏镜像', '思考转译', [
+        makeSegRow({
+          key: 'thoughtTranslate',
+          title: '思考过程转译引擎',
+          desc: '支持零配置机翻或 OpenAI 兼容流式大模型；关闭态零请求零开销。',
+          value: cfg.thoughtTranslate,
+          options: [
+            { value: 'off', label: '关闭' },
+            { value: 'machine', label: '免配置机翻' },
+            { value: 'ai', label: 'AI 流式大模型' }
+          ],
+          keywords: 'thoughtTranslate machine ai translate 思考 转译 翻译'
+        }),
+        makeSegRow({
+          key: 'thoughtDisplayMode',
+          title: '译文呈现方式',
+          desc: '在保留英文原文对照与纯净译文替换之间一键切换。',
+          value: cfg.thoughtDisplayMode,
+          options: [
+            { value: 'bilingual', label: '双语对照' },
+            { value: 'immersive', label: '沉浸替换' }
+          ],
+          keywords: 'thoughtDisplayMode bilingual immersive 双语 沉浸'
+        }),
+        el('div', {
+          class: 'setting-row',
+          dataset: { searchText: rowSearchAttr('目标语种', '选择思考过程与工具动词转译的目标语言', 'thoughtTargetLang', 'language') }
+        },
+          el('div', { class: 'setting-meta' },
+            el('div', { class: 'setting-title-line' }, el('span', { class: 'setting-title', text: '目标语种' })),
+            el('div', { class: 'setting-desc', text: '选择思考过程与工具动词转译的目标语言。' })
+          ),
+          el('div', { class: 'setting-ctrl' }, langSelect)
+        ),
+        makeSwitchRow({
+          key: 'translateToolVerbs',
+          title: '工具调用动词同步本地化',
+          desc: '将 Reading / Editing / Running 等代理动作摘要同步译为目标语言。',
+          value: cfg.translateToolVerbs,
+          mode: 'bool',
+          keywords: 'translateToolVerbs tool verb 工具 动词 本地化'
+        }),
+        el('div', {
+          class: 'setting-row is-stacked',
+          dataset: { searchText: rowSearchAttr('AI 端点与加密密钥', 'aiApiBaseUrl aiModel aiApiKey 一键诊断', 'aiApiBaseUrl aiModel', 'openai secret diagnose') }
+        },
+          el('div', { class: 'setting-meta' },
+            el('div', { class: 'setting-title-line' },
+              el('span', { class: 'setting-title', text: 'AI 端点与加密密钥 (BYOK)' }),
+              appState.apiKeySet ? el('span', { class: 'live-pill', text: '密钥已加密存储' }) : null
+            ),
+            el('div', { class: 'setting-desc', text: 'API Key 仅写入 Orca 加密密钥库 (orca.secrets)，绝不出现在配置 JSON 或日志中。' })
+          ),
+          el('div', { class: 'input-row' },
+            baseUrlInput,
+            el('button', { type: 'button', class: 'btn', dataset: { action: 'save-ai-endpoint' }, text: '保存端点' })
+          ),
+          el('div', { class: 'input-row' },
+            modelInput
+          ),
+          el('div', { class: 'input-row' },
+            keyInput,
+            el('button', { type: 'button', class: 'btn btn-accent', dataset: { action: 'save-api-key' }, text: '加密保存' }),
+            appState.apiKeySet
+              ? el('button', { type: 'button', class: 'btn btn-danger', dataset: { action: 'clear-api-key' }, text: '清除密钥' })
+              : null
+          ),
+          el('div', { class: 'btn-row' },
+            el('button', {
+              type: 'button',
+              class: 'btn btn-accent',
+              id: 'btn-diagnose',
+              disabled: appState.diagBusy,
+              dataset: { action: 'diagnose-translator' },
+              text: appState.diagBusy ? '诊断中…' : '一键诊断转译通道'
+            })
+          ),
+          diagNode
+        ),
+        makeSwitchRow({
+          key: 'tuiThoughtMirror',
+          title: 'TUI 终端思考实时译文流',
+          desc: 'Orca 专属：实时捕获并翻译并发 CLI 代理终端中的推理行。',
+          value: cfg.tuiThoughtMirror,
+          mode: 'bool',
+          keywords: 'tuiThoughtMirror tui terminal thought mirror 终端 译文 副屏'
+        }),
+        el('div', {
+          class: 'setting-row is-stacked',
+          dataset: { searchText: rowSearchAttr('实时译文副屏', 'tuiThoughts live feed', 'tuiThoughts', 'side screen') }
+        },
+          buildThoughtFeedNodes()
+        )
+      ]);
+    }
+
+    function buildTelemetryBoardNode() {
+      const sum = appState.sessionsSummary || { totalTokens: 0, activeCount: 0, blockedCount: 0, sessionCount: 0 };
+      const resolvedId = getResolvedAccentId();
+      const accMeta = ACCENT_META[resolvedId] || ACCENT_META.cobalt;
+      const agentMeta = resolveAgentMeta(appState.activeAgent);
+      const wsSub = appState.activeWorkspace
+        ? `${appState.activeWorkspace.displayName || 'Workspace'}${appState.activeWorkspace.branch ? ` · ${appState.activeWorkspace.branch}` : ''}`
+        : '等待聚焦工作区';
+
+      const kpiGrid = el('div', { class: 'kpi-grid', id: 'kpi-board' },
+        el('div', { class: 'kpi-card' },
+          el('span', { class: 'kpi-label', text: '并发活跃 Agent' }),
+          el('span', { class: 'kpi-value', text: String(sum.activeCount || 0) }),
+          el('span', { class: 'kpi-sub', text: `等待 ${sum.blockedCount || 0} · 会话 ${sum.sessionCount || 0}` })
+        ),
+        el('div', { class: 'kpi-card' },
+          el('span', { class: 'kpi-label', text: '累计会话 Token' }),
+          el('span', { class: 'kpi-value', text: formatTokens(sum.totalTokens) }),
+          el('span', { class: 'kpi-sub', text: wsSub })
+        ),
+        el('div', { class: 'kpi-card' },
+          el('span', { class: 'kpi-label', text: '当前焦点色相' }),
+          el('span', { class: 'kpi-value' },
+            el('span', { class: 'tone-dot', style: { background: accMeta.hex, color: accMeta.hex } }),
+            el('span', { text: accMeta.labelZh })
+          ),
+          el('span', { class: 'kpi-sub', text: agentMeta ? `${agentMeta.label} (${agentMeta.symbol})` : '自动色相待命' })
+        )
+      );
+
+      const agents = Array.isArray(appState.agents) ? appState.agents : [];
+      const agentList = el('div', { class: 'agent-list', id: 'agent-list' });
+      if (agents.length === 0) {
+        agentList.appendChild(el('div', { class: 'empty-note', text: '当前工作区暂无运行中的 Worktree Agent，点击下方元素键帽即可一键拉起。' }));
+      } else {
+        for (const a of agents) {
+          const m = resolveAgentMeta(a.agent || a.title);
+          const hex = (ACCENT_META[m ? m.accent : 'cobalt'] || ACCENT_META.cobalt).hex;
+          const stClass = a.state === 'working' ? ' is-working' : (a.state === 'blocked' || a.state === 'waiting') ? ' is-blocked' : '';
+          const stateLabel = a.state === 'working' ? '工作中' : a.state === 'blocked' ? '待确认' : a.state === 'waiting' ? '等待中' : (a.state || '空闲');
+          agentList.appendChild(el('button', {
+            type: 'button',
+            class: 'agent-item',
+            title: '点击立即跳转到该 Agent 终端 / Worktree',
+            dataset: {
+              action: 'focus-agent',
+              terminalId: a.terminalId || '',
+              workspaceId: a.workspaceId || '',
+              agentLabel: a.title || a.agent || 'Agent'
+            }
+          },
+            el('div', { class: 'agent-item-left' },
+              el('span', { class: 'agent-symbol', style: { color: hex }, text: m ? m.symbol : 'Ag' }),
+              el('div', { class: 'agent-meta' },
+                el('div', { class: 'agent-name', text: a.title || (m ? m.label : a.agent) || 'Agent Terminal' }),
+                el('div', { class: 'agent-ws', text: a.workspaceName || a.workspaceId || 'Active Workspace' })
+              )
+            ),
+            el('span', { class: `agent-state${stClass}`, text: stateLabel })
+          ));
+        }
+      }
+      return el('div', {
+        class: 'setting-row is-stacked',
+        dataset: { searchText: rowSearchAttr('多代理实时遥测面板', '并发活跃 Agent Token Worktree focusAgent', 'telemetry agents', 'kpi studio') }
+      }, kpiGrid, agentList);
+    }
+
+    function buildPeriodicLaunchNode() {
+      const grid = el('div', { class: 'keycap-grid' });
+      for (const item of QUICK_LAUNCH_AGENTS) {
+        const hex = (ACCENT_META[item.accent] || ACCENT_META.cobalt).hex;
+        grid.appendChild(el('button', {
+          type: 'button',
+          class: 'keycap-btn',
+          style: { '--cap-color': hex },
+          title: `在当前工作区启动 ${item.label} (${item.id})`,
+          dataset: { action: 'launch-agent', agentId: item.id, agentLabel: item.label }
+        },
+          el('span', { class: 'keycap-num', text: String(item.atomic) }),
+          el('span', { class: 'keycap-sym', text: item.symbol }),
+          el('span', { class: 'keycap-lbl', text: item.label })
+        ));
+      }
+      return el('div', {
+        class: 'setting-row is-stacked',
+        dataset: { searchText: rowSearchAttr('元素周期表快速启动台', 'Claude Codex Gemini OMP Kimi Qwen DeepSeek launchAgent', 'periodicLauncher', 'Cl Cx Ge Om Km Qw Ds') }
+      },
+        el('div', { class: 'setting-meta' },
+          el('div', { class: 'setting-title-line' }, el('span', { class: 'setting-title', text: '多代理元素周期表速启栏' })),
+          el('div', { class: 'setting-desc', text: '点击任一元素键帽，直接在当前活跃工作区拉起对应 AI 编码代理终端。' })
+        ),
+        grid
+      );
+    }
+
+    function buildModulesSection() {
+      const cfg = appState.config;
+      return makeSection('modules', 'Orca 多代理并行生态套件', '实时工作区遥测、周期表启动与推理辅助模块', '实用模块', [
+        buildTelemetryBoardNode(),
+        buildPeriodicLaunchNode(),
+        makeSegRow({
+          key: 'vialPhysics',
+          title: '512K 浅水波物理试管',
+          desc: '以高硼硅光学水试管物理呈现上下文水位与实时吞吐波形。',
+          value: cfg.vialPhysics,
+          options: [
+            { value: 'off', label: '关闭' },
+            { value: 'compact', label: '紧凑条' },
+            { value: 'on', label: '物理试管' }
+          ],
+          keywords: 'vialPhysics 512k vial context 试管 水波'
+        }),
+        makeSegRow({
+          key: 'periodicLauncher',
+          title: '元素周期表启动台样式',
+          desc: '控制伴侣端多代理启动器采用平面周期表或 3D 机械键帽舞台。',
+          value: cfg.periodicLauncher,
+          options: [
+            { value: 'off', label: '关闭' },
+            { value: 'standard', label: '标准 2D' },
+            { value: 'keyboard3d', label: '3D 键帽' }
+          ],
+          keywords: 'periodicLauncher keyboard3d 周期表 启动台'
+        }),
+        makeSwitchRow({
+          key: 'effortCrystal',
+          title: '切工水晶推理条',
+          desc: '以棱镜切工水晶条可视化展示当前模型的思考力度档位。',
+          value: cfg.effortCrystal,
+          mode: 'onoff',
+          keywords: 'effortCrystal crystal reasoning 水晶 推理'
+        }),
+        makeSegRow({
+          key: 'promptEnhancerMode',
+          title: '提示词结构化增强钩子',
+          desc: '通过 Orca 官方 agent.prompt.before 钩子为发出指令注入结构化思维框架。',
+          value: cfg.promptEnhancerMode,
+          stacked: true,
+          options: [
+            { value: 'off', label: '关闭' },
+            { value: 'pure', label: 'Pure 纯净对话' },
+            { value: 'spark', label: 'Spark 灵感发散' },
+            { value: 'architect', label: 'Architect 架构严谨' }
+          ],
+          keywords: 'promptEnhancerMode pure spark architect prompt 提示词 增强 钩子'
+        }),
+        makeSegRow({
+          key: 'contextGuardThreshold',
+          title: '上下文水位自动压缩护盾',
+          desc: '会话上下文占用达到阈值时触发预警，避免长任务静默降智。',
+          value: cfg.contextGuardThreshold,
+          numeric: true,
+          stacked: true,
+          options: [
+            { value: 0, label: '关闭' },
+            { value: 75, label: '75%' },
+            { value: 80, label: '80%' },
+            { value: 85, label: '85%' },
+            { value: 90, label: '90%' }
+          ],
+          keywords: 'contextGuardThreshold context guard 上下文 护盾 压缩'
+        })
+      ]);
+    }
+
+    const MASCOT_ROSTER_PRESETS = {
+      off: { c: 0, k: 0, d: 0, w: 0, minis: false },
+      solo: { c: 1, k: 0, d: 0, w: 0, minis: false },
+      crab: { c: 1, k: 1, d: 0, w: 0, minis: false },
+      dual: { c: 1, k: 1, d: 0, w: 0, minis: false },
+      'crab+cat': { c: 1, k: 1, d: 0, w: 0, minis: false },
+      minis: { c: 1, k: 1, d: 0, w: 0, minis: true },
+      quad: { c: 1, k: 1, d: 1, w: 1, minis: false },
+      'quad-minis': { c: 1, k: 1, d: 1, w: 1, minis: true },
+      full: { c: 1, k: 1, d: 1, w: 1, minis: true }
+    };
+
+    function parseMascotRosterSpec(spec) {
+      if (spec === false) return { c: 0, k: 0, d: 0, w: 0, minis: false };
+      if (typeof spec !== 'string') return { ...MASCOT_ROSTER_PRESETS.quad };
+      const trimmed = spec.trim();
+      if (Object.prototype.hasOwnProperty.call(MASCOT_ROSTER_PRESETS, trimmed)) {
+        return { ...MASCOT_ROSTER_PRESETS[trimmed] };
+      }
+      const match = /^r:(?:([ckdw][0-4](?:,[ckdw][0-4])*)?(\+m)?)$/.exec(trimmed);
+      if (!match) return { ...MASCOT_ROSTER_PRESETS.quad };
+      const out = { c: 0, k: 0, d: 0, w: 0, minis: Boolean(match[2]) };
+      if (match[1]) {
+        for (const tok of match[1].split(',')) {
+          out[tok[0]] = Number(tok.slice(1)) > 0 ? 1 : 0;
+        }
+      }
+      return out;
+    }
+
+    function encodeMascotRosterSpec(roster) {
+      const c = roster && Number(roster.c) > 0 ? 1 : 0;
+      const k = roster && Number(roster.k) > 0 ? 1 : 0;
+      const d = roster && Number(roster.d) > 0 ? 1 : 0;
+      const w = roster && Number(roster.w) > 0 ? 1 : 0;
+      const minis = Boolean(roster && roster.minis);
+      if (c + k + d + w === 0 && !minis) return 'off';
+      if (c === 1 && k === 0 && d === 0 && w === 0 && !minis) return 'solo';
+      if (c === 1 && k === 1 && d === 0 && w === 0) return minis ? 'minis' : 'crab';
+      if (c === 1 && k === 1 && d === 1 && w === 1) return minis ? 'quad-minis' : 'quad';
+      const parts = [['c', c], ['k', k], ['d', d], ['w', w]].filter(([, v]) => v > 0).map(([sp, v]) => `${sp}${v}`);
+      return `r:${parts.join(',')}${minis ? '+m' : ''}`;
+    }
+
+    const BOND_CODEX_FALLBACK_ITEMS = Object.freeze([
+      { id: 'poke', cat: 'direct', xp: 4, icon: '✦', titleZh: '轻戳回应', descZh: '点击任意桌宠即可触发专属反应' },
+      { id: 'pet', cat: 'direct', xp: 6, icon: '♥', titleZh: '连环抚摸', descZh: '鼠标在桌宠身上来回轻扫触发开心呼噜' },
+      { id: 'feed_donut', cat: 'direct', xp: 12, icon: '◎', titleZh: '甜甜圈加餐', descZh: '通过右键互动或斜杠指令喂它吃甜甜圈' },
+      { id: 'feed_coffee', cat: 'direct', xp: 12, icon: '☕', titleZh: '热咖啡续命', descZh: '通过 Alt+点击或 /coffee 为桌宠端上热咖啡' },
+      { id: 'sleep_wake', cat: 'direct', xp: 5, icon: '☾', titleZh: '唤醒打盹', descZh: '点击正在打盹闭眼的桌宠将它叫醒' },
+      { id: 'tower_stack', cat: 'direct', xp: 10, icon: '▲', titleZh: '叠叠乐高塔', descZh: '拖拽一只桌宠落到另一只头顶叠罗汉' },
+      { id: 'toss_angry', cat: 'direct', xp: 3, icon: '☄', titleZh: '连续抛飞', descZh: '短时间内连续甩抛同一只桌宠 3 次以上' },
+      { id: 'chroma_cat', cat: 'direct', xp: 15, icon: '✧', titleZh: '七彩星虹猫', descZh: '快速双击 Gemini 猫切换七彩幻光共振', secret: true, clueZh: '某只紫色猫咪身上似乎藏着彩虹秘密…' },
+      { id: 'typing_punct', cat: 'workflow', xp: 3, icon: '?!', titleZh: '标点共鸣', descZh: '在输入框敲下以 ? 或 ! 结尾的句子' },
+      { id: 'send_salute', cat: 'workflow', xp: 4, icon: '➤', titleZh: '发送致敬', descZh: '发送消息时工作中的桌宠会向你敬礼欢送' },
+      { id: 'slash_theater', cat: 'workflow', xp: 8, icon: '/', titleZh: '斜杠小剧场', descZh: '输入 /plan、/boost、/teamwork 等斜杠彩蛋指令' },
+      { id: 'camp_handoff', cat: 'workflow', xp: 4, icon: '⇄', titleZh: '阵营交接', descZh: '切换模型阵营、推理档位或子代理接力时触发' },
+      { id: 'code_copied', cat: 'workflow', xp: 5, icon: '⎘', titleZh: '代码复制欢呼', descZh: '复制回复中的代码块时桌宠会开心点头' },
+      { id: 'ripple_gaze', cat: 'workflow', xp: 3, icon: '◉', titleZh: '波纹注视', descZh: '点击首页或对话背景触发矩阵字符波纹' },
+      { id: 'task_complete', cat: 'ecosystem', xp: 8, icon: '★', titleZh: '任务凯旋', descZh: '等待一次 AI 生成任务顺利完成' },
+      { id: 'files_changed', cat: 'ecosystem', xp: 5, icon: '✎', titleZh: '文件变更围观', descZh: 'AI 编辑或新建工作区文件时桌宠会探头围观' },
+      { id: 'drag_social', cat: 'ecosystem', xp: 6, icon: '☺', titleZh: '社交碰头', descZh: '拖动桌宠靠近同伴触发碰头、越障或打招呼' },
+      { id: 'mini_crabs', cat: 'ecosystem', xp: 10, icon: '◈', titleZh: '迷你小蟹联动', descZh: '轻点角落里的迷你小蟹或触发小蟹巡游骑头' }
+    ]);
+
+    function createEmptyBondFallbackSnapshot() {
+      const zeroLv = { lv: 1, titleZh: '初识', xp: 0, progress: 0 };
+      return {
+        v: 1,
+        lv: 1,
+        level: 1,
+        totalXp: 0,
+        overallLevel: zeroLv,
+        unlockedCount: 0,
+        totalCodexCount: BOND_CODEX_FALLBACK_ITEMS.length,
+        pets: { dragon: { ...zeroLv }, clawd: { ...zeroLv }, cat: { ...zeroLv }, whale: { ...zeroLv } },
+        items: BOND_CODEX_FALLBACK_ITEMS.map((item) => ({ ...item, unlocked: false, count: 0, speciesUnlocked: [] }))
+      };
+    }
+
+    function buildBondCodexCardNode() {
+      const bond = appState.bond && typeof appState.bond === 'object' ? appState.bond : createEmptyBondFallbackSnapshot();
+      const overall = bond.overallLevel && typeof bond.overallLevel === 'object' ? bond.overallLevel : {};
+      const lv = Number(overall.lv || bond.lv || bond.level) || 1;
+      const titleZh = overall.titleZh || '初识';
+      const totalXp = Math.max(0, Math.floor(Number(bond.totalXp) || 0));
+      const rawItems = Array.isArray(bond.items) && bond.items.length === 18
+        ? bond.items
+        : BOND_CODEX_FALLBACK_ITEMS.map((fb) => {
+            const rec = bond.codex && bond.codex[fb.id];
+            const count = rec ? Math.max(0, Math.floor(Number(rec.n) || 0)) : 0;
+            const unlocked = Boolean(count > 0 || (rec && Array.isArray(rec.p) && rec.p.length > 0));
+            return { ...fb, unlocked, count };
+          });
+      const unlockedCount = Number.isFinite(Number(bond.unlockedCount))
+        ? Math.max(0, Math.floor(Number(bond.unlockedCount)))
+        : rawItems.filter((it) => it && it.unlocked).length;
+      const pct = Math.max(0, Math.min(100, Math.round((Number(overall.progress) || 0) * 100)));
+      const pets = bond.pets && typeof bond.pets === 'object' ? bond.pets : {};
+      const speciesPills = [
+        { sp: 'dragon', name: '白龙 GPT', color: '#d7dfef' },
+        { sp: 'clawd', name: '橙蟹 Claude', color: '#d97757' },
+        { sp: 'cat', name: '紫猫 Gemini', color: '#947fd6' },
+        { sp: 'whale', name: '蓝鲸 DeepSeek', color: '#4e6fff' }
+      ];
+
+      return el('div', { class: 'bond-card', id: 'bond-codex-card' },
+        el('div', { class: 'bond-head' },
+          el('div', { class: 'bond-head-left' },
+            el('span', { class: 'setting-title', text: '伙伴羁绊与 18 项互动图鉴' }),
+            el('span', { class: 'bond-lv-badge', text: `Lv.${lv} · ${titleZh}` })
+          ),
+          el('span', { class: 'bond-stats', text: `${unlockedCount} / 18 已解锁 · ${totalXp} XP` })
+        ),
+        el('div', { class: 'bond-progress-wrap' },
+          el('div', { class: 'bond-bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(pct) },
+            el('div', { class: 'bond-bar-fill', style: { width: `${pct}%` } })
+          ),
+          el('span', { class: 'bond-pct', text: `${pct}%` })
+        ),
+        el('div', { class: 'bond-species-grid' },
+          ...speciesPills.map((s) => {
+            const p = pets[s.sp] || {};
+            const spLv = Number(p.lv) || 1;
+            const spXp = Math.max(0, Math.floor(Number(p.xp) || 0));
+            return el('div', { class: 'bond-species-pill' },
+              el('span', { class: 'bond-species-left' },
+                el('span', { class: 'mascot-chip-dot', style: { background: s.color, opacity: '1' } }),
+                el('span', { text: `${s.name} Lv.${spLv}` })
+              ),
+              el('span', { class: 'bond-species-xp', text: `${spXp} XP` })
+            );
+          })
+        ),
+        el('div', { class: 'codex-grid' },
+          ...rawItems.map((item) => {
+            const unlocked = Boolean(item && item.unlocked);
+            const isSecretLocked = Boolean(item && item.secret && !unlocked);
+            const count = Math.max(0, Math.floor(Number(item && item.count) || 0));
+            const titleText = isSecretLocked ? '??? · 隐藏彩蛋' : (item.titleZh || item.id);
+            const iconText = isSecretLocked ? '✧' : (item.icon || '✦');
+            const descText = isSecretLocked
+              ? (item.clueZh || '某只紫色猫咪身上似乎藏着彩虹秘密…')
+              : (item.descZh || '');
+            const badgeText = unlocked
+              ? `+${item.xp} XP · ×${Math.max(1, count)}`
+              : `+${item.xp} XP`;
+            return el('div', {
+              class: `codex-item ${unlocked ? 'is-unlocked' : 'is-locked'}`,
+              dataset: { codexId: item.id, unlocked: unlocked ? '1' : '0' }
+            },
+              el('div', { class: 'codex-item-head' },
+                el('span', { class: 'codex-item-title' },
+                  el('span', { class: 'codex-icon', text: iconText }),
+                  el('span', { text: titleText })
+                ),
+                el('span', { class: 'codex-badge', text: badgeText })
+              ),
+              el('div', { class: 'codex-desc', text: descText })
+            );
+          })
+        ),
+        el('div', { class: 'bond-actions' },
+          el('div', { class: 'btn-row' },
+            el('button', { type: 'button', class: 'btn btn-accent', dataset: { action: 'refresh-bond' }, text: '刷新图鉴' }),
+            el('button', { type: 'button', class: 'btn btn-danger', dataset: { action: 'reset-bond' }, text: '重置羁绊进度' })
+          ),
+          el('span', { class: 'setting-desc', text: '舞台互动将通过零端口 CDP 实时同步至此' })
+        )
+      );
+    }
+
+    function buildMascotSection() {
+      const cfg = appState.config;
+      const petsPath = appState.petsDir || 'packages/orca-plugin-prism/pets';
+      const roster = parseMascotRosterSpec(cfg.mascotRoster);
+      const rosterChips = [
+        { key: 'd', label: '龙 · GPT (Dragon)', color: '#d7dfef', active: roster.d > 0 },
+        { key: 'c', label: '蟹 · Claude (Clawd)', color: '#d97757', active: roster.c > 0 },
+        { key: 'k', label: '猫 · Gemini (Cat)', color: '#947fd6', active: roster.k > 0 },
+        { key: 'w', label: '鲸 · DeepSeek (Whale)', color: '#4e6fff', active: roster.w > 0 },
+        { key: 'minis', label: '迷你蟹小队', color: '#e0896b', active: Boolean(roster.minis) }
+      ];
+      return makeSection('beta', '像素星辰酒馆与多代理化身', 'Beta 实验性微生态伙伴与 Orca 原生宠物包', 'Beta', [
+        makeSegRow({
+          key: 'mascotMode',
+          title: '像素伙伴运行模式',
+          desc: '支持完整多代理星辰酒馆舞台，或切换为 Orca 原生 .codex-pet 轻量精灵。',
+          value: cfg.mascotMode,
+          stacked: true,
+          options: [
+            { value: 'tavern', label: '星辰酒馆' },
+            { value: 'native-pet', label: '原生 .codex-pet' },
+            { value: 'off', label: '关闭' }
+          ],
+          keywords: 'mascotMode tavern native-pet 像素 伙伴 酒馆 精灵'
+        }),
+        makeSegRow({
+          key: 'mascotRoster',
+          title: '出战物种阵容',
+          desc: '一键选择预设，或在下方自由点选各模型专属伙伴与迷你蟹小队。',
+          value: cfg.mascotRoster,
+          stacked: true,
+          options: [
+            { value: 'quad-minis', label: '全员+幼崽' },
+            { value: 'quad', label: '四主宠' },
+            { value: 'crab', label: '双宠 蟹+猫' },
+            { value: 'minis', label: '双宠+幼崽' }
+          ],
+          keywords: 'mascotRoster quad crab minis dragon whale 物种 阵容 螃蟹 紫猫 白龙 蓝鲸'
+        }),
+        el('div', {
+          class: 'setting-row is-stacked',
+          dataset: { searchText: rowSearchAttr('模型专属桌宠自由开关', 'dragon gpt clawd claude cat gemini whale deepseek minis', 'mascotRoster', '龙 蟹 猫 鲸 迷你蟹') }
+        },
+          el('div', { class: 'setting-meta' },
+            el('div', { class: 'setting-title', text: '模型伙伴单独开关' }),
+            el('div', { class: 'setting-desc', text: `当前编码：${cfg.mascotRoster || 'quad'}（支持任意组合独立启停）` })
+          ),
+          el('div', { class: 'mascot-chip-grid' },
+            ...rosterChips.map((chip) =>
+              el('button', {
+                type: 'button',
+                class: `mascot-chip${chip.active ? ' is-active' : ''}`,
+                'aria-pressed': chip.active ? 'true' : 'false',
+                dataset: { action: 'toggle-mascot-chip', mascotChipKey: chip.key }
+              },
+                el('span', { class: 'mascot-chip-dot', style: { background: chip.color } }),
+                el('span', { text: chip.label })
+              )
+            )
+          )
+        ),
+        makeSwitchRow({
+          key: 'mascotHolidaySnow',
+          title: '冬日打字落雪粒子',
+          desc: '随键盘敲击在酒馆角落飘落细微雪花粒子，停敲即静。',
+          value: cfg.mascotHolidaySnow,
+          mode: 'bool',
+          keywords: 'mascotHolidaySnow snow winter 落雪 粒子'
+        }),
+        el('div', {
+          class: 'setting-row is-stacked',
+          dataset: { searchText: rowSearchAttr('伙伴羁绊与 18 项互动图鉴', 'bond codex dragon clawd cat whale donut coffee chroma poke pet salute ripple', 'bond', '羁绊 互动 图鉴 甜甜圈 热咖啡 叠罗汉 紫猫 轻戳 抚摸 小蟹') }
+        },
+          buildBondCodexCardNode()
+        ),
+        el('div', {
+          class: 'setting-row is-stacked',
+          dataset: { searchText: rowSearchAttr('.codex-pet 原生精灵包路径', petsPath, 'pets', 'clawd-crab aurora-cat nebula-wolf prism-dog') }
+        },
+          el('div', { class: 'guide-card' },
+            el('div', { class: 'setting-title', text: 'Orca 原生 .codex-pet 精灵资源包' }),
+            el('div', { class: 'setting-desc', text: '内置 4 套原创精灵包（clawd-crab / aurora-cat / nebula-wolf / prism-dog），可在 Orca 宠物设置中直接导入以下目录：' }),
+            el('div', { class: 'code-snippet', text: petsPath }),
+            el('div', { class: 'btn-row' },
+              el('button', { type: 'button', class: 'btn', dataset: { action: 'copy-text', copyPayload: petsPath, copyLabel: '已复制 .codex-pet 目录路径' }, text: '复制资源目录路径' })
+            )
+          )
+        )
+      ]);
+    }
+    const buildBetaSection = buildMascotSection;
+
+    function buildAboutSection() {
+      const cfg = appState.config;
+      const opticsStatusText = appState.opticsActive
+        ? `● 已挂载 (${Math.max(1, appState.cdpAttachedTargets)} 个工作台窗口)`
+        : appState.shortcutPatched
+          ? '✓ 系统快捷方式已写入 --remote-debugging-port=0 — 请在当前会话结束后关闭并从桌面/开始菜单重新打开 Orca，300Hz 光学层将自动随宿主启动（完整保留终端环境变量与工作区状态）'
+          : '○ 尚未修补系统快捷方式';
+
+      const importBox = importPanelOpen
+        ? el('div', { class: 'guide-card' },
+            el('div', { class: 'setting-desc', text: '粘贴 Obsidian Prism 配置 JSON（仅写入白名单 Schema 键，自动剔除任何 API Key 字段）：' }),
+            el('textarea', {
+              class: 'prism-textarea',
+              id: 'textarea-import',
+              placeholder: '{"palette":"obsidian","accentTone":"follow","ambientGlow":100}'
+            }, appState.importDraft),
+            el('div', { class: 'btn-row' },
+              el('button', { type: 'button', class: 'btn btn-accent', dataset: { action: 'apply-import' }, text: '校验并导入' }),
+              el('button', { type: 'button', class: 'btn', dataset: { action: 'toggle-import' }, text: '取消' })
+            )
+          )
+        : null;
+
+      return makeSection('about', '配置管理、光学引擎与关于', '脱敏 JSON 导入导出、300Hz 零端口光学引擎与开源许可', '配置与关于', [
+        makeSwitchRow({
+          key: 'companionEnabled',
+          title: '启用内置 300Hz 零端口光学引擎',
+          desc: '在插件 Worker 内通过 DevToolsActivePort 动态发现与 CDP Runtime.addBinding 自动挂载 6 通道光效与 4 大微件，零端口占用、零 app.asar 修改。',
+          value: cfg.companionEnabled,
+          mode: 'bool',
+          keywords: 'companionEnabled optics cdp DevToolsActivePort 光学 引擎 零端口'
+        }),
+        el('div', {
+          class: 'setting-row is-stacked',
+          dataset: { searchText: rowSearchAttr('原生快捷方式与光学引擎状态', 'Native Shortcut Optics Engine DevToolsActivePort remote-debugging-port', 'optics shortcut cdp', 'relaunch restore') }
+        },
+          el('div', { class: 'guide-card' },
+            el('div', { class: 'setting-title', text: '原生快捷方式与光学引擎状态 (Native Shortcut & Optics Engine)' }),
+            el('div', { class: 'setting-desc', text: opticsStatusText }),
+            el('div', { class: 'btn-row' },
+              !appState.opticsActive && !appState.shortcutPatched
+                ? el('button', {
+                    type: 'button',
+                    class: 'btn btn-accent',
+                    disabled: appState.opticsBusy,
+                    dataset: { action: 'patch-shortcuts-only' },
+                    text: appState.opticsBusy ? '正在修补…' : '⚡ 一键修补系统快捷方式 (--remote-debugging-port=0)'
+                  })
+                : el('button', {
+                    type: 'button',
+                    class: 'btn',
+                    disabled: appState.opticsBusy,
+                    dataset: { action: 'patch-shortcuts-only' },
+                    text: '重新校验快捷方式'
+                  }),
+              el('button', {
+                type: 'button',
+                class: 'btn',
+                disabled: appState.opticsBusy,
+                dataset: { action: 'restore-shortcuts' },
+                text: '还原系统快捷方式'
+              })
+            )
+          )
+        ),
+        el('div', {
+          class: 'setting-row is-stacked',
+          dataset: { searchText: rowSearchAttr('配置备份与重置', 'export import reset json 导出 导入 重置 默认', 'export import reset', 'backup') }
+        },
+          el('div', { class: 'setting-meta' },
+            el('div', { class: 'setting-title-line' }, el('span', { class: 'setting-title', text: '脱敏配置导入 / 导出与重置' })),
+            el('div', { class: 'setting-desc', text: '导出文件严格剥离 aiApiKey 等敏感密钥，仅包含可校验的视觉与模块配置。' })
+          ),
+          el('div', { class: 'btn-row' },
+            el('button', { type: 'button', class: 'btn btn-accent', dataset: { action: 'export-config' }, text: '导出脱敏 JSON' }),
+            el('button', { type: 'button', class: 'btn', dataset: { action: 'toggle-import' }, text: importPanelOpen ? '收起导入框' : '导入 JSON 配置' }),
+            el('button', {
+              type: 'button',
+              class: `btn${resetArmed ? ' btn-danger' : ''}`,
+              id: 'btn-reset-defaults',
+              dataset: { action: 'reset-defaults' },
+              text: resetArmed ? '再次点击确认恢复默认' : '恢复默认配置'
+            })
+          ),
+          importBox
+        ),
+        el('div', {
+          class: 'setting-row is-stacked',
+          dataset: { searchText: rowSearchAttr('开源许可与致谢', 'GPL-3.0-only RMvdesi Stably AI Lovecast Orca Obsidian Prism xiaoyu-996', 'license about attribution', 'gpl') }
+        },
+          el('div', { class: 'guide-card' },
+            el('div', { class: 'setting-title', text: `Obsidian Prism for Orca · 社区移植版 v${PRISM_VERSION}` }),
+            el('div', { class: 'setting-desc', text: '开源协议：GNU General Public License v3.0 only (GPL-3.0-only)。' }),
+            el('div', { class: 'setting-desc', text: '原项目来源：Obsidian Prism by RMvdesi (https://github.com/RMvdesi/obsidian-prism · prism-periodic-console) 及各 MIT 上游贡献者（详见 THIRD_PARTY_NOTICES.md）。' }),
+            el('div', { class: 'setting-desc', text: 'Orca 移植仓库：xiaoyu-996/orca-obsidian-prism（2026-12-16 适配发布）。本插件为独立社区移植版，非 RMvdesi / Stably AI (Lovecast Inc.) / Google LLC 官方发行版。' }),
+            el('div', { class: 'setting-desc', text: '宿主兼容声明：面向 Orca (https://github.com/stablyai/orca, MIT) v1.4.300+ 插件规范构建 — 零 app.asar 二进制修改、严格无外网 CSP、零端口 DevToolsActivePort 与 CDP 直连光学挂载。' })
+          )
+        )
+      ]);
+    }
+
+    function updateHeaderAndPresets() {
+      const shell = document.getElementById('prism-shell');
+      const collapseBtn = document.getElementById('collapse-btn');
+      const summaryEl = document.getElementById('status-summary');
+      const versionEl = document.getElementById('version-pill');
+      const compBadge = document.getElementById('companion-badge');
+      const compText = document.getElementById('companion-text');
+      const customChip = document.getElementById('custom-preset-chip');
+
+      if (shell) shell.classList.toggle('is-collapsed', appState.collapsed);
+      if (collapseBtn) collapseBtn.setAttribute('aria-expanded', appState.collapsed ? 'false' : 'true');
+      if (versionEl) versionEl.textContent = `v${PRISM_VERSION}`;
+      if (summaryEl) summaryEl.textContent = appState.summaryText || summarizeStatus(appState.config);
+
+      if (compBadge && compText) {
+        compBadge.classList.remove('is-connected', 'is-preview');
+        if (appState.isPreview) {
+          compBadge.classList.add('is-preview');
+          compText.textContent = '独立预览模式';
+        } else if (appState.opticsActive) {
+          compBadge.classList.add('is-connected');
+          compText.textContent = '300Hz 光学引擎已挂载';
+        } else if (appState.config.companionEnabled !== false) {
+          compText.textContent = appState.shortcutPatched ? '待重启激活 300Hz 光学层' : '78-Token 主题模式';
+        } else {
+          compText.textContent = '78-Token 主题模式';
+        }
+      }
+
+      const activePreset = appState.config.scenePreset;
+      if (customChip) customChip.classList.toggle('is-visible', activePreset === 'custom');
+      document.querySelectorAll('#presets-pills .preset-btn').forEach((btn) => {
+        const match = btn.dataset.preset === activePreset;
+        btn.classList.toggle('is-active', match);
+        btn.setAttribute('aria-pressed', match ? 'true' : 'false');
+      });
+
+      document.querySelectorAll('#tab-bar .tab-btn').forEach((btn) => {
+        const match = btn.dataset.tab === appState.activeTab;
+        btn.classList.toggle('is-active', match);
+        btn.setAttribute('aria-selected', match ? 'true' : 'false');
+      });
+    }
+
+    function applySearchFilter() {
+      const q = appState.searchQuery.trim().toLowerCase();
+      const host = document.getElementById('sections-host');
+      const countEl = document.getElementById('search-count');
+      const kbdEl = document.getElementById('search-kbd');
+      const clearBtn = document.getElementById('search-clear');
+      if (clearBtn) clearBtn.classList.toggle('is-visible', q.length > 0);
+      if (kbdEl) kbdEl.hidden = q.length > 0;
+      if (!host) return;
+
+      const prevEmpty = host.querySelector('.search-empty-card');
+      if (prevEmpty) prevEmpty.remove();
+
+      if (!q) {
+        if (countEl) countEl.textContent = '';
+        host.querySelectorAll('.section-card').forEach((sec) => {
+          sec.hidden = false;
+          sec.querySelectorAll('.setting-row').forEach((row) => { row.hidden = false; });
+        });
+        return;
+      }
+
+      let totalMatches = 0;
+      host.querySelectorAll('.section-card').forEach((sec) => {
+        let secMatches = 0;
+        sec.querySelectorAll('.setting-row').forEach((row) => {
+          const hay = row.dataset.searchText || row.textContent.toLowerCase();
+          const hit = hay.includes(q);
+          row.hidden = !hit;
+          if (hit) secMatches += 1;
+        });
+        sec.hidden = secMatches === 0;
+        totalMatches += secMatches;
+      });
+      if (countEl) countEl.textContent = `${totalMatches} 项`;
+      if (totalMatches === 0) {
+        host.appendChild(el('div', { class: 'section-card search-empty-card' },
+          el('div', { class: 'empty-note', text: `未找到与「${appState.searchQuery.trim()}」匹配的设置项，试试搜索「极光」「圆角」「思考」「试管」或「酒馆」。` })
+        ));
+      }
+    }
+
+    function isEditingTextInSections() {
+      const host = document.getElementById('sections-host');
+      const active = document.activeElement;
+      if (!host || !active || !host.contains(active)) return false;
+      const tag = active.tagName;
+      if (tag === 'TEXTAREA') return true;
+      if (tag === 'INPUT' && active.type !== 'range') return true;
+      return false;
+    }
+
+    function renderSections() {
+      const host = document.getElementById('sections-host');
+      if (!host) return;
+      const scrollY = window.scrollY;
+      const searching = appState.searchQuery.trim().length > 0;
+      const tab = searching ? 'all' : appState.activeTab;
+
+      const builders = {
+        appearance: buildAppearanceSection,
+        interaction: buildInteractionSection,
+        thought: buildThoughtSection,
+        modules: buildModulesSection,
+        beta: buildBetaSection,
+        about: buildAboutSection
+      };
+
+      const order = tab === 'all'
+        ? ['appearance', 'interaction', 'thought', 'modules', 'beta', 'about']
+        : [tab];
+
+      const frag = document.createDocumentFragment();
+      if (!appState.isPreview && appState.config.companionEnabled !== false && !appState.opticsActive && !searching) {
+        frag.appendChild(el('div', { class: 'section-card' },
+          el('div', { class: 'setting-row is-stacked' },
+            el('div', { class: 'guide-card' },
+              el('div', {
+                class: 'setting-title',
+                text: appState.shortcutPatched
+                  ? '◆ 快捷方式已就绪 · 手动重启 Orca 即可激活 300Hz 光学层'
+                  : '◆ 激活原版同款 300Hz 零端口光学引擎'
+              }),
+              el('div', {
+                class: 'setting-desc',
+                text: appState.shortcutPatched
+                  ? '✓ 系统快捷方式已写入 --remote-debugging-port=0 — 请在当前会话结束后关闭并从桌面/开始菜单重新打开 Orca，300Hz 光学层将自动随宿主启动（完整保留终端环境变量与工作区状态）'
+                  : '采用与原版 Obsidian Prism 相同的 --remote-debugging-port=0 动态发现与 CDP Runtime.addBinding 直连架构，无需配置任何端口、无需手动开终端，随 Orca 启动自动挂载 WebGL2 极光、流式水墨与物理试管。'
+              }),
+              el('div', { class: 'btn-row' },
+                !appState.shortcutPatched
+                  ? el('button', {
+                      type: 'button',
+                      class: 'btn btn-accent',
+                      disabled: appState.opticsBusy,
+                      dataset: { action: 'patch-shortcuts-only' },
+                      text: appState.opticsBusy ? '正在修补…' : '⚡ 一键修补系统快捷方式 (--remote-debugging-port=0)'
+                    })
+                  : el('button', {
+                      type: 'button',
+                      class: 'btn',
+                      disabled: appState.opticsBusy,
+                      dataset: { action: 'patch-shortcuts-only' },
+                      text: '重新校验快捷方式'
+                    })
+              )
+            )
+          )
+        ));
+      }
+      for (const id of order) {
+        if (builders[id]) frag.appendChild(builders[id]());
+      }
+      host.textContent = '';
+      host.appendChild(frag);
+      applySearchFilter();
+      if (scrollY > 0) window.scrollTo(0, scrollY);
+    }
+
+    function updateLiveNodesInPlace() {
+      const feed = document.getElementById('tui-thought-feed');
+      if (feed && feed.parentNode) {
+        feed.parentNode.replaceChild(buildThoughtFeedNodes(), feed);
+      }
+      const badge = document.getElementById('follow-agent-badge');
+      if (badge && badge.parentNode) {
+        badge.parentNode.replaceChild(buildFollowAgentBadge(), badge);
+      }
+      const bondCard = document.getElementById('bond-codex-card');
+      if (bondCard && bondCard.parentNode) {
+        bondCard.parentNode.replaceChild(buildBondCodexCardNode(), bondCard);
+      }
+    }
+
+    function renderAll({ preserveInputs = false } = {}) {
+      applyVisualAttributes();
+      updateHeaderAndPresets();
+      if (preserveInputs && isEditingTextInSections()) {
+        updateLiveNodesInPlace();
+        return;
+      }
+      renderSections();
+    }
+
+    async function handleExportConfig() {
+      const clean = sanitizeConfig(appState.config);
+      // Explicitly guarantee zero secret leakage
+      delete clean.aiApiKey;
+      const payload = JSON.stringify(clean, null, 2);
+      if (window.orca && window.orca.files && typeof window.orca.files.saveAs === 'function') {
+        try {
+          const res = await window.orca.files.saveAs({
+            suggestedName: 'obsidian-prism-config.json',
+            mimeType: 'application/json',
+            data: payload
+          });
+          if (res && res.status === 'saved') {
+            showToast('已导出脱敏 JSON 配置文件', 'ok');
+          }
+          return;
+        } catch (err) {
+          showToast(`原生保存受限，改为复制到剪贴板 (${err && err.code || 'fallback'})`, 'info');
+        }
+      }
+      await copyText(payload, '已复制脱敏 JSON 配置到剪贴板');
+    }
+
+    async function handleApplyImport() {
+      const ta = document.getElementById('textarea-import');
+      const rawText = ta ? ta.value.trim() : appState.importDraft.trim();
+      if (!rawText) {
+        showToast('请先粘贴 JSON 配置内容', 'err');
+        return;
+      }
+      let parsed;
+      try {
+        parsed = JSON.parse(rawText);
+      } catch {
+        showToast('JSON 格式解析失败，请检查括号与引号', 'err');
+        return;
+      }
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        showToast('配置根节点必须是 JSON 对象', 'err');
+        return;
+      }
+      const validPatch = {};
+      let validCount = 0;
+      for (const [k, v] of Object.entries(parsed)) {
+        if (k === 'aiApiKey') continue;
+        const r = validateEntry(k, v);
+        if (r.ok) {
+          validPatch[k] = r.value;
+          validCount += 1;
+        }
+      }
+      if (validCount === 0) {
+        showToast('未检测到任何可识别的 Obsidian Prism Schema 配置键', 'err');
+        return;
+      }
+      importPanelOpen = false;
+      appState.importDraft = '';
+      await patchConfig(validPatch);
+      showToast(`已校验并导入 ${validCount} 项配置`, 'ok');
+    }
+
+    async function handleDiagnoseTranslator() {
+      if (appState.diagBusy) return;
+      // Persist any unsaved endpoint fields first
+      const baseEl = document.getElementById('input-aiApiBaseUrl');
+      const modelEl = document.getElementById('input-aiModel');
+      const patch = {};
+      if (baseEl && baseEl.value.trim() && baseEl.value.trim() !== appState.config.aiApiBaseUrl) {
+        patch.aiApiBaseUrl = baseEl.value.trim();
+      }
+      if (modelEl && modelEl.value.trim() && modelEl.value.trim() !== appState.config.aiModel) {
+        patch.aiModel = modelEl.value.trim();
+      }
+      if (Object.keys(patch).length > 0) await patchConfig(patch);
+
+      appState.diagBusy = true;
+      renderSections();
+      try {
+        const engine = appState.config.thoughtTranslate === 'off' ? 'machine' : appState.config.thoughtTranslate;
+        const res = await callPlugin('prism.diagnoseTranslator', { engine });
+        appState.diagResult = res || { ok: false, engine, error: '未收到诊断结果' };
+        showToast(appState.diagResult.ok ? `转译诊断成功 (${appState.diagResult.latencyMs}ms)` : '转译诊断未通过', appState.diagResult.ok ? 'ok' : 'err');
+      } catch (err) {
+        appState.diagResult = { ok: false, engine: appState.config.thoughtTranslate, error: err && err.message ? err.message : String(err) };
+        showToast(`诊断出错：${appState.diagResult.error}`, 'err');
+      } finally {
+        appState.diagBusy = false;
+        renderSections();
+      }
+    }
+
+    function bindEvents() {
+      const collapseBtn = document.getElementById('collapse-btn');
+      if (collapseBtn) {
+        collapseBtn.addEventListener('click', () => {
+          appState.collapsed = !appState.collapsed;
+          updateHeaderAndPresets();
+        });
+      }
+
+      const presetsEl = document.getElementById('presets-pills');
+      if (presetsEl) {
+        presetsEl.addEventListener('click', (ev) => {
+          const btn = ev.target.closest('.preset-btn');
+          if (!btn || !btn.dataset.preset) return;
+          void applyPresetAction(btn.dataset.preset);
+        });
+      }
+
+      const tabBar = document.getElementById('tab-bar');
+      if (tabBar) {
+        tabBar.addEventListener('click', (ev) => {
+          const btn = ev.target.closest('.tab-btn');
+          if (!btn || !btn.dataset.tab) return;
+          appState.activeTab = btn.dataset.tab;
+          if (appState.searchQuery.trim()) {
+            appState.searchQuery = '';
+            const si = document.getElementById('search-input');
+            if (si) si.value = '';
+          }
+          updateHeaderAndPresets();
+          renderSections();
+        });
+      }
+
+      const searchInput = document.getElementById('search-input');
+      const searchClear = document.getElementById('search-clear');
+      if (searchInput) {
+        searchInput.addEventListener('input', () => {
+          const prevHad = appState.searchQuery.trim().length > 0;
+          appState.searchQuery = searchInput.value;
+          const nowHas = appState.searchQuery.trim().length > 0;
+          if (prevHad !== nowHas) {
+            renderSections();
+          } else {
+            applySearchFilter();
+          }
+        });
+      }
+      if (searchClear) {
+        searchClear.addEventListener('click', () => {
+          appState.searchQuery = '';
+          if (searchInput) {
+            searchInput.value = '';
+            searchInput.focus();
+          }
+          renderSections();
+        });
+      }
+
+      document.addEventListener('keydown', (ev) => {
+        if (ev.key === '/' && !ev.ctrlKey && !ev.metaKey && !ev.altKey) {
+          const tag = document.activeElement && document.activeElement.tagName;
+          if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+            ev.preventDefault();
+            if (appState.collapsed) {
+              appState.collapsed = false;
+              updateHeaderAndPresets();
+            }
+            if (searchInput) searchInput.focus();
+          }
+        } else if (ev.key === 'Escape' && document.activeElement === searchInput && appState.searchQuery) {
+          appState.searchQuery = '';
+          searchInput.value = '';
+          renderSections();
+        }
+      });
+
+      const host = document.getElementById('sections-host');
+      if (!host) return;
+
+      host.addEventListener('click', async (ev) => {
+        const segBtn = ev.target.closest('.seg-btn');
+        if (segBtn && segBtn.dataset.cfgKey) {
+          const key = segBtn.dataset.cfgKey;
+          const val = segBtn.dataset.cfgType === 'num' ? Number(segBtn.dataset.cfgVal) : segBtn.dataset.cfgVal;
+          await patchConfig({ [key]: val });
+          return;
+        }
+
+        const swBtn = ev.target.closest('.switch-btn');
+        if (swBtn && swBtn.dataset.switchKey) {
+          const key = swBtn.dataset.switchKey;
+          const isOn = swBtn.getAttribute('aria-checked') === 'true';
+          const next = swBtn.dataset.switchMode === 'onoff' ? (isOn ? 'off' : 'on') : !isOn;
+          await patchConfig({ [key]: next });
+          return;
+        }
+
+        const actEl = ev.target.closest('[data-action]');
+        if (!actEl) return;
+        const action = actEl.dataset.action;
+
+        if (action === 'save-ai-endpoint') {
+          const baseEl = document.getElementById('input-aiApiBaseUrl');
+          const modelEl = document.getElementById('input-aiModel');
+          const patch = {};
+          if (baseEl) patch.aiApiBaseUrl = baseEl.value.trim();
+          if (modelEl) patch.aiModel = modelEl.value.trim();
+          await patchConfig(patch);
+          showToast('AI 端点与模型已保存', 'ok');
+        } else if (action === 'save-api-key') {
+          const keyEl = document.getElementById('input-aiApiKey');
+          const val = keyEl ? keyEl.value.trim() : '';
+          if (!val) {
+            showToast('请输入 API Key 后再保存', 'err');
+            return;
+          }
+          try {
+            await secretSet(SECRET_API_KEY, val);
+            appState.apiKeySet = true;
+            appState.apiKeyDraft = '';
+            if (keyEl) keyEl.value = '';
+            renderSections();
+            showToast('API Key 已加密写入 Orca 密钥库', 'ok');
+          } catch (err) {
+            showToast(`密钥写入失败：${err && err.message || err}`, 'err');
+          }
+        } else if (action === 'clear-api-key') {
+          try {
+            await secretDelete(SECRET_API_KEY);
+            appState.apiKeySet = false;
+            appState.apiKeyDraft = '';
+            renderSections();
+            showToast('已清除加密保存的 API Key', 'ok');
+          } catch (err) {
+            showToast(`密钥清除失败：${err && err.message || err}`, 'err');
+          }
+        } else if (action === 'diagnose-translator') {
+          await handleDiagnoseTranslator();
+        } else if (action === 'focus-agent') {
+          const terminalId = actEl.dataset.terminalId || undefined;
+          const workspaceId = actEl.dataset.workspaceId || undefined;
+          try {
+            const res = await callPlugin('prism.focusAgent', { terminalId, workspaceId });
+            showToast(res && res.ok ? `已聚焦：${actEl.dataset.agentLabel || 'Agent'}` : '未找到可聚焦的目标终端', res && res.ok ? 'ok' : 'err');
+          } catch (err) {
+            showToast(`聚焦失败：${err && err.message || err}`, 'err');
+          }
+        } else if (action === 'launch-agent') {
+          const agent = actEl.dataset.agentId;
+          const label = actEl.dataset.agentLabel || agent;
+          const workspaceId = appState.activeWorkspace && appState.activeWorkspace.workspaceId;
+          try {
+            await callPlugin('prism.launchAgent', workspaceId ? { agent, workspaceId } : { agent });
+            showToast(`已在当前工作区启动 ${label}`, 'ok');
+          } catch (err) {
+            showToast(`启动 ${label} 失败：${err && err.message || err}`, 'err');
+          }
+        } else if (action === 'toggle-mascot-chip') {
+          const chipKey = actEl.dataset.mascotChipKey;
+          if (chipKey) {
+            const cur = parseMascotRosterSpec(appState.config.mascotRoster);
+            if (chipKey === 'minis') {
+              cur.minis = !cur.minis;
+            } else if (Object.prototype.hasOwnProperty.call(cur, chipKey)) {
+              cur[chipKey] = cur[chipKey] > 0 ? 0 : 1;
+            }
+            const nextSpec = encodeMascotRosterSpec(cur);
+            await patchConfig({ mascotRoster: nextSpec });
+          }
+        } else if (action === 'refresh-bond') {
+          try {
+            const b = await callPlugin('prism.getBondSnapshot');
+            if (b && typeof b === 'object') {
+              appState.bond = b;
+              renderSections();
+            }
+            showToast('已同步伙伴羁绊与 18 项图鉴进度', 'ok');
+          } catch (err) {
+            showToast(`刷新图鉴失败：${err && err.message || err}`, 'err');
+          }
+        } else if (action === 'reset-bond') {
+          try {
+            const b = await callPlugin('prism.resetBond');
+            if (b && typeof b === 'object') {
+              appState.bond = b;
+              renderSections();
+            }
+            showToast('已重置伙伴羁绊与图鉴进度', 'ok');
+          } catch (err) {
+            showToast(`重置羁绊失败：${err && err.message || err}`, 'err');
+          }
+        } else if (action === 'copy-text') {
+          await copyText(actEl.dataset.copyPayload || '', actEl.dataset.copyLabel || '已复制');
+        } else if (action === 'patch-shortcuts-only') {
+          if (appState.opticsBusy) return;
+          appState.opticsBusy = true;
+          renderAll({ preserveInputs: true });
+          try {
+            const res = await callPlugin('prism.enableNativeOptics', { relaunch: false });
+            appState.shortcutPatched = Boolean(res?.shortcutPatched ?? true);
+            showToast('已修补 Orca 快捷方式 (--remote-debugging-port=0)，下次启动自动生效', 'ok');
+          } catch (err) {
+            showToast(`快捷方式修补失败：${err && err.message || err}`, 'err');
+          } finally {
+            appState.opticsBusy = false;
+            renderAll({ preserveInputs: true });
+          }
+        } else if (action === 'enable-optics-relaunch') {
+          if (appState.opticsBusy) return;
+          appState.opticsBusy = true;
+          renderAll({ preserveInputs: true });
+          try {
+            const res = await callPlugin('prism.enableNativeOptics', { relaunch: true });
+            appState.shortcutPatched = Boolean(res?.shortcutPatched ?? true);
+            if (res?.manualRestartRequired || !res?.relaunchScheduled) {
+              showToast('快捷方式已就绪，请手动关闭并从桌面快捷方式重启 Orca 以保留完整环境变量', 'ok');
+            } else {
+              showToast('快捷方式已就绪，正在通过独立桌面环境重启 Orca…', 'ok');
+            }
+          } catch (err) {
+            showToast(`启用光学引擎失败：${err && err.message || err}`, 'err');
+          } finally {
+            appState.opticsBusy = false;
+            renderAll({ preserveInputs: true });
+          }
+        } else if (action === 'restore-shortcuts') {
+          if (appState.opticsBusy) return;
+          appState.opticsBusy = true;
+          renderAll({ preserveInputs: true });
+          try {
+            await callPlugin('prism.restoreShortcuts', {});
+            appState.shortcutPatched = false;
+            showToast('已无损还原系统快捷方式启动参数', 'ok');
+          } catch (err) {
+            showToast(`还原快捷方式失败：${err && err.message || err}`, 'err');
+          } finally {
+            appState.opticsBusy = false;
+            renderAll({ preserveInputs: true });
+          }
+        } else if (action === 'export-config') {
+          await handleExportConfig();
+        } else if (action === 'toggle-import') {
+          importPanelOpen = !importPanelOpen;
+          renderSections();
+        } else if (action === 'apply-import') {
+          await handleApplyImport();
+        } else if (action === 'reset-defaults') {
+          if (!resetArmed) {
+            resetArmed = true;
+            renderSections();
+            clearTimeout(resetArmedTimer);
+            resetArmedTimer = setTimeout(() => {
+              resetArmed = false;
+              renderSections();
+            }, 4000);
+            return;
+          }
+          clearTimeout(resetArmedTimer);
+          resetArmed = false;
+          await patchConfig({ ...DEFAULT_CONFIG });
+          showToast('已恢复全部默认光学配置', 'ok');
+        }
+      });
+
+      host.addEventListener('change', async (ev) => {
+        const sel = ev.target.closest('select[data-select-key]');
+        if (sel) {
+          await patchConfig({ [sel.dataset.selectKey]: sel.value });
+          return;
+        }
+        const textInp = ev.target.closest('input[data-text-key]');
+        if (textInp) {
+          const k = textInp.dataset.textKey;
+          const v = textInp.value.trim();
+          if (v !== appState.config[k]) {
+            await patchConfig({ [k]: v });
+          }
+        }
+      });
+
+      host.addEventListener('input', (ev) => {
+        const range = ev.target.closest('input[data-range-key]');
+        if (range) {
+          const key = range.dataset.rangeKey;
+          const val = Number(range.value);
+          const readout = document.getElementById(`range-val-${key}`);
+          if (readout) readout.textContent = `${val}${range.dataset.rangeUnit || '%'}`;
+          clearTimeout(convOverlayDebounce);
+          convOverlayDebounce = setTimeout(() => {
+            void patchConfig({ [key]: val });
+          }, 120);
+          return;
+        }
+        if (ev.target && ev.target.id === 'input-aiApiKey') {
+          appState.apiKeyDraft = ev.target.value;
+        } else if (ev.target && ev.target.id === 'textarea-import') {
+          appState.importDraft = ev.target.value;
+        }
+      });
+    }
+
+    async function boot() {
+      bindEvents();
+
+      // Subscribe to Orca host theme updates
+      if (window.orca && typeof window.orca.on === 'function') {
+        try {
+          window.orca.on('theme', (payload) => {
+            if (payload && (payload.colorScheme === 'light' || payload.colorScheme === 'dark')) {
+              appState.hostColorScheme = payload.colorScheme;
+              renderAll({ preserveInputs: true });
+            }
+          });
+        } catch {}
+      }
+
+      // Subscribe to live worker pushes
+      if (window.orca && window.orca.plugin && typeof window.orca.plugin.on === 'function') {
+        try {
+          window.orca.plugin.on('prism.state', (snap) => {
+            if (!snap || typeof snap !== 'object') return;
+            if (snap.config && typeof snap.config === 'object') {
+              appState.config = sanitizeConfig(snap.config);
+            }
+            appState.summaryText = typeof snap.summaryText === 'string' && snap.summaryText
+              ? snap.summaryText : summarizeStatus(appState.config);
+            appState.companionConnected = Boolean(snap.opticsActive || snap.companionConnected);
+            appState.opticsActive = Boolean(snap.opticsActive || snap.companionConnected);
+            appState.cdpAttachedTargets = Number(snap.cdpAttachedTargets) || 0;
+            appState.shortcutPatched = Boolean(snap.shortcutPatched);
+            if (typeof snap.opticsDiagCode === 'string') appState.opticsDiagCode = snap.opticsDiagCode;
+            if (snap.activeWorkspace !== undefined) appState.activeWorkspace = snap.activeWorkspace;
+            if (snap.activeAgent !== undefined) appState.activeAgent = snap.activeAgent;
+            if (typeof snap.resolvedAccent === 'string' && snap.resolvedAccent) appState.resolvedAccent = snap.resolvedAccent;
+            if (Array.isArray(snap.agents)) appState.agents = snap.agents;
+            if (snap.sessionsSummary && typeof snap.sessionsSummary === 'object') appState.sessionsSummary = snap.sessionsSummary;
+            if (Array.isArray(snap.tuiThoughts)) appState.tuiThoughts = snap.tuiThoughts;
+            if (typeof snap.petsDir === 'string' && snap.petsDir) appState.petsDir = snap.petsDir;
+            if (snap.bond && typeof snap.bond === 'object') appState.bond = snap.bond;
+            renderAll({ preserveInputs: true });
+          });
+        } catch {}
+      }
+
+      // Initial render so first paint is instant
+      renderAll();
+
+      // Hydrate secret presence & initial worker snapshot
+      const [existingKey, initialSnap] = await Promise.all([
+        secretGet(SECRET_API_KEY),
+        callPlugin('prism.getState').catch(() => null)
+      ]);
+      appState.apiKeySet = Boolean(existingKey && String(existingKey).trim());
+      if (initialSnap) {
+        applySnapshot(initialSnap);
+      } else {
+        renderAll();
+      }
+      if (!appState.bond) {
+        callPlugin('prism.getBondSnapshot').then((b) => {
+          if (b && typeof b === 'object') {
+            appState.bond = b;
+            renderSections();
+          }
+        }).catch(() => {});
+      }
+    }
+
+    if (document.getElementById('sections-host')) {
+      void boot();
+    } else {
+      document.addEventListener('DOMContentLoaded', () => { void boot(); }, { once: true });
+    }
+    })();
+  </script>
+</body>
+</html>
