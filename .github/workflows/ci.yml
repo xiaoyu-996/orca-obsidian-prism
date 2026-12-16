@@ -28,5 +28,9 @@ jobs:
       - name: Check Orca contract selector hygiene
         run: npm run orca:contracts
 
+      - name: Check install.sh syntax
+        if: runner.os != 'Windows'
+        run: bash -n install.sh
+
       - name: Run Orca port test suite
         run: npm test

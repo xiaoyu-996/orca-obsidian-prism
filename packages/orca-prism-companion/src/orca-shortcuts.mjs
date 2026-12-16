@@ -498,7 +498,8 @@ export function scheduleDetachedOrcaRelaunch({
 } = {}) {
   const wsUrl = typeof cdpEndpoint === 'string' ? cdpEndpoint.trim() || null : cdpEndpoint?.browserWsUrl || null;
   if (!wsUrl) return { ok: false, relaunched: false, manualRestartRequired: true, reason: 'cdp-unavailable-manual-restart-required' };
-  const isInPluginWorker = env?.ORCA_PLUGIN_WORKER_PARENT_WATCHDOG === '1' || !/^node(?:\.exe)?$/i.test(basename(String(execPath || '')));
+  const execBase = String(execPath || '').replace(/\\/g, '/').split('/').pop() || '';
+  const isInPluginWorker = env?.ORCA_PLUGIN_WORKER_PARENT_WATCHDOG === '1' || !/^node(?:\.exe)?$/i.test(execBase);
   if (isInPluginWorker) return { ok: false, relaunched: false, manualRestartRequired: true, reason: 'worker-runtime-requires-manual-restart' };
 
   let cliScript = workerScript ? resolve(workerScript) : null;
